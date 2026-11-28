@@ -20,7 +20,7 @@ open MvPolynomial TensorProduct
 namespace NPTEnt.FourChoi
 open Sparse
 
-private theorem prod_pure {n : ℕ} (x y : Fin n → Poly) :
+theorem prod_pure {n : ℕ} (x y : Fin n → Poly) :
     ∏ k, (x k ⊗ₜ[ℚ] y k) = (∏ k, x k) ⊗ₜ[ℚ] (∏ k, y k) := by
   induction n with
   | zero => simp [Algebra.TensorProduct.one_def]

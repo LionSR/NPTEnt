@@ -1,0 +1,946 @@
+/-
+Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The NPTEnt contributors
+-/
+import NPTEnt.FourChoi.Harmonics.Layer4Part3
+
+/-! # Mixed Laplacians at trace degree 5 -/
+
+open NPTEnt.FourChoi.Sparse
+namespace NPTEnt.FourChoi.Harmonics
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+
+namespace K5P0
+
+def support : Array ℕ := #[1152922604120571906, 72075186226069506, 4504699408482306, 72057663026888706,
+    1152921573344149506, 4521191831240706, 1152922604119588881, 72075186225086481,
+    72057598602379281, 4503668632059906, 1152921508919640081, 4504699407499281,
+    72057663025905681, 1152921573343166481, 4521191830257681, 1152922604118605856,
+    282574757822481, 72075186224103456, 4503604207550481, 299067180580881, 72057598601396256,
+    1152921508918657056, 1152921508903911681, 1152921573327438081, 4521191814529281,
+    281543981400081, 282574756839456, 4503604191822081, 299067179597856, 72057598334996481,
+    299067164852481, 4503668615348481, 1152921508902928656, 4504699140116481, 72057662758522881,
+    281479556890656, 1152921573326455056, 4521191813546256, 281543965671681, 282574490439681,
+    4503603940167681, 4503604190839056, 72057598334013456, 299067163869456, 4503668363694081,
+    4504699139133456, 72057662757539856, 281479541162256, 281543714017281, 281543964688656,
+    282574489456656, 4503603939184656, 281479289507856, 281543713034256, 4503603923456256,
+    4503668346982656, 281479273779456, 281543697305856]
+
+def plus : Array ℤ := #[475399073300248453856601473758713600, 55357826702872547518125321282912000,
+    -167889637940855314317984087663206880, -1110096153093742298803187260570080,
+    -194476979909659691249229678732442080, -1110096153093742298803187260570080,
+    -302342213593127085405612534416564160, -62244596563575404759207606500224960,
+    62724465300578930775749381400233280, 37537330368184688197965309963819840,
+    22696849100895290831748633405353280, 77451009061968601138914462027093120,
+    -11400782869370239789391553842167680, 59726114416099016518084067980936320,
+    -11400782869370239789391553842167680, 28777052000468315285673942691017120,
+    -110239860743126593824479321940822720, 8760278367716372912291367272802720,
+    -18686917746974384373039274895322240, 89311807269383307706994972469468480,
+    -10463481726060464104249233858131520, -3792212359446524113582442525651520,
+    77131531632857623185153212442604800, 22696849100895290831748633405353280,
+    62724465300578930775749381400233280, 7900424221829992558206316173912960,
+    18363905947890456662455550032044480, -61462956202755461295356102703261120,
+    -14894705387527860259456832369670720, -156331821647265319380766905588499200,
+    -156331821647265319380766905588499200, -18686917746974384373039274895322240,
+    -28129560477643545899186438895645120, -110239860743126593824479321940822720,
+    89311807269383307706994972469468480, 56425055783853849746021748555840,
+    -3792212359446524113582442525651520, -10463481726060464104249233858131520,
+    98509801948232391137661132147554880, 449354319196118900222591487411897600,
+    98509801948232391137661132147554880, 14722070575079851245888633752545920,
+    38589064254316098810245877270703680, 38589064254316098810245877270703680,
+    7900424221829992558206316173912960, 18363905947890456662455550032044480,
+    -14894705387527860259456832369670720, -8182549500749261806936424916692160,
+    -220987008015581722882829649118672320, -16371279444885520314821837234129280,
+    -134478928352861053624168803172585920, -16371279444885520314821837234129280,
+    18404792468055115124309166152543040, 32446965220949435866719027798702720,
+    -8182549500749261806936424916692160, 56425055783853849746021748555840,
+    6024225629509320499656760027929600, 18404792468055115124309166152543040]
+
+def minus : Array ℤ := #[400697749945119046143398526241286400, -81110409878790047518125321282912000,
+    -218328144897061435682015912336793120, 93163776550826992298803187260570080,
+    -200378075186837058750770321267557920, 93163776550826992298803187260570080,
+    -317867257886306414594387465583435840, 85488590904061904759207606500224960,
+    -85269918099493430775749381400233280, 25307661397136811802034690036180160,
+    107331099493120209168251366594646720, 40158130064888398861085537972906880,
+    -13622271108747760210608446157832320, 52124843205037983481915932019063680,
+    -13622271108747760210608446157832320, 36929143583474934714326057308982880,
+    197081448044242093824479321940822720, -11621482186338122912291367272802720,
+    -1373938639449615626960725104677760, -103219987809717807706994972469468480,
+    13867276337140964104249233858131520, -18232893261627975886417557474348480,
+    -68478612141925123185153212442604800, 107331099493120209168251366594646720,
+    -85269918099493430775749381400233280, -19324008349673992558206316173912960,
+    -33191284686814956662455550032044480, 63901531343620961295356102703261120,
+    16858954622178360259456832369670720, 130695212075842819380766905588499200,
+    130695212075842819380766905588499200, -1373938639449615626960725104677760,
+    3438902804049045899186438895645120, 197081448044242093824479321940822720,
+    -103219987809717807706994972469468480, 2066260076647646150253978251444160,
+    -18232893261627975886417557474348480, 13867276337140964104249233858131520,
+    -106273222301196891137661132147554880, -319779588085066400222591487411897600,
+    -106273222301196891137661132147554880, -11920050111767851245888633752545920,
+    -27860524051400598810245877270703680, -27860524051400598810245877270703680,
+    -19324008349673992558206316173912960, -33191284686814956662455550032044480,
+    16858954622178360259456832369670720, 8992707966435761806936424916692160,
+    171601949604967222882829649118672320, 19434087114072520314821837234129280,
+    75239181644946553624168803172585920, 19434087114072520314821837234129280,
+    -8957361743788615124309166152543040, -23886763251917435866719027798702720,
+    8992707966435761806936424916692160, 2066260076647646150253978251444160,
+    -5792278420519320499656760027929600, -8957361743788615124309166152543040]
+
+def transpose : Array ℤ := #[51376123974697803072435151272441600, 23850783460385913244168086915168000,
+    -15939560155730824510135318206403200, -2957925641660138132623329962025600,
+    -16633236859502250696797815889500800, -2957925641660138132623329962025600,
+    -28129972726580942049985388400595200, -10358675571972409422194405619360000,
+    -16972378556740311315084205813804800, 2865738924787495982803390187020800,
+    -16628138010224214528257893135353600, 7901141777848251958849886788387200,
+    2937626993805946444154445136905600, 7438690642000634501074888332988800,
+    2937626993805946444154445136905600, 2292487827377538259905224559724800,
+    -20096521529081345461570381550841600, 573251097409957722898165627296000,
+    4568791173453482728741697233324800, -16278701852968885128421708130707200,
+    2370888690917368278828249480124800, 2313515266498018814357197367049600,
+    73383241006302432438391872662995200, -16628138010224214528257893135353600,
+    -16972378556740311315084205813804800, 5262467877224908915404194916422400,
+    2891579186307540636575945436297600, -19413044658040812024416209039123200,
+    2255275906955463914384499866275200, 63581583640901478090084051923001600,
+    63581583640901478090084051923001600, 4568791173453482728741697233324800,
+    -18523440678162538870424685434822400, -20096521529081345461570381550841600,
+    -16278701852968885128421708130707200, 2747046411236101642114708933056000,
+    2313515266498018814357197367049600, 2370888690917368278828249480124800,
+    -13731180232255076313640754734867200, 83094714859102399051666840226361600,
+    -13731180232255076313640754734867200, 5640325569665457736942041897916800,
+    -15314460915904775654294776022265600, -15314460915904775654294776022265600,
+    5262467877224908915404194916422400, 2891579186307540636575945436297600,
+    2255275906955463914384499866275200, -18997699933405417125977739581702400,
+    -23575104880669369144391195137708800, 4577735381405930754035716566691200,
+    -21298147493248243617074676167212800, 4577735381405930754035716566691200,
+    -18304023229633990939315241898604800, 6102776705513075194717040353315200,
+    -18997699933405417125977739581702400, 2747046411236101642114708933056000,
+    73565212245364195546961700632102400, -18304023229633990939315241898604800]
+
+private def d0 : Differential where
+  targets := #[128154, 135642, 151962, 155382, 156774, 162282, 162657, 172161, 184851, 186507, 199810,
+    206830, 217341, 232101, 236930, 237705, 242606, 248066, 253605, 262515, 281865, 295113,
+    295815, 296786, 307923, 314853, 338865, 346983, 353073, 424473, 449995, 480095, 540995]
+  masks := #[1, 2, 65540, 131080, 1040, 2080, 65, 130, 2097418, 8404992, 33297, 16777220, 33554440,
+    262160, 524320, 64, 134221829, 128, 269484068, 4202530, 384, 576, 33792, 263168, 526336,
+    603979800, 4160, 1074808832, 8320, 2228224, 4196352, 2147500032, 294912, 16842752, 33685504,
+    13056, 262144, 524288, 4362093568, 134283264, 1350631424, 1572864, 35651584, 4718592,
+    2155872256, 16777216, 33554432, 72384512, 4840357888, 67371008, 150994944, 285212672,
+    941621248, 570425344, 3221225472, 2147483648, 5368709120, 6442450944]
+  rows := #[1024, 1025, 34603522, 34669059, 34210308, 34275845, 17171968, 17237505, 77969702437191937,
+    35062286, 76280856871960832, 18351618, 18417155, 17958404, 18023941, 2566,
+    79658569477259520, 2567, 79940078813905154, 78251198888870145, 101187847, 101253382,
+    34537994, 17958410, 18023947, 80221579560354051, 101449990, 80503028767916299, 101515527,
+    34931217, 34996747, 18810382, 17958415, 18351632, 18417169, 75717919803769096, 2578, 2579,
+    81066004491141386, 35324432, 80503063128244496, 101974291, 18417173, 102105363, 18810391,
+    2584, 2585, 79377137451401487, 81066017376633105, 102367506, 102433048, 102498584,
+    80221588151795989, 102564121, 18810398, 2591, 35652126, 102760735]
+  columns := #[76562336227656704, 77406752567919617, 77125311951208962, 79101117082370563,
+    79101121377468932, 77406795518050821, 79377133307101446, 79940078965686535, 1249937457416,
+    1249937522954, 82760339041944068, 152560652955156997, 1249937850640, 1249937981715,
+    82760373385232905, 85293652487045386, 83318959736160770, 85575136054149635,
+    5626987652757922971917, 5515660087261287416078, 85293691125301522, 86701070320730376,
+    85293699732209939, 85575178987766281, 5663236573160114553099, 5700777443845478678796,
+    446139139480748313, 86701104681124112, 86701108959379730, 447265060863082777,
+    159884615789052187, 5774566953466647544095, 448392077461422374]
+
+private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_12 : Covers (d0.rowOK support 0) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_18 : Covers (d0.rowOK support 0) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_24 : Covers (d0.rowOK support 0) 24 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_30 : Covers (d0.rowOK support 0) 30 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_36 : Covers (d0.rowOK support 0) 36 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_42 : Covers (d0.rowOK support 0) 42 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_48 : Covers (d0.rowOK support 0) 48 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_54 : Covers (d0.rowOK support 0) 54 4 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_from0len12 : Covers (d0.rowOK support 0) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows0_0 rows0_6
+private theorem rows0_from18len12 : Covers (d0.rowOK support 0) 18 12 :=
+  Covers.join (a := 18) (b := 6) (c := 6) rows0_18 rows0_24
+private theorem rows0_from12len18 : Covers (d0.rowOK support 0) 12 18 :=
+  Covers.join (a := 12) (b := 6) (c := 12) rows0_12 rows0_from18len12
+private theorem rows0_from0len30 : Covers (d0.rowOK support 0) 0 30 :=
+  Covers.join (a := 0) (b := 12) (c := 18) rows0_from0len12 rows0_from12len18
+private theorem rows0_from30len12 : Covers (d0.rowOK support 0) 30 12 :=
+  Covers.join (a := 30) (b := 6) (c := 6) rows0_30 rows0_36
+private theorem rows0_from48len10 : Covers (d0.rowOK support 0) 48 10 :=
+  Covers.join (a := 48) (b := 6) (c := 4) rows0_48 rows0_54
+private theorem rows0_from42len16 : Covers (d0.rowOK support 0) 42 16 :=
+  Covers.join (a := 42) (b := 6) (c := 10) rows0_42 rows0_from48len10
+private theorem rows0_from30len28 : Covers (d0.rowOK support 0) 30 28 :=
+  Covers.join (a := 30) (b := 12) (c := 16) rows0_from30len12 rows0_from42len16
+private theorem rows0_from0len58 : Covers (d0.rowOK support 0) 0 58 :=
+  Covers.join (a := 0) (b := 30) (c := 28) rows0_from0len30 rows0_from30len28
+private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
+  Covers.all rows0_from0len58
+
+private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_16 : Covers (d0.colOK support plus) 16 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_32 : Covers (d0.colOK support plus) 32 1 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_from16len17 : Covers (d0.colOK support plus) 16 17 :=
+  Covers.join (a := 16) (b := 16) (c := 1) plusCols0_16 plusCols0_32
+private theorem plusCols0_from0len33 : Covers (d0.colOK support plus) 0 33 :=
+  Covers.join (a := 0) (b := 16) (c := 17) plusCols0_0 plusCols0_from16len17
+private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
+  Covers.all plusCols0_from0len33
+
+private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_16 : Covers (d0.colOK support minus) 16 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_32 : Covers (d0.colOK support minus) 32 1 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_from16len17 : Covers (d0.colOK support minus) 16 17 :=
+  Covers.join (a := 16) (b := 16) (c := 1) minusCols0_16 minusCols0_32
+private theorem minusCols0_from0len33 : Covers (d0.colOK support minus) 0 33 :=
+  Covers.join (a := 0) (b := 16) (c := 17) minusCols0_0 minusCols0_from16len17
+private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
+  Covers.all minusCols0_from0len33
+
+private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_16 : Covers (d0.colOK support transpose) 16 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_32 : Covers (d0.colOK support transpose) 32 1 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_from16len17 : Covers (d0.colOK support transpose) 16 17 :=
+  Covers.join (a := 16) (b := 16) (c := 1) transposeCols0_16 transposeCols0_32
+private theorem transposeCols0_from0len33 : Covers (d0.colOK support transpose) 0 33 :=
+  Covers.join (a := 0) (b := 16) (c := 17) transposeCols0_0 transposeCols0_from16len17
+private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
+  Covers.all transposeCols0_from0len33
+
+private def d2 : Differential where
+  targets := #[79924, 82732, 94772, 95082, 101442, 105006, 112746, 118326, 120681, 135546, 150183, 161253,
+    179998, 192038, 216398, 228459, 257439, 274659]
+  masks := #[1, 2, 6, 5, 1, 2, 24, 160, 72, 4, 8, 96, 528, 16, 32, 256, 640, 1024, 64, 128, 2304, 256, 8,
+    17, 34, 512, 3072, 4160, 1024, 4096, 128, 8196, 264, 12288, 24576, 2048, 16, 32, 16896,
+    16384, 4096, 32832, 98304, 1152, 8192, 32768, 131072, 67584, 16384, 131584, 196608, 32768,
+    65536, 131072, 36864, 8192, 65536, 147456]
+  rows := #[512, 513, 16908545, 16908544, 1280, 1281, 17039619, 17236229, 17170691, 1282, 1283,
+    17170693, 17367300, 1284, 1285, 520, 17367303, 522, 1286, 1287, 17498376, 1288, 515,
+    17039616, 17105153, 1289, 17498378, 17563910, 1290, 524, 519, 17629442, 17301763, 17629452,
+    17694989, 1291, 516, 517, 17694985, 526, 1292, 17760518, 17826063, 17432839, 1293, 527, 529,
+    17826059, 1294, 17891593, 17891600, 1295, 1296, 1297, 17760524, 525, 528, 17891598]
+  columns := #[78537033257255424, 78818512528867841, 80788854545776898, 5312812606406439469318,
+    10108894289464746836230, 10127341315017728000263, 5478762652885030994184,
+    5515729043055713452295, 81070381063209487, 5626339701729516323084, 84166635872190993,
+    85292565843804436, 5718862211060500070683, 10459676563908040130847, 5774204696206707654946,
+    5718865308436279197993, 10478125559850283761962, 5774206102529324941870]
+
+private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_12 : Covers (d2.rowOK support 2) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_18 : Covers (d2.rowOK support 2) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_24 : Covers (d2.rowOK support 2) 24 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_30 : Covers (d2.rowOK support 2) 30 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_36 : Covers (d2.rowOK support 2) 36 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_42 : Covers (d2.rowOK support 2) 42 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_48 : Covers (d2.rowOK support 2) 48 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_54 : Covers (d2.rowOK support 2) 54 4 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_from0len12 : Covers (d2.rowOK support 2) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows2_0 rows2_6
+private theorem rows2_from18len12 : Covers (d2.rowOK support 2) 18 12 :=
+  Covers.join (a := 18) (b := 6) (c := 6) rows2_18 rows2_24
+private theorem rows2_from12len18 : Covers (d2.rowOK support 2) 12 18 :=
+  Covers.join (a := 12) (b := 6) (c := 12) rows2_12 rows2_from18len12
+private theorem rows2_from0len30 : Covers (d2.rowOK support 2) 0 30 :=
+  Covers.join (a := 0) (b := 12) (c := 18) rows2_from0len12 rows2_from12len18
+private theorem rows2_from30len12 : Covers (d2.rowOK support 2) 30 12 :=
+  Covers.join (a := 30) (b := 6) (c := 6) rows2_30 rows2_36
+private theorem rows2_from48len10 : Covers (d2.rowOK support 2) 48 10 :=
+  Covers.join (a := 48) (b := 6) (c := 4) rows2_48 rows2_54
+private theorem rows2_from42len16 : Covers (d2.rowOK support 2) 42 16 :=
+  Covers.join (a := 42) (b := 6) (c := 10) rows2_42 rows2_from48len10
+private theorem rows2_from30len28 : Covers (d2.rowOK support 2) 30 28 :=
+  Covers.join (a := 30) (b := 12) (c := 16) rows2_from30len12 rows2_from42len16
+private theorem rows2_from0len58 : Covers (d2.rowOK support 2) 0 58 :=
+  Covers.join (a := 0) (b := 30) (c := 28) rows2_from0len30 rows2_from30len28
+private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
+  Covers.all rows2_from0len58
+
+private theorem plusCols2_0 : Covers (d2.colOK support plus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols2_16 : Covers (d2.colOK support plus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols2_from0len18 : Covers (d2.colOK support plus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) plusCols2_0 plusCols2_16
+private theorem plusCols2 : ∀ i, d2.colOK support plus i = true :=
+  Covers.all plusCols2_from0len18
+
+private theorem minusCols2_0 : Covers (d2.colOK support minus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols2_16 : Covers (d2.colOK support minus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols2_from0len18 : Covers (d2.colOK support minus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) minusCols2_0 minusCols2_16
+private theorem minusCols2 : ∀ i, d2.colOK support minus i = true :=
+  Covers.all minusCols2_from0len18
+
+private theorem transposeCols2_0 : Covers (d2.colOK support transpose) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols2_16 : Covers (d2.colOK support transpose) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols2_from0len18 : Covers (d2.colOK support transpose) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) transposeCols2_0 transposeCols2_16
+private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true :=
+  Covers.all transposeCols2_from0len18
+
+private def d3 : Differential where
+  targets := #[69316, 70876, 84318, 84796, 87978, 89958, 99138, 100878, 107019, 121278, 125829, 128570,
+    137170, 144279, 154570, 163185, 183885, 196185]
+  masks := #[1, 2, 1, 2, 10, 9, 80, 36, 4, 8, 132, 16, 32, 544, 144, 1024, 64, 256, 128, 576, 256, 8448,
+    2048, 20480, 6144, 512, 1024, 2048, 9216, 4, 16384, 4096, 98304, 17, 34, 8192, 131072,
+    32768, 16384, 64, 2176, 32768, 260, 196608, 4104, 16, 32, 65536, 16896, 131072, 1088, 32896,
+    73728, 131584, 34816, 4096, 65536, 147456]
+  rows := #[512, 513, 1280, 1281, 16974081, 16974080, 17170692, 17105154, 1282, 1283, 17236226, 1284,
+    1285, 17367301, 17236228, 522, 1286, 520, 1287, 17367302, 1288, 17629448, 523, 17694988,
+    17563915, 1289, 1290, 1291, 17629450, 514, 526, 1292, 17826063, 17039616, 17105153, 1293,
+    529, 527, 1294, 518, 17498375, 1295, 17301762, 17891600, 17563907, 516, 517, 1296, 17694985,
+    1297, 17432838, 17760519, 17826061, 17891593, 17760523, 524, 528, 17891598]
+  columns := #[81347389339861504, 81628860021670401, 5497282013070392557831, 84448029243146500,
+    10274917796484215406854, 10293364822028606767367, 5644858780448491307270,
+    5663233752796823945482, 83880732850913809, 5700129492774121832717, 86132562729763343,
+    5718573985056607961622, 10459388337917049438487, 86699940727488789, 5773916469124812112151,
+    5718577081341498949920, 10477837333859293397280, 5773917876546924380708]
+
+private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_12 : Covers (d3.rowOK support 3) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_18 : Covers (d3.rowOK support 3) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_24 : Covers (d3.rowOK support 3) 24 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_30 : Covers (d3.rowOK support 3) 30 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_36 : Covers (d3.rowOK support 3) 36 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_42 : Covers (d3.rowOK support 3) 42 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_48 : Covers (d3.rowOK support 3) 48 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_54 : Covers (d3.rowOK support 3) 54 4 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_from0len12 : Covers (d3.rowOK support 3) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows3_0 rows3_6
+private theorem rows3_from18len12 : Covers (d3.rowOK support 3) 18 12 :=
+  Covers.join (a := 18) (b := 6) (c := 6) rows3_18 rows3_24
+private theorem rows3_from12len18 : Covers (d3.rowOK support 3) 12 18 :=
+  Covers.join (a := 12) (b := 6) (c := 12) rows3_12 rows3_from18len12
+private theorem rows3_from0len30 : Covers (d3.rowOK support 3) 0 30 :=
+  Covers.join (a := 0) (b := 12) (c := 18) rows3_from0len12 rows3_from12len18
+private theorem rows3_from30len12 : Covers (d3.rowOK support 3) 30 12 :=
+  Covers.join (a := 30) (b := 6) (c := 6) rows3_30 rows3_36
+private theorem rows3_from48len10 : Covers (d3.rowOK support 3) 48 10 :=
+  Covers.join (a := 48) (b := 6) (c := 4) rows3_48 rows3_54
+private theorem rows3_from42len16 : Covers (d3.rowOK support 3) 42 16 :=
+  Covers.join (a := 42) (b := 6) (c := 10) rows3_42 rows3_from48len10
+private theorem rows3_from30len28 : Covers (d3.rowOK support 3) 30 28 :=
+  Covers.join (a := 30) (b := 12) (c := 16) rows3_from30len12 rows3_from42len16
+private theorem rows3_from0len58 : Covers (d3.rowOK support 3) 0 58 :=
+  Covers.join (a := 0) (b := 30) (c := 28) rows3_from0len30 rows3_from30len28
+private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
+  Covers.all rows3_from0len58
+
+private theorem plusCols3_0 : Covers (d3.colOK support plus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols3_16 : Covers (d3.colOK support plus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols3_from0len18 : Covers (d3.colOK support plus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) plusCols3_0 plusCols3_16
+private theorem plusCols3 : ∀ i, d3.colOK support plus i = true :=
+  Covers.all plusCols3_from0len18
+
+private theorem minusCols3_0 : Covers (d3.colOK support minus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols3_16 : Covers (d3.colOK support minus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols3_from0len18 : Covers (d3.colOK support minus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) minusCols3_0 minusCols3_16
+private theorem minusCols3 : ∀ i, d3.colOK support minus i = true :=
+  Covers.all minusCols3_from0len18
+
+private theorem transposeCols3_0 : Covers (d3.colOK support transpose) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols3_16 : Covers (d3.colOK support transpose) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols3_from0len18 : Covers (d3.colOK support transpose) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) transposeCols3_0 transposeCols3_16
+private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true :=
+  Covers.all transposeCols3_from0len18
+
+theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 plusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 plusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 plusCols3
+
+theorem minus_harmonic : HarmonicKernel (Sparse.eval (poly support minus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 minusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 minusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 minusCols3
+
+theorem transpose_harmonic : HarmonicKernel (Sparse.eval (poly support transpose)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 transposeCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 transposeCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 transposeCols3
+
+end K5P0
+
+namespace K5P1
+
+def support : Array ℕ := #[1152921508903911426, 1152921573327437826, 4521191814529026, 4503604191821826,
+    299067164852226, 4503668615348226, 1152921508902928401, 1152921573326454801,
+    4521191813546001, 281543965671426, 4503604190838801, 299067163869201, 1152921508901945376,
+    281479541162001, 281543964688401, 299067162886176, 281479540178976, 4503603923456001,
+    4503668346982401, 281479273779201, 281543697305601, 4503603922472976, 281479272796176,
+    281543696322576]
+
+def plus : Array ℤ := #[-498046862414572705135968258087705600, 156930275971269553532669024926694400,
+    -61663018850184958219900133617305600, 203612405780294851996850163650150400,
+    114014363085499927771225385835494400, -14456314115793341077157643619814400,
+    273105363822982600828491525159244800, -50394618111913360350307952208038400,
+    22469813495238143567215100639961600, -102418206969741464456746658311449600,
+    -69667816351143188391161811933772800, -76643907891344617975619128511155200,
+    -21801043379326971322083432379507200, 80449902897412614744432356236108800,
+    17769501577438616309865851483827200, 7344729263533630244925788759692800,
+    -11492843271058944963490336605158400, 39694714777856108507585831541964800,
+    -11492843271058944963490336605158400, -342543907502791231773400574047027200,
+    127132032706437913208613494959564800, -4700311917799527257349249156134400,
+    86376844586881406971766970265420800, -19273198239229828040853859725734400]
+
+def minus : Array ℤ := #[-372786047782327294864031741912294400, 103837754373886696467330975073305600,
+    -7265340726158791780099866382694400, 174252148087511398003149836349849600,
+    -61697381502199927771225385835494400, -27565709004994158922842356380185600,
+    233648664421379899171508474840755200, -38050595739399139649692047791961600,
+    -1016230706050643567215100639961600, 18707814947447714456746658311449600,
+    -29158262336381811608838188066227200, 55883712261307117975619128511155200,
+    -21189727509166778677916567620492800, -144396459820350114744432356236108800,
+    15282975703636383690134148516172800, -6375981495827380244925788759692800,
+    20628065688621444963490336605158400, -118423304146743608507585831541964800,
+    20628065688621444963490336605158400, 240229416426091231773400574047027200,
+    -73982066106725413208613494959564800, 16299206409687027257349249156134400,
+    -48008910433118906971766970265420800, 8892333403017328040853859725734400]
+
+def transpose : Array ℤ := #[-123006114274417468577564848178227200, 32362883323960585820451064014700800,
+    22004900852924335132806645354220800, 33973220740561587374674434378220800,
+    -94003763355515966652160475928883200, -7635038003096060540949526090252800,
+    62192911076107672920067730928729600, -9438244927869810419441181428428800,
+    -5985584104191060190226375208268800, 19472045281110836411972248253548800,
+    -17802931578005619802733449281177600, 45620139122449671819836661071961600,
+    -4508051166283780316317724289158400, 56674079564916163869785276211801600,
+    -13659738589591119527675681816985600, -3126986836812280224631801801094400,
+    -8096297080702309124255039458828800, 54141223993102665148950879111129600,
+    -8096297080702309124255039458828800, -223467504716420915396002511267174400,
+    58284416981517165424008646575321600, -7674154485400059337449306608716800,
+    55751561409703666703174249474649600, -8364686650135809383292267852748800]
+
+private def d0 : Differential where
+  targets := #[79924, 82732, 94772, 95082, 101442, 105006, 112746, 118326, 120681, 135546, 150183, 161253,
+    179998, 192038, 216398, 228459, 257439, 274659]
+  masks := #[9, 17, 34, 4166, 130, 8196, 280, 16, 32, 16901, 32864, 1184, 256, 68296, 131600, 1024, 3328,
+    45056, 8192, 86016, 155648, 32768, 229376, 131072]
+  rows := #[67305984, 33818368, 33883905, 147495112606351617, 67568129, 34408194, 1133888407299, 3076,
+    3077, 148058075444674816, 1164053971205, 1142579200261, 3080, 328832748290438814392254723,
+    1172644102404, 3082, 7743843467528, 1163953768204, 3085, 2267777204748, 1172644430093, 3087,
+    1172644561167, 3089]
+  columns := #[1138283840000, 2216220100354, 1138284101891, 1155464037376, 76011467933352449,
+    75154961444897282, 1155464299011, 1155464365060, 1168433217798, 7756728566281,
+    1168433414411, 118489357, 2280746189315, 77700365038977541, 7782515540489,
+    78263327877300490, 7791105474829, 871166246938476814]
+
+private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_12 : Covers (d0.rowOK support 0) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_18 : Covers (d0.rowOK support 0) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_from0len12 : Covers (d0.rowOK support 0) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows0_0 rows0_6
+private theorem rows0_from12len12 : Covers (d0.rowOK support 0) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows0_12 rows0_18
+private theorem rows0_from0len24 : Covers (d0.rowOK support 0) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows0_from0len12 rows0_from12len12
+private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
+  Covers.all rows0_from0len24
+
+private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_16 : Covers (d0.colOK support plus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_from0len18 : Covers (d0.colOK support plus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) plusCols0_0 plusCols0_16
+private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
+  Covers.all plusCols0_from0len18
+
+private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_16 : Covers (d0.colOK support minus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_from0len18 : Covers (d0.colOK support minus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) minusCols0_0 minusCols0_16
+private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
+  Covers.all minusCols0_from0len18
+
+private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_16 : Covers (d0.colOK support transpose) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_from0len18 : Covers (d0.colOK support transpose) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) transposeCols0_0 transposeCols0_16
+private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
+  Covers.all transposeCols0_from0len18
+
+private def d2 : Differential where
+  targets := #[]
+  masks := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rows := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  columns := #[]
+
+private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_12 : Covers (d2.rowOK support 2) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_18 : Covers (d2.rowOK support 2) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_from0len12 : Covers (d2.rowOK support 2) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows2_0 rows2_6
+private theorem rows2_from12len12 : Covers (d2.rowOK support 2) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows2_12 rows2_18
+private theorem rows2_from0len24 : Covers (d2.rowOK support 2) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows2_from0len12 rows2_from12len12
+private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
+  Covers.all rows2_from0len24
+
+private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
+
+private theorem minusCols2 : ∀ i, d2.colOK support minus i = true := fun i ↦ Fin.elim0 i
+
+private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true := fun i ↦ Fin.elim0 i
+
+private def d3 : Differential where
+  targets := #[51428, 54868, 61828, 65274, 73554, 78474, 93357]
+  masks := #[1, 6, 3, 1, 4, 2, 24, 32, 8, 4, 8, 48, 64, 16, 32, 64, 64, 9, 2, 16, 36, 8, 80, 32]
+  rows := #[512, 16908545, 16843008, 1280, 514, 1281, 17039619, 517, 515, 1282, 1283, 17105156, 518,
+    1284, 1285, 518, 1286, 16974080, 513, 516, 17105154, 515, 17170692, 517]
+  columns := #[76848179101958656, 149187256706531585, 77692629818802433, 9832191439496374911238,
+    5128344321257298919686, 9869085772085887435271, 78255609837715980]
+
+private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_12 : Covers (d3.rowOK support 3) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_18 : Covers (d3.rowOK support 3) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_from0len12 : Covers (d3.rowOK support 3) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows3_0 rows3_6
+private theorem rows3_from12len12 : Covers (d3.rowOK support 3) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows3_12 rows3_18
+private theorem rows3_from0len24 : Covers (d3.rowOK support 3) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows3_from0len12 rows3_from12len12
+private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
+  Covers.all rows3_from0len24
+
+private theorem plusCols3_0 : Covers (d3.colOK support plus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols3 : ∀ i, d3.colOK support plus i = true :=
+  Covers.all plusCols3_0
+
+private theorem minusCols3_0 : Covers (d3.colOK support minus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols3 : ∀ i, d3.colOK support minus i = true :=
+  Covers.all minusCols3_0
+
+private theorem transposeCols3_0 : Covers (d3.colOK support transpose) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true :=
+  Covers.all transposeCols3_0
+
+theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 plusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 plusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 plusCols3
+
+theorem minus_harmonic : HarmonicKernel (Sparse.eval (poly support minus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 minusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 minusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 minusCols3
+
+theorem transpose_harmonic : HarmonicKernel (Sparse.eval (poly support transpose)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 transposeCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 transposeCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 transposeCols3
+
+end K5P1
+
+namespace K5P2
+
+def support : Array ℕ := #[72057598334992386, 4504699140112386, 72057662758518786, 282574490435586, 4503603940163586,
+    72057598334009361, 4503668363689986, 4504699139129361, 72057662757535761, 281543714013186,
+    282574489452561, 4503603939180561, 72057598333026336, 281479289503761, 281543713030161,
+    282574488469536, 4503603923452161, 4503668346978561, 281479288520736, 281479273775361,
+    281543697301761, 4503603922469136, 281479272792336, 281543696318736]
+
+def plus : Array ℤ := #[-273263865459335891893025030304691200, -9695298242557008152358942379939200,
+    72783157901808738924801527648860800, -42324188255111800076975714224051200,
+    152515464208122657220464025107676800, 192307239652185097314401364745017600,
+    -27080155687733324076129056025004800, -2794310484098904749897243778028800,
+    -30287129198887487108950733787628800, 37045625606010611312439367067356800,
+    60341709821199901990944612698937600, -7419387526899028687459802602713600,
+    -19038641586824378509875226014422400, -253095215727952113628709431996358400,
+    25571994930847270143404385408806400, -8041514100908945566253830010582400,
+    -206354291879384494163911122549062400, 36156459389707444804101347428051200,
+    36156459389707444804101347428051200, 569724557369723072353224903814041600,
+    -173362909421638195333046934537542400, 28366305414946174893301629186835200,
+    -126621985573070575868248625090246400, 22867741671988458421490931184915200]
+
+def minus : Array ℤ := #[386041752852695891893025030304691200, 166276231968592008152358942379939200,
+    -137932710865023738924801527648860800, -465743287081428199923024285775948800,
+    -232447049617287657220464025107676800, -248696183348865097314401364745017600,
+    5571654181073324076129056025004800, -50741927988786095250102756221971200,
+    50661052955752487108950733787628800, 193445470349774388687560632932643200,
+    238038125184920098009055387301062400, 38312546743329028687459802602713600,
+    23066423279444378509875226014422400, 196706272031272113628709431996358400,
+    -83371030390117270143404385408806400, -17494769098371054433746169989417600,
+    223875510412454494163911122549062400, -28100896004467444804101347428051200,
+    -28100896004467444804101347428051200, -551117236826303072353224903814041600,
+    102191933279008195333046934537542400, -32629102401331174893301629186835200,
+    129361171660190575868248625090246400, -12348506212423458421490931184915200]
+
+def transpose : Array ℤ := #[217022061379920476727537875060121600, -39968995052489341024298248631510400,
+    -56894690460533950697179409576150400, 169630114237395569643470624415129600,
+    -59477263107365752116853508409686400, -109601675404681858944880453607980800,
+    13608364663352721527381913070982400, 10921176501141473334385408472774400,
+    16563074970489676558679128787654400, -35781289536103298574819883087190400,
+    -82520562751810483468270596096556800, 31404434843091485504242191686284800,
+    7932562025546001408549700598467200, -100876517686908894295988324984620800,
+    24634156679873641635089727308428800, 5675802637806720118832212472515200,
+    -96688812170522851846509959440300800, 14410931098129842042284046426374400,
+    14410931098129842042284046426374400, 397888105704195733579638366450739200,
+    -103459090333740695715662423818156800, 13712980178732168300704318835654400,
+    -99271384817354653266184058273836800, 14841359872601808945563062898630400]
+
+private def d0 : Differential where
+  targets := #[69316, 70876, 84318, 84796, 87978, 89958, 99138, 100878, 107019, 121278, 125829, 128570,
+    137170, 144279, 154570, 163185, 183885, 196185]
+  masks := #[6, 17, 34, 65, 2185, 292, 4104, 16, 32, 16906, 1104, 32912, 256, 74436, 131616, 1024, 38912,
+    4096, 9472, 83968, 151552, 32768, 229376, 131072]
+  rows := #[67240449, 33818368, 33883905, 67502592, 147213641924673792, 1133888472834, 34342659, 3076,
+    3077, 148058075444740353, 1142579134724, 1164054036740, 3080, 328832785183926961811357954,
+    1172644102405, 3082, 1163953702667, 3084, 7752433402120, 2267777204747, 1172644430092, 3087,
+    1172644561167, 3089]
+  columns := #[1116725249793, 1138283905536, 1155463971840, 1138284167428, 75154961444831745,
+    76011472228254210, 1155464299523, 1155464364548, 1177023152389, 7756728566281,
+    1177023349002, 2280746123780, 77700360743944710, 118620429, 7782515540489,
+    78263327877234955, 7791105474829, 871166246938476814]
+
+private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_12 : Covers (d0.rowOK support 0) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_18 : Covers (d0.rowOK support 0) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_from0len12 : Covers (d0.rowOK support 0) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows0_0 rows0_6
+private theorem rows0_from12len12 : Covers (d0.rowOK support 0) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows0_12 rows0_18
+private theorem rows0_from0len24 : Covers (d0.rowOK support 0) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows0_from0len12 rows0_from12len12
+private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
+  Covers.all rows0_from0len24
+
+private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_16 : Covers (d0.colOK support plus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0_from0len18 : Covers (d0.colOK support plus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) plusCols0_0 plusCols0_16
+private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
+  Covers.all plusCols0_from0len18
+
+private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_16 : Covers (d0.colOK support minus) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0_from0len18 : Covers (d0.colOK support minus) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) minusCols0_0 minusCols0_16
+private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
+  Covers.all minusCols0_from0len18
+
+private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 16 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_16 : Covers (d0.colOK support transpose) 16 2 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0_from0len18 : Covers (d0.colOK support transpose) 0 18 :=
+  Covers.join (a := 0) (b := 16) (c := 2) transposeCols0_0 transposeCols0_16
+private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
+  Covers.all transposeCols0_from0len18
+
+private def d2 : Differential where
+  targets := #[51428, 54868, 61828, 65274, 73554, 78474, 93357]
+  masks := #[1, 3, 6, 4, 1, 24, 2, 8, 32, 4, 48, 8, 64, 16, 32, 64, 9, 2, 64, 16, 36, 8, 80, 32]
+  rows := #[512, 16843008, 16908545, 514, 1280, 17039619, 1281, 515, 517, 1282, 17105156, 1283, 518,
+    1284, 1285, 518, 16974080, 513, 1286, 516, 17105154, 515, 17170692, 517]
+  columns := #[76566708420149760, 148905786024788225, 77692629818736898, 9832191158025693102341,
+    5128344321257298854149, 9869085772085887369736, 78255618427650572]
+
+private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_12 : Covers (d2.rowOK support 2) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_18 : Covers (d2.rowOK support 2) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_from0len12 : Covers (d2.rowOK support 2) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows2_0 rows2_6
+private theorem rows2_from12len12 : Covers (d2.rowOK support 2) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows2_12 rows2_18
+private theorem rows2_from0len24 : Covers (d2.rowOK support 2) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows2_from0len12 rows2_from12len12
+private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
+  Covers.all rows2_from0len24
+
+private theorem plusCols2_0 : Covers (d2.colOK support plus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols2 : ∀ i, d2.colOK support plus i = true :=
+  Covers.all plusCols2_0
+
+private theorem minusCols2_0 : Covers (d2.colOK support minus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols2 : ∀ i, d2.colOK support minus i = true :=
+  Covers.all minusCols2_0
+
+private theorem transposeCols2_0 : Covers (d2.colOK support transpose) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true :=
+  Covers.all transposeCols2_0
+
+private def d3 : Differential where
+  targets := #[]
+  masks := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rows := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  columns := #[]
+
+private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_12 : Covers (d3.rowOK support 3) 12 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_18 : Covers (d3.rowOK support 3) 18 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_from0len12 : Covers (d3.rowOK support 3) 0 12 :=
+  Covers.join (a := 0) (b := 6) (c := 6) rows3_0 rows3_6
+private theorem rows3_from12len12 : Covers (d3.rowOK support 3) 12 12 :=
+  Covers.join (a := 12) (b := 6) (c := 6) rows3_12 rows3_18
+private theorem rows3_from0len24 : Covers (d3.rowOK support 3) 0 24 :=
+  Covers.join (a := 0) (b := 12) (c := 12) rows3_from0len12 rows3_from12len12
+private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
+  Covers.all rows3_from0len24
+
+private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
+
+private theorem minusCols3 : ∀ i, d3.colOK support minus i = true := fun i ↦ Fin.elim0 i
+
+private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true := fun i ↦ Fin.elim0 i
+
+theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 plusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 plusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 plusCols3
+
+theorem minus_harmonic : HarmonicKernel (Sparse.eval (poly support minus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 minusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 minusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 minusCols3
+
+theorem transpose_harmonic : HarmonicKernel (Sparse.eval (poly support transpose)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 transposeCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 transposeCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 transposeCols3
+
+end K5P2
+
+namespace K5P3
+
+def support : Array ℕ := #[4503603923451906, 4503668346978306, 281479273775106, 281543697301506, 4503603922468881,
+    281479272792081, 281543696318481, 281479271809056]
+
+def plus : Array ℤ := #[60012449244728767461016556778816000, -8573207034961252494430936682688000,
+    -240049796978915069844066227115264000, 60012449244728767461016556778816000,
+    -17146414069922504988861873365376000, 120024898489457534922033113557632000,
+    -17146414069922504988861873365376000, -8573207034961252494430936682688000]
+
+def minus : Array ℤ := #[-152095491213758767461016556778816000, 21727927316251252494430936682688000,
+    608381964855035069844066227115264000, -152095491213758767461016556778816000,
+    43455854632502504988861873365376000, -304190982427517534922033113557632000,
+    43455854632502504988861873365376000, 21727927316251252494430936682688000]
+
+def transpose : Array ℤ := #[127988221776010417473434686260403200, -18284031682287202496204955180057600,
+    -511952887104041669893738745041612800, 127988221776010417473434686260403200,
+    -36568063364574404992409910360115200, 255976443552020834946869372520806400,
+    -36568063364574404992409910360115200, -18284031682287202496204955180057600]
+
+private def d0 : Differential where
+  targets := #[51428, 54868, 61828, 65274, 73554, 78474, 93357]
+  masks := #[11, 2, 21, 38, 8, 120, 32, 64]
+  rows := #[2211925002240, 3585, 4415260066304, 2220632441089, 3587, 73747565019136259, 3589, 3590]
+  columns := #[33687552, 1112631476480, 134414850, 1121221607936, 134546434, 15418949698051, 235340037]
+
+private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_6 : Covers (d0.rowOK support 0) 6 2 :=
+  covers_of_check (by decide +kernel)
+private theorem rows0_from0len8 : Covers (d0.rowOK support 0) 0 8 :=
+  Covers.join (a := 0) (b := 6) (c := 2) rows0_0 rows0_6
+private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
+  Covers.all rows0_from0len8
+
+private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
+  Covers.all plusCols0_0
+
+private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
+  Covers.all minusCols0_0
+
+private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 7 :=
+  covers_of_check (by decide +kernel)
+private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
+  Covers.all transposeCols0_0
+
+private def d2 : Differential where
+  targets := #[]
+  masks := #[0, 0, 0, 0, 0, 0, 0, 0]
+  rows := #[0, 0, 0, 0, 0, 0, 0, 0]
+  columns := #[]
+
+private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_6 : Covers (d2.rowOK support 2) 6 2 :=
+  covers_of_check (by decide +kernel)
+private theorem rows2_from0len8 : Covers (d2.rowOK support 2) 0 8 :=
+  Covers.join (a := 0) (b := 6) (c := 2) rows2_0 rows2_6
+private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
+  Covers.all rows2_from0len8
+
+private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
+
+private theorem minusCols2 : ∀ i, d2.colOK support minus i = true := fun i ↦ Fin.elim0 i
+
+private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true := fun i ↦ Fin.elim0 i
+
+private def d3 : Differential where
+  targets := #[]
+  masks := #[0, 0, 0, 0, 0, 0, 0, 0]
+  rows := #[0, 0, 0, 0, 0, 0, 0, 0]
+  columns := #[]
+
+private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_6 : Covers (d3.rowOK support 3) 6 2 :=
+  covers_of_check (by decide +kernel)
+private theorem rows3_from0len8 : Covers (d3.rowOK support 3) 0 8 :=
+  Covers.join (a := 0) (b := 6) (c := 2) rows3_0 rows3_6
+private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
+  Covers.all rows3_from0len8
+
+private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
+
+private theorem minusCols3 : ∀ i, d3.colOK support minus i = true := fun i ↦ Fin.elim0 i
+
+private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true := fun i ↦ Fin.elim0 i
+
+theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 plusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 plusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 plusCols3
+
+theorem minus_harmonic : HarmonicKernel (Sparse.eval (poly support minus)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 minusCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 minusCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 minusCols3
+
+theorem transpose_harmonic : HarmonicKernel (Sparse.eval (poly support transpose)) := by
+  intro t ht
+  fin_cases t
+  · exact d0.vanishes _ _ 0 (by decide) rows0 transposeCols0
+  · exact (ht rfl).elim
+  · exact d2.vanishes _ _ 2 (by decide) rows2 transposeCols2
+  · exact d3.vanishes _ _ 3 (by decide) rows3 transposeCols3
+
+end K5P3
+
+end NPTEnt.FourChoi.Harmonics
