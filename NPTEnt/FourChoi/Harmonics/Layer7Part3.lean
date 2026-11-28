@@ -3,6 +3,7 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
+import NPTEnt.FourChoi.RangeProof
 import NPTEnt.FourChoi.Harmonics.Layer7Part2
 
 /-! # Mixed Laplacians at trace degree 7 -/
@@ -29,10 +30,7 @@ private def d0 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_0
+verify_ranges rows0 (d0.rowOK support 0) 1 1
 
 private theorem plusCols0 : ∀ i, d0.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -46,10 +44,7 @@ private def d2 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_0
+verify_ranges rows2 (d2.rowOK support 2) 1 1
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -63,10 +58,7 @@ private def d3 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_0
+verify_ranges rows3 (d3.rowOK support 3) 1 1
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -116,10 +108,7 @@ private def d0 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_0
+verify_ranges rows0 (d0.rowOK support 0) 1 1
 
 private theorem plusCols0 : ∀ i, d0.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -133,10 +122,7 @@ private def d2 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_0
+verify_ranges rows2 (d2.rowOK support 2) 1 1
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -150,10 +136,7 @@ private def d3 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_0
+verify_ranges rows3 (d3.rowOK support 3) 1 1
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -203,10 +186,7 @@ private def d0 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_0
+verify_ranges rows0 (d0.rowOK support 0) 1 1
 
 private theorem plusCols0 : ∀ i, d0.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -220,10 +200,7 @@ private def d2 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_0
+verify_ranges rows2 (d2.rowOK support 2) 1 1
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -237,10 +214,7 @@ private def d3 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_0
+verify_ranges rows3 (d3.rowOK support 3) 1 1
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -290,10 +264,7 @@ private def d0 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_0
+verify_ranges rows0 (d0.rowOK support 0) 1 1
 
 private theorem plusCols0 : ∀ i, d0.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -307,10 +278,7 @@ private def d2 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_0
+verify_ranges rows2 (d2.rowOK support 2) 1 1
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -324,10 +292,7 @@ private def d3 : Differential where
   rows := #[0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_0
+verify_ranges rows3 (d3.rowOK support 3) 1 1
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 

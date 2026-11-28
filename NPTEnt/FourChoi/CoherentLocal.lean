@@ -81,14 +81,17 @@ theorem localForm_rows (dual : Bool) :
   rw [hp]
   rfl
 
+noncomputable def synthSum {ι : Type} [Fintype ι] (A : Matrix ι ι ℤ) (C : ι → ι → Kernel) : Kernel :=
+  ∑ b, ∑ a, A a b • C a b
+
 noncomputable def synthesis (s t : Mode) (A : Matrix LocalIndex LocalIndex ℤ) : Kernel :=
-  ∑ b, ∑ a, A a b • (localKet s t a ⊗ₜ[ℚ] localKet s t b)
+  synthSum A fun a b ↦ localKet s t a ⊗ₜ[ℚ] localKet s t b
 
 def localMatrix (dual : Bool) := if dual then rightChoi four else leftChoi four
 
 theorem localForm_synthesis (dual : Bool) :
     localForm dual = synthesis (auxMode dual) (outMode dual) (localMatrix dual) := by
-  rw [localForm_rows,synthesis]
+  rw [localForm_rows,synthesis,synthSum]
   conv_lhs => rw [Finset.sum_comm]
   simp only [Fintype.sum_prod_type_right]
   apply Finset.sum_congr rfl

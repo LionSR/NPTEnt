@@ -3,6 +3,7 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
+import NPTEnt.FourChoi.RangeProof
 import NPTEnt.FourChoi.Harmonics.Layer4Part1
 
 /-! # Mixed Laplacians at trace degree 4 -/
@@ -100,57 +101,13 @@ private def d0 : Differential where
     80803238392561930, 15526325190925, 585474660331880974, 66722026441517414285840,
     1018378802219778324, 85648314363217958404374]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_12 : Covers (d0.rowOK support 0) 12 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_18 : Covers (d0.rowOK support 0) 18 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_24 : Covers (d0.rowOK support 0) 24 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_30 : Covers (d0.rowOK support 0) 30 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_from6len12 : Covers (d0.rowOK support 0) 6 12 :=
-  Covers.join (a := 6) (b := 6) (c := 6) rows0_6 rows0_12
-private theorem rows0_from0len18 : Covers (d0.rowOK support 0) 0 18 :=
-  Covers.join (a := 0) (b := 6) (c := 12) rows0_0 rows0_from6len12
-private theorem rows0_from24len12 : Covers (d0.rowOK support 0) 24 12 :=
-  Covers.join (a := 24) (b := 6) (c := 6) rows0_24 rows0_30
-private theorem rows0_from18len18 : Covers (d0.rowOK support 0) 18 18 :=
-  Covers.join (a := 18) (b := 6) (c := 12) rows0_18 rows0_from24len12
-private theorem rows0_from0len36 : Covers (d0.rowOK support 0) 0 36 :=
-  Covers.join (a := 0) (b := 18) (c := 18) rows0_from0len18 rows0_from18len18
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_from0len36
+verify_ranges rows0 (d0.rowOK support 0) 36 6
 
-private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 16 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols0_16 : Covers (d0.colOK support plus) 16 9 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols0_from0len25 : Covers (d0.colOK support plus) 0 25 :=
-  Covers.join (a := 0) (b := 16) (c := 9) plusCols0_0 plusCols0_16
-private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
-  Covers.all plusCols0_from0len25
+verify_ranges plusCols0 (d0.colOK support plus) 25 16
 
-private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 16 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols0_16 : Covers (d0.colOK support minus) 16 9 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols0_from0len25 : Covers (d0.colOK support minus) 0 25 :=
-  Covers.join (a := 0) (b := 16) (c := 9) minusCols0_0 minusCols0_16
-private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
-  Covers.all minusCols0_from0len25
+verify_ranges minusCols0 (d0.colOK support minus) 25 16
 
-private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 16 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols0_16 : Covers (d0.colOK support transpose) 16 9 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols0_from0len25 : Covers (d0.colOK support transpose) 0 25 :=
-  Covers.join (a := 0) (b := 16) (c := 9) transposeCols0_0 transposeCols0_16
-private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
-  Covers.all transposeCols0_from0len25
+verify_ranges transposeCols0 (d0.colOK support transpose) 25 16
 
 private def d2 : Differential where
   targets := #[150072, 171912, 190476, 204516, 218196, 241758, 259578, 274456, 326508, 348348, 414414,
@@ -166,45 +123,13 @@ private def d2 : Differential where
     5312885791038551163150, 10053627804821404844304, 10072075393337224790292,
     14812816844174386462998, 81634473512141083]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_12 : Covers (d2.rowOK support 2) 12 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_18 : Covers (d2.rowOK support 2) 18 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_24 : Covers (d2.rowOK support 2) 24 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_30 : Covers (d2.rowOK support 2) 30 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_from6len12 : Covers (d2.rowOK support 2) 6 12 :=
-  Covers.join (a := 6) (b := 6) (c := 6) rows2_6 rows2_12
-private theorem rows2_from0len18 : Covers (d2.rowOK support 2) 0 18 :=
-  Covers.join (a := 0) (b := 6) (c := 12) rows2_0 rows2_from6len12
-private theorem rows2_from24len12 : Covers (d2.rowOK support 2) 24 12 :=
-  Covers.join (a := 24) (b := 6) (c := 6) rows2_24 rows2_30
-private theorem rows2_from18len18 : Covers (d2.rowOK support 2) 18 18 :=
-  Covers.join (a := 18) (b := 6) (c := 12) rows2_18 rows2_from24len12
-private theorem rows2_from0len36 : Covers (d2.rowOK support 2) 0 36 :=
-  Covers.join (a := 0) (b := 18) (c := 18) rows2_from0len18 rows2_from18len18
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_from0len36
+verify_ranges rows2 (d2.rowOK support 2) 36 6
 
-private theorem plusCols2_0 : Covers (d2.colOK support plus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols2 : ∀ i, d2.colOK support plus i = true :=
-  Covers.all plusCols2_0
+verify_ranges plusCols2 (d2.colOK support plus) 13 13
 
-private theorem minusCols2_0 : Covers (d2.colOK support minus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols2 : ∀ i, d2.colOK support minus i = true :=
-  Covers.all minusCols2_0
+verify_ranges minusCols2 (d2.colOK support minus) 13 13
 
-private theorem transposeCols2_0 : Covers (d2.colOK support transpose) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true :=
-  Covers.all transposeCols2_0
+verify_ranges transposeCols2 (d2.colOK support transpose) 13 13
 
 private def d3 : Differential where
   targets := #[125736, 153816, 159588, 182988, 195228, 196040, 202554, 232254, 233220, 248820, 296010,
@@ -220,45 +145,13 @@ private def d3 : Differential where
     5312885785541076713740, 10053627799323913749004, 10072075387839733563922,
     14812816838676912144658, 81628976004137752]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_12 : Covers (d3.rowOK support 3) 12 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_18 : Covers (d3.rowOK support 3) 18 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_24 : Covers (d3.rowOK support 3) 24 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_30 : Covers (d3.rowOK support 3) 30 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_from6len12 : Covers (d3.rowOK support 3) 6 12 :=
-  Covers.join (a := 6) (b := 6) (c := 6) rows3_6 rows3_12
-private theorem rows3_from0len18 : Covers (d3.rowOK support 3) 0 18 :=
-  Covers.join (a := 0) (b := 6) (c := 12) rows3_0 rows3_from6len12
-private theorem rows3_from24len12 : Covers (d3.rowOK support 3) 24 12 :=
-  Covers.join (a := 24) (b := 6) (c := 6) rows3_24 rows3_30
-private theorem rows3_from18len18 : Covers (d3.rowOK support 3) 18 18 :=
-  Covers.join (a := 18) (b := 6) (c := 12) rows3_18 rows3_from24len12
-private theorem rows3_from0len36 : Covers (d3.rowOK support 3) 0 36 :=
-  Covers.join (a := 0) (b := 18) (c := 18) rows3_from0len18 rows3_from18len18
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_from0len36
+verify_ranges rows3 (d3.rowOK support 3) 36 6
 
-private theorem plusCols3_0 : Covers (d3.colOK support plus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols3 : ∀ i, d3.colOK support plus i = true :=
-  Covers.all plusCols3_0
+verify_ranges plusCols3 (d3.colOK support plus) 13 13
 
-private theorem minusCols3_0 : Covers (d3.colOK support minus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols3 : ∀ i, d3.colOK support minus i = true :=
-  Covers.all minusCols3_0
+verify_ranges minusCols3 (d3.colOK support minus) 13 13
 
-private theorem transposeCols3_0 : Covers (d3.colOK support transpose) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true :=
-  Covers.all transposeCols3_0
+verify_ranges transposeCols3 (d3.colOK support transpose) 13 13
 
 theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
   intro t ht
@@ -333,33 +226,13 @@ private def d0 : Differential where
     269091334, 9942900212737, 9947295843075, 1156582929968333572, 17652383482374,
     1517432759122723335, 23158481355018]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_12 : Covers (d0.rowOK support 0) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_from6len11 : Covers (d0.rowOK support 0) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows0_6 rows0_12
-private theorem rows0_from0len17 : Covers (d0.rowOK support 0) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows0_0 rows0_from6len11
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_from0len17
+verify_ranges rows0 (d0.rowOK support 0) 17 6
 
-private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
-  Covers.all plusCols0_0
+verify_ranges plusCols0 (d0.colOK support plus) 13 13
 
-private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
-  Covers.all minusCols0_0
+verify_ranges minusCols0 (d0.colOK support minus) 13 13
 
-private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
-  Covers.all transposeCols0_0
+verify_ranges transposeCols0 (d0.colOK support transpose) 13 13
 
 private def d2 : Differential where
   targets := #[]
@@ -367,18 +240,7 @@ private def d2 : Differential where
   rows := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_12 : Covers (d2.rowOK support 2) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_from6len11 : Covers (d2.rowOK support 2) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows2_6 rows2_12
-private theorem rows2_from0len17 : Covers (d2.rowOK support 2) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows2_0 rows2_from6len11
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_from0len17
+verify_ranges rows2 (d2.rowOK support 2) 17 6
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -394,33 +256,13 @@ private def d3 : Differential where
   columns := #[1146856997632, 75438631048904962, 147776609141916162, 148058088413725189,
     220396062211768581, 220677541483643656]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_12 : Covers (d3.rowOK support 3) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_from6len11 : Covers (d3.rowOK support 3) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows3_6 rows3_12
-private theorem rows3_from0len17 : Covers (d3.rowOK support 3) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows3_0 rows3_from6len11
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_from0len17
+verify_ranges rows3 (d3.rowOK support 3) 17 6
 
-private theorem plusCols3_0 : Covers (d3.colOK support plus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols3 : ∀ i, d3.colOK support plus i = true :=
-  Covers.all plusCols3_0
+verify_ranges plusCols3 (d3.colOK support plus) 6 6
 
-private theorem minusCols3_0 : Covers (d3.colOK support minus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols3 : ∀ i, d3.colOK support minus i = true :=
-  Covers.all minusCols3_0
+verify_ranges minusCols3 (d3.colOK support minus) 6 6
 
-private theorem transposeCols3_0 : Covers (d3.colOK support transpose) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols3 : ∀ i, d3.colOK support transpose i = true :=
-  Covers.all transposeCols3_0
+verify_ranges transposeCols3 (d3.colOK support transpose) 6 6
 
 theorem plus_harmonic : HarmonicKernel (Sparse.eval (poly support plus)) := by
   intro t ht
@@ -495,33 +337,13 @@ private def d0 : Differential where
     1147109245445, 269156870, 9947295712003, 1156582929968202500, 17652383482374,
     1517432759122723336, 23158481355019]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_6 : Covers (d0.rowOK support 0) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_12 : Covers (d0.rowOK support 0) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_from6len11 : Covers (d0.rowOK support 0) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows0_6 rows0_12
-private theorem rows0_from0len17 : Covers (d0.rowOK support 0) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows0_0 rows0_from6len11
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_from0len17
+verify_ranges rows0 (d0.rowOK support 0) 17 6
 
-private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
-  Covers.all plusCols0_0
+verify_ranges plusCols0 (d0.colOK support plus) 13 13
 
-private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
-  Covers.all minusCols0_0
+verify_ranges minusCols0 (d0.colOK support minus) 13 13
 
-private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 13 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
-  Covers.all transposeCols0_0
+verify_ranges transposeCols0 (d0.colOK support transpose) 13 13
 
 private def d2 : Differential where
   targets := #[78416, 93288, 99528, 118404, 126324, 150282]
@@ -531,33 +353,13 @@ private def d2 : Differential where
   columns := #[1138267063040, 75438622458970370, 147776600551981570, 148058088413725189,
     220396062211834117, 220677541483709194]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_6 : Covers (d2.rowOK support 2) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_12 : Covers (d2.rowOK support 2) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_from6len11 : Covers (d2.rowOK support 2) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows2_6 rows2_12
-private theorem rows2_from0len17 : Covers (d2.rowOK support 2) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows2_0 rows2_from6len11
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_from0len17
+verify_ranges rows2 (d2.rowOK support 2) 17 6
 
-private theorem plusCols2_0 : Covers (d2.colOK support plus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols2 : ∀ i, d2.colOK support plus i = true :=
-  Covers.all plusCols2_0
+verify_ranges plusCols2 (d2.colOK support plus) 6 6
 
-private theorem minusCols2_0 : Covers (d2.colOK support minus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols2 : ∀ i, d2.colOK support minus i = true :=
-  Covers.all minusCols2_0
+verify_ranges minusCols2 (d2.colOK support minus) 6 6
 
-private theorem transposeCols2_0 : Covers (d2.colOK support transpose) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols2 : ∀ i, d2.colOK support transpose i = true :=
-  Covers.all transposeCols2_0
+verify_ranges transposeCols2 (d2.colOK support transpose) 6 6
 
 private def d3 : Differential where
   targets := #[]
@@ -565,18 +367,7 @@ private def d3 : Differential where
   rows := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_6 : Covers (d3.rowOK support 3) 6 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_12 : Covers (d3.rowOK support 3) 12 5 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_from6len11 : Covers (d3.rowOK support 3) 6 11 :=
-  Covers.join (a := 6) (b := 6) (c := 5) rows3_6 rows3_12
-private theorem rows3_from0len17 : Covers (d3.rowOK support 3) 0 17 :=
-  Covers.join (a := 0) (b := 6) (c := 11) rows3_0 rows3_from6len11
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_from0len17
+verify_ranges rows3 (d3.rowOK support 3) 17 6
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -635,29 +426,13 @@ private def d0 : Differential where
   rows := #[201392896, 134351360, 6609988356609, 50598402, 2220515136003, 6148, 6149]
   columns := #[167838464, 167906304, 19804127889409, 302253570, 26409770943235, 403046916]
 
-private theorem rows0_0 : Covers (d0.rowOK support 0) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_6 : Covers (d0.rowOK support 0) 6 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows0_from0len7 : Covers (d0.rowOK support 0) 0 7 :=
-  Covers.join (a := 0) (b := 6) (c := 1) rows0_0 rows0_6
-private theorem rows0 : ∀ i, d0.rowOK support 0 i = true :=
-  Covers.all rows0_from0len7
+verify_ranges rows0 (d0.rowOK support 0) 7 6
 
-private theorem plusCols0_0 : Covers (d0.colOK support plus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem plusCols0 : ∀ i, d0.colOK support plus i = true :=
-  Covers.all plusCols0_0
+verify_ranges plusCols0 (d0.colOK support plus) 6 6
 
-private theorem minusCols0_0 : Covers (d0.colOK support minus) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem minusCols0 : ∀ i, d0.colOK support minus i = true :=
-  Covers.all minusCols0_0
+verify_ranges minusCols0 (d0.colOK support minus) 6 6
 
-private theorem transposeCols0_0 : Covers (d0.colOK support transpose) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem transposeCols0 : ∀ i, d0.colOK support transpose i = true :=
-  Covers.all transposeCols0_0
+verify_ranges transposeCols0 (d0.colOK support transpose) 6 6
 
 private def d2 : Differential where
   targets := #[]
@@ -665,14 +440,7 @@ private def d2 : Differential where
   rows := #[0, 0, 0, 0, 0, 0, 0]
   columns := #[]
 
-private theorem rows2_0 : Covers (d2.rowOK support 2) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_6 : Covers (d2.rowOK support 2) 6 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows2_from0len7 : Covers (d2.rowOK support 2) 0 7 :=
-  Covers.join (a := 0) (b := 6) (c := 1) rows2_0 rows2_6
-private theorem rows2 : ∀ i, d2.rowOK support 2 i = true :=
-  Covers.all rows2_from0len7
+verify_ranges rows2 (d2.rowOK support 2) 7 6
 
 private theorem plusCols2 : ∀ i, d2.colOK support plus i = true := fun i ↦ Fin.elim0 i
 
@@ -686,14 +454,7 @@ private def d3 : Differential where
   rows := #[0, 0, 0, 0, 0, 0, 0]
   columns := #[]
 
-private theorem rows3_0 : Covers (d3.rowOK support 3) 0 6 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_6 : Covers (d3.rowOK support 3) 6 1 :=
-  covers_of_check (by decide +kernel)
-private theorem rows3_from0len7 : Covers (d3.rowOK support 3) 0 7 :=
-  Covers.join (a := 0) (b := 6) (c := 1) rows3_0 rows3_6
-private theorem rows3 : ∀ i, d3.rowOK support 3 i = true :=
-  Covers.all rows3_from0len7
+verify_ranges rows3 (d3.rowOK support 3) 7 6
 
 private theorem plusCols3 : ∀ i, d3.colOK support plus i = true := fun i ↦ Fin.elim0 i
 

@@ -142,7 +142,7 @@ theorem layer_positive {n : ℕ} (S : Fin n → Support) (c : Fin n → Array �
     {K : Kernel} (hp : Positive K)
     (he : K = Sparse.eval (joinList (List.ofFn fun i ↦ keepThrough ((S i).tagged false (c i)))))
     (target : Terms)
-    (hf : joinList (List.ofFn fun i ↦ (S i).tagged true (c i)) = target) :
+    (hf : Sparse.eval (joinList (List.ofFn fun i ↦ (S i).tagged true (c i))) = Sparse.eval target) :
     Positive (Sparse.eval target) := by
   let parts := List.ofFn fun i ↦ (S i).piece (c i)
   have hm : ∀ p ∈ parts, ∃ i, p = (S i).piece (c i) := by
