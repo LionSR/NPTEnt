@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The NPTEnt contributors
+-/
+import QICLean.Algebra.Kronecker.PartialTranspose
+import QICLean.Channel.Entanglement.Separable
+
+/-!
+# Werner states from the symmetric-power certificates
+
+The four-dimensional and five-dimensional states have negative partial-transpose
+eigenvalues `-1/5984` and `-1/4640`. Both eigenvectors lie on the maximally
+entangled line.
+-/
+
+open scoped Matrix ComplexOrder
+open Matrix
+namespace NPTEnt.LowerWerner
+
+abbrev Space (d : ℕ) := Fin d × Fin d
+
+private noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ :=
+  (z : ℂ)⁻¹ • ((a : ℂ) • 1 - (b : ℂ) • swapMatrix d)
+
+/-- The four-dimensional Werner state prepared with the seventh symmetric power. -/
+noncomputable def four := form 4 399 100 5984
+
+/-- The five-dimensional Werner state prepared with the symmetric square. -/
+noncomputable def five := form 5 1547 311 37120
+
+private theorem form_pos (d a b z : ℕ) (h : b ≤ a) : (form d a b z).PosSemidef := by
+  have he : (a : ℂ) • (1 : Matrix (Space d) (Space d) ℂ) - (b : ℂ) • swapMatrix d =
+      ((a-b : ℕ) : ℂ) • 1 + (b : ℂ) • (1 - swapMatrix d) := by
+    rw [Nat.cast_sub h]
+    module
+  rw [form, he]
+  exact ((Matrix.PosSemidef.one.smul (show (0 : ℂ) ≤ ((a-b : ℕ) : ℂ) by positivity)).add
+    ((one_sub_swapMatrix_posSemidef d).smul (show (0 : ℂ) ≤ (b : ℂ) by positivity))).smul
+    (by positivity)
+
+private theorem trace_swap (d : ℕ) : (swapMatrix d).trace = (d : ℂ) := by
+  simp [Matrix.trace, Matrix.diag, Fintype.sum_prod_type, swapMatrix_apply, eq_comm]
+
+private theorem trace_form (d a b z : ℕ) : (form d a b z).trace =
+    (z : ℂ)⁻¹ * ((a : ℂ)*((d : ℂ)*d) - (b : ℂ)*d) := by
+  rw [form, Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
+    trace_swap, Matrix.trace_one]
+  simp [Fintype.card_prod, smul_eq_mul]
+
+/-- The unnormalized maximally entangled vector. -/
+def diagonal (d : ℕ) (p : Space d) : ℂ := if p.1 = p.2 then 1 else 0
+
+private theorem pt_swap (d : ℕ) : partialTransposeRight (swapMatrix d) =
+    Matrix.vecMulVec (diagonal d) (star (diagonal d)) := by
+  ext ⟨i,j⟩ ⟨k,l⟩
+  simp only [partialTransposeRight_apply, swapMatrix_apply, Matrix.vecMulVec_apply,
+    Pi.star_apply, diagonal]
+  by_cases hij : i = j <;> by_cases hkl : k = l <;> simp [hij, hkl, eq_comm]
+
+private theorem dot_diagonal (d : ℕ) : star (diagonal d) ⬝ᵥ diagonal d = (d : ℂ) := by
+  simp [dotProduct, diagonal, Fintype.sum_prod_type]
+
+private theorem eigen_form (d a b z : ℕ) : partialTransposeRight (form d a b z) *ᵥ diagonal d =
+    ((z : ℂ)⁻¹ * ((a : ℂ) - (b : ℂ)*d)) • diagonal d := by
+  have hone : partialTransposeRight (1 : Matrix (Space d) (Space d) ℂ) = 1 := by
+    rw [partialTransposeRight_eq_transpose_partialTransposeLeft, partialTransposeLeft_one,
+      Matrix.transpose_one]
+  change ((z : ℂ)⁻¹ • ((a : ℂ) • partialTransposeRight (1 : Matrix (Space d) (Space d) ℂ) -
+    (b : ℂ) • partialTransposeRight (swapMatrix d))) *ᵥ _ = _
+  rw [hone, pt_swap, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec,
+    Matrix.smul_mulVec, Matrix.one_mulVec, Matrix.vecMulVec_mulVec, dot_diagonal]
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul, Pi.sub_apply, MulOpposite.smul_eq_mul_unop,
+    MulOpposite.unop_op]
+  ring
+
+/-- Positivity and normalization of the four-dimensional state. -/
+theorem four_density : four.PosSemidef ∧ four.trace = 1 := by
+  exact ⟨form_pos _ _ _ _ (by decide), by norm_num [four, trace_form]⟩
+
+/-- Positivity and normalization of the five-dimensional state. -/
+theorem five_density : five.PosSemidef ∧ five.trace = 1 := by
+  exact ⟨form_pos _ _ _ _ (by decide), by norm_num [five, trace_form]⟩
+
+/-- Explicit negative eigenvalue in dimension four. -/
+theorem four_eigen : partialTransposeRight four *ᵥ diagonal 4 =
+    (- (5984 : ℂ)⁻¹) • diagonal 4 := by norm_num [four, eigen_form]
+
+/-- Explicit negative eigenvalue in dimension five. -/
+theorem five_eigen : partialTransposeRight five *ᵥ diagonal 5 =
+    (- (4640 : ℂ)⁻¹) • diagonal 5 := by norm_num [five, eigen_form]
+
+/-- The four-dimensional state is NPT. -/
+theorem four_npt : ¬ Matrix.IsPPT four := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have e := h.dotProduct_mulVec_nonneg (diagonal 4)
+  rw [four_eigen, dotProduct_smul, dot_diagonal] at e
+  norm_num [smul_eq_mul, Complex.le_def] at e
+
+/-- The five-dimensional state is NPT. -/
+theorem five_npt : ¬ Matrix.IsPPT five := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have e := h.dotProduct_mulVec_nonneg (diagonal 5)
+  rw [five_eigen, dotProduct_smul, dot_diagonal] at e
+  norm_num [smul_eq_mul, Complex.le_def] at e
+
+end NPTEnt.LowerWerner

@@ -63,6 +63,8 @@ Both theorems follow from the uniform Bell-overlap bound $(1 + \sqrt{2})/4 < 1$ 
 
 Beyond the baseline state $\rho$, [`scripts/check_additional_certificates.py`](scripts/check_additional_certificates.py) checks exact rational single-copy certificates for three further NPT states: $\rho(8, -75/569)$, $\rho(9, -125/1004)$, and a non-Werner perturbation at $d = 8$. Related depolarization, filtering, higher-dimensional, and interpolation families are discussed in [additional candidates](docs/additional-candidates.md) and [example families](docs/example-families.md). These are exact computational checks and mathematical notes, not Lean proofs.
 
+Symmetric auxiliary powers give rational certificates for $(399I-100F)/5984$ in local dimension four and $(1547I-311F)/37120$ in dimension five. In dimension three, separating inequalities exclude the covariant symmetric-power construction at every degree from 1 through 32. [Symmetric-power certificates](docs/symmetric-power-certificates.md) · [Compression bound](docs/dimension-compression.md)
+
 ## Build and verify
 
 Install [`elan`](https://github.com/leanprover/elan) and Python 3.10 or newer, then fetch the Mathlib cache and build:
