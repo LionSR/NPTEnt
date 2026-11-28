@@ -1,53 +1,71 @@
 # QICLean integration
 
 General entanglement theory belongs in QICLean; NPTEnt contains the explicit
-state, local maps, certificate data and their mathematical application. The
-review branch is [feature/nptent-foundations](https://github.com/LionSR/QICLean/tree/feature/nptent-foundations),
-with [draft PR #1245](https://github.com/LionSR/QICLean/pull/1245). It is not
-merged into QICLean main.
+state, local maps, certificate data, and their mathematical application. The
+initial foundations landed in QICLean main via
+[PR #1245](https://github.com/LionSR/QICLean/pull/1245), and the unified Cirac
+LOCC, distillability, witness, and superactivation theory is on branch
+[feat/cirac-locc-distillability](https://github.com/LionSR/QICLean/tree/feat/cirac-locc-distillability)
+in [PR #1252](https://github.com/LionSR/QICLean/pull/1252).
 
-NPTEnt uses published immutable QICLean commit
-`161d69c283c27a7ca4bd4418a353e565f6314c1b`, recorded in lakefile.toml and
-lake-manifest.json. This extends the previous `6157520a` checkpoint with only
-standard finite-copy criteria and reusable tensor operations (plus their
-upstream import manifest and documentation). There is no absolute path dependency. The temporary
-NPTEnt/Quantum implementation has been removed; generic development must not
-reintroduce duplicate declarations downstream.
+NPTEnt pins published immutable QICLean commit
+`fc388798212ca57550d173cd2e9071dbe82867ae` in `lakefile.toml` and
+`lake-manifest.json`. There is no absolute path dependency. Former downstream
+copies `NPTEnt.RecurrenceAmplification`, `NPTEnt.QubitRecurrence`, and
+`NPTEnt.TwoQubitDistillability` have been upstreamed into QICLean and deleted
+from NPTEnt so generic definitions and theorems exist in a single canonical
+place.
 
 ## Mathematical boundary
 
-QICLean owns tensor stability of symmetric order intervals, auxiliary-map and
-Choi-certificate criteria, the two-form spectral split, coherence and overlap
-inequalities, separable operations, finite-round LOCC and operational
-distillation. It also owns the standard finite-copy distillability definitions,
-Schmidt-rank-two/filter criterion and reusable separable-operation tensor and
-copy-regrouping operations. The explicit two-qubit NPT-to-filtered-Bell construction,
-12-element twirl, parity-filter recurrence, finite amplification and uniform-cap
-to finite-copy-undistillability bridge live downstream in
-`NPTEnt.TwoQubitDistillability`, `NPTEnt.QubitRecurrence` and
-`NPTEnt.RecurrenceAmplification`. These are not duplicated in `NPTEnt/Quantum`. A general criterion has explicit natural hypotheses. Its
-existence does not establish the concrete certificate: the application must
-discharge phase support, symmetry transport, finite positivity and the kernel
-identity with checked proofs. Consult the blueprint for current coverage.
+QICLean owns:
+
+- Tensor stability of symmetric order intervals, auxiliary-map and
+  Choi-certificate criteria, the two-form spectral split, and coherence and
+  Bell-overlap inequalities.
+- Finite-copy distillability definitions, two-qubit filter/coisometry and
+  Bell-fraction criteria, the 12-element finite isotropic twirl, bilateral
+  parity filtering, rational recurrence amplification, and uniform Bell-overlap
+  obstructions (`RecurrenceAmplification`, `QubitRecurrence`,
+  `TwoQubitDistillability`, `FiniteCopyDistillability`,
+  `SeparableOperationTensor`).
+- Bipartite Choi isomorphism, local Bell-filter recovery, separable-map
+  characterizations, and completely PPT-preserving maps (`BipartiteChoi`,
+  `CompletelyPPTPreserving`).
+- Kraus-Lewenstein-Cirac distillation witnesses, decomposability
+  characterizations, $N$-copy PPT superactivation, and non-decomposable
+  entanglement witness construction (`DistillationWitness`, `Superactivation`).
+- Operational LOCC distillability and asymptotic distillable entanglement on
+  QICLean's single circuit model (`Distillation`, `BipartiteCircuit`,
+  `LOCCRecurrence`, `OperationalDistillability`), including the topological
+  closures `IsBipartiteLOCCClosure` and `IsSeparableTPChannelClosure`, the
+  pure-target Fuchs-van de Graaf bound, constructive finite-round LOCC
+  repeat-until-success amplification, and equivalence with finite-copy
+  distillability across finite-round LOCC, its closure, separable TP channels,
+  and their closure.
+
+NPTEnt owns only the paper-specific objects:
+
+- The dimension-8 Werner state `NPTEnt.Werner`,
+- The explicit local CP maps `NPTEnt.LocalMaps`,
+- The exact rational Appendix A certificate and symmetry-reduced LDL checks
+  `NPTEnt.Certificate.*`,
+- The concrete assembly and endpoints `NPTEnt.Main`.
 
 External programs may discover rational witnesses. The accepted mathematical
 argument is self-contained over QICLean and Mathlib; numerical output is not a
-proof assumption. CertifiedGaps is a methodological reference, not a dependency.
+proof assumption.
 
-## API cleanup
+## API hygiene
 
-The integration reuses original library laws rather than keeping aliases:
+All five Cirac-line developments live on QICLean's single canonical API with no
+parallel definition hierarchies:
 
-| Former staging alias | Replacement |
-| --- | --- |
-| QuantumInfo.SeparableOperation.IsTP.isTraceNonincreasing | KrausFamily.IsTP.isTraceNonincreasing |
-| QuantumInfo.SeparableOperation.trace_map | KrausFamily.trace_map on S.toKrausFamily |
-| QuantumInfo.SeparableOperation.trace_map_le | KrausFamily.trace_map_le on S.toKrausFamily |
-| QuantumCircuit.IsFiniteRoundLOCC.id | QuantumCircuit.IsAdaptiveProtocol.id |
-| QuantumCircuit.IsFiniteRoundLOCC.comp | QuantumCircuit.IsAdaptiveProtocol.comp |
-| QuantumCircuit.IsFiniteRoundLOCC.isKrausCPTP | QuantumCircuit.IsAdaptiveProtocol.isKrausCPTP |
-
-Current QICLean policy excludes committed Lean test fixtures. Check sources
-and axioms during development using ignored scratch files or stdin, then
-remove diagnostic commands before committing. Concrete certificate theorems
-are mathematical results and belong in NPTEnt production modules.
+- `QuantumCircuit.minDistillationError`, `QuantumCircuit.distillableEntanglement`,
+  and `QuantumCircuit.IsOperationallyDistillable` (defined directly via single-pair
+  `minDistillationError P ρ N 1`).
+- `QuantumCircuit.Circuit (Geometry.sites Bool) KrausGate` for finite-round
+  adaptive LOCC circuits, plus `ClosureClass` for topological closures.
+- `Matrix.rectangularChoiLinearEquiv` for bipartite Choi operators.
+- `QuantumInfo.bipartiteCopies`, `Matrix.omegaProj`, `Matrix.HasSchmidtRankLE`,
+  `Matrix.IsSeparable`, `Matrix.IsPPT`, and `Matrix.IsDecomposableWitness`.

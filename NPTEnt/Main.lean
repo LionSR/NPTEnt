@@ -3,26 +3,28 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.TwoQubitDistillability
 import NPTEnt.Werner
 import NPTEnt.LocalMaps
 import NPTEnt.Certificate.Operators
 import NPTEnt.Certificate.Verification
 import QICLean.Channel.Entanglement.ChoiCertificate
 import QICLean.Channel.Entanglement.BellOverlapBound
+import QICLean.Channel.Entanglement.TwoQubitDistillability
+import QICLean.Channel.Entanglement.Superactivation
 import QICLean.Circuit.Model.Distillation
+import QICLean.Circuit.Model.OperationalDistillability
 
 /-!
-# Main Assembly: NPT Finite-Copy Undistillability and Zero Finite-Round LOCC Rate
+# Main Assembly: NPT Bound Entanglement, Operational LOCC Undistillability, and Superactivation
 
 This file connects the concrete dimension-8 Werner state `Werner.rho`, the local CP maps
 `LocalMaps.L`, `LocalMaps.M`, and `LocalMaps.C = L ⊗ M`, the unconditionally verified
-Appendix A certificate `Certificate.appendixA_certificate`, and QICLean's
-`ChoiCertificate`, `BellOverlapBound`, and `Distillation` frameworks.
+Appendix A certificate `Certificate.appendixA_certificate`, and QICLean's unified entanglement
+distillability, witness, superactivation, and operational LOCC frameworks.
 
 ## Scope
 
-The main operational results established here for `Werner.rho` are:
+The main operational and structural results established here for `Werner.rho` are:
 1. Unconditional all-copy Bell-overlap cap `(1 + √2) / 4` for every finite product-Kraus
    `SeparableOperation` (`bellOverlap_separableOperation_le`,
    `bellOverlap_normalized_separableOperation_le`,
@@ -31,13 +33,17 @@ The main operational results established here for `Werner.rho` are:
    witness formulation (`isFiniteCopyUndistillable_rho`, `npt_finiteCopyUndistillable`), with
    explicit nonnegative partial-transpose expectations in both Alice and Bob conventions
    on every positive copy number.
-3. Zero distillable entanglement rate under finite-round, finite-outcome bipartite LOCC
-   (`distillableEntanglement_isBipartiteFiniteRoundLOCC_rho_eq_zero`,
-   `npt_zero_finiteRoundLOCC_distillableEntanglement`).
-
-The finite-copy conclusion uses the proved two-qubit filtering and finite SEP recurrence
-amplification bridge, not an assumed equivalence with positive asymptotic rate. No closure
-or infinite-round LOCC extension is claimed.
+3. Operational single-pair undistillability (`¬ IsOperationallyDistillable`) across
+   `IsBipartiteFiniteRoundLOCC`, `IsBipartiteLOCCClosure` (covering infinite-round LOCC),
+   `IsSeparableTPChannel`, and `IsSeparableTPChannelClosure`, together with zero asymptotic
+   distillable entanglement rate `distillableEntanglement P Werner.rho = 0` across all four
+   protocol classes (`npt_bound_entangled`).
+4. For every positive copy number `N`, non-decomposability of the Kraus–Lewenstein–Cirac
+   entanglement witness `klcWitnessCopies N Werner.rho` and existence of a trace-one PPT
+   entangled (hence operationally `IsBipartiteLOCCClosure`-undistillable) state `σ` such that
+   `bipartiteTensor (bipartiteCopies N Werner.rho) σ` is both `1`-distillable and
+   operationally distillable by finite-round LOCC
+   (`klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactivation`).
 -/
 
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Kronecker
@@ -337,7 +343,7 @@ theorem hasUniformBellOverlapCap_rho :
 Dür–Cirac–Lewenstein–Bruß Schmidt-rank-at-most-two witness formulation. -/
 theorem isFiniteCopyUndistillable_rho :
     QuantumInfo.IsFiniteCopyUndistillable Werner.rho := by
-  apply TwoQubitDistillability.isFiniteCopyUndistillable_of_uniform_bellOverlap_cap
+  apply QuantumInfo.isFiniteCopyUndistillable_of_uniform_bellOverlap_cap
     Werner.rho_posSemidef (c := (1 + Real.sqrt 2) / 4)
   · nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
       Real.sqrt_nonneg (2 : ℝ)]
@@ -400,9 +406,9 @@ theorem distillableEntanglement_isBipartiteFiniteRoundLOCC_rho_eq_zero :
   have hcap_lt_one : (1 + Real.sqrt 2) / 4 < 1 := by
     nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
       Real.sqrt_nonneg (2 : ℝ)]
-  exact
-    QuantumCircuit.distillableEntanglement_isBipartiteFiniteRoundLOCC_eq_zero_of_uniformBellOverlapCap
-      Werner.trace_rho hcap_lt_one hasUniformBellOverlapCap_rho
+  open QuantumCircuit in
+  exact distillableEntanglement_isBipartiteFiniteRoundLOCC_eq_zero_of_uniformBellOverlapCap
+    Werner.trace_rho hcap_lt_one hasUniformBellOverlapCap_rho
 
 /-- Combined unconditional theorem for the concrete dimension-8 Werner state `Werner.rho`:
 it is a valid trace-one NPT entangled density matrix satisfying the uniform all-copy
@@ -419,5 +425,132 @@ theorem npt_zero_finiteRoundLOCC_distillableEntanglement :
   ⟨Werner.rho_posSemidef, Werner.trace_rho,
     Werner.rho_not_posSemidef_partialTransposeRight, Werner.rho_not_isSeparable,
     hasUniformBellOverlapCap_rho, distillableEntanglement_isBipartiteFiniteRoundLOCC_rho_eq_zero⟩
+
+/-- `Werner.rho` is not operationally distillable under the topological closure of
+trace-preserving product-Kraus separable channels. -/
+theorem not_isOperationallyDistillable_isSeparableTPChannelClosure_rho :
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsSeparableTPChannelClosure Werner.rho :=
+  QuantumCircuit.not_isOperationallyDistillable_of_isFiniteCopyUndistillable
+    (fun h => h) Werner.rho_posSemidef Werner.trace_rho isFiniteCopyUndistillable_rho
+
+/-- `Werner.rho` is not operationally distillable under trace-preserving product-Kraus
+separable channels. -/
+theorem not_isOperationallyDistillable_isSeparableTPChannel_rho :
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsSeparableTPChannel Werner.rho :=
+  QuantumCircuit.not_isOperationallyDistillable_of_isFiniteCopyUndistillable
+    (QuantumCircuit.classLe_closureClass QuantumCircuit.IsSeparableTPChannel)
+    Werner.rho_posSemidef Werner.trace_rho isFiniteCopyUndistillable_rho
+
+/-- `Werner.rho` is not operationally distillable under the topological closure of
+finite-round bipartite LOCC (covering infinite-round LOCC). -/
+theorem not_isOperationallyDistillable_isBipartiteLOCCClosure_rho :
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsBipartiteLOCCClosure Werner.rho :=
+  QuantumCircuit.not_isOperationallyDistillable_of_isFiniteCopyUndistillable
+    QuantumCircuit.classLe_isBipartiteLOCCClosure_isSeparableTPChannelClosure
+    Werner.rho_posSemidef Werner.trace_rho isFiniteCopyUndistillable_rho
+
+/-- `Werner.rho` is not operationally distillable under finite-round bipartite LOCC. -/
+theorem not_isOperationallyDistillable_isBipartiteFiniteRoundLOCC_rho :
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsBipartiteFiniteRoundLOCC Werner.rho :=
+  fun h => not_isOperationallyDistillable_isBipartiteLOCCClosure_rho
+    (h.mono (QuantumCircuit.classLe_closureClass QuantumCircuit.IsBipartiteFiniteRoundLOCC))
+
+/-- Unconditional zero asymptotic distillable entanglement rate for `Werner.rho` under the
+topological closure of trace-preserving product-Kraus separable channels. -/
+theorem distillableEntanglement_isSeparableTPChannelClosure_rho_eq_zero :
+    QuantumCircuit.distillableEntanglement
+      QuantumCircuit.IsSeparableTPChannelClosure Werner.rho = 0 :=
+  QuantumCircuit.distillableEntanglement_eq_zero_of_isFiniteCopyUndistillable
+    (fun h => h) Werner.rho_posSemidef Werner.trace_rho isFiniteCopyUndistillable_rho
+
+/-- Unconditional zero asymptotic distillable entanglement rate for `Werner.rho` under the
+topological closure of finite-round bipartite LOCC (covering infinite-round LOCC). -/
+theorem distillableEntanglement_isBipartiteLOCCClosure_rho_eq_zero :
+    QuantumCircuit.distillableEntanglement
+      QuantumCircuit.IsBipartiteLOCCClosure Werner.rho = 0 :=
+  QuantumCircuit.distillableEntanglement_eq_zero_of_isFiniteCopyUndistillable
+    QuantumCircuit.classLe_isBipartiteLOCCClosure_isSeparableTPChannelClosure
+    Werner.rho_posSemidef Werner.trace_rho isFiniteCopyUndistillable_rho
+
+/-- **KLC non-decomposable entanglement witness and operational PPT superactivation for
+`Werner.rho`:** for every positive copy number `N`,
+1. `klcWitnessCopies N Werner.rho` is a Hermitian, trace-one, non-PSD, block-positive,
+   non-decomposable entanglement witness; and
+2. there exists a trace-one PPT entangled state `σ` (which is operationally undistillable under
+   `IsBipartiteLOCCClosure` and `IsSeparableTPChannelClosure`) such that
+   `bipartiteTensor (bipartiteCopies N Werner.rho) σ` is both `1`-distillable and
+   operationally distillable by finite-round LOCC. -/
+theorem klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactivation
+    {N : ℕ} (hN : 0 < N) :
+    ((QuantumInfo.klcWitnessCopies N Werner.rho).IsHermitian ∧
+      (QuantumInfo.klcWitnessCopies N Werner.rho).trace = 1 ∧
+      ¬ (QuantumInfo.klcWitnessCopies N Werner.rho).PosSemidef ∧
+      (∀ ψ : Fin (2 * 8 ^ N) × Fin (2 * 8 ^ N) → ℂ,
+        Matrix.HasSchmidtRankLE 1 ψ →
+          0 ≤ (QuantumInfo.klcWitnessCopies N Werner.rho *
+            Matrix.vecMulVec ψ (star ψ)).trace.re) ∧
+      ¬ Matrix.IsDecomposableWitness (QuantumInfo.klcWitnessCopies N Werner.rho)) ∧
+    ∃ (dC dD : ℕ) (σ : Matrix (Fin dC × Fin dD) (Fin dC × Fin dD) ℂ),
+      σ.PosSemidef ∧ σ.trace = 1 ∧ Matrix.IsPPT σ ∧ ¬ Matrix.IsSeparable σ ∧
+        ¬ QuantumCircuit.IsOperationallyDistillable
+            QuantumCircuit.IsBipartiteLOCCClosure σ ∧
+        ¬ QuantumCircuit.IsOperationallyDistillable
+            QuantumCircuit.IsSeparableTPChannelClosure σ ∧
+        QuantumInfo.IsNDistillable 1
+          (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ) ∧
+        QuantumCircuit.IsOperationallyDistillable
+          QuantumCircuit.IsBipartiteFiniteRoundLOCC
+          (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ) := by
+  obtain ⟨hwit, dC, dD, σ, hσpsd, hσtr, hσppt, hσent, h1dist⟩ :=
+    QuantumInfo.klcWitnessCopies_nonDecomposable_and_exists_ppt_entangled_superactivation
+      hN Werner.rho_posSemidef Werner.trace_rho Werner.rho_not_isPPT
+      (isFiniteCopyUndistillable_rho N)
+  have hXpsd :
+      (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ).PosSemidef :=
+    QuantumInfo.bipartiteTensor_posSemidef
+      (QuantumInfo.bipartiteCopies_posSemidef N Werner.rho_posSemidef) hσpsd
+  have hXtr :
+      (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ).trace = 1 := by
+    rw [QuantumInfo.trace_bipartiteTensor,
+      QuantumInfo.trace_bipartiteCopies_eq_one N Werner.trace_rho, hσtr, mul_one]
+  refine ⟨hwit, dC, dD, σ, hσpsd, hσtr, hσppt, hσent, ?_, ?_, h1dist, ?_⟩
+  · exact QuantumCircuit.not_isOperationallyDistillable_isBipartiteLOCCClosure_of_isPPT
+      hσpsd hσtr hσppt
+  · exact QuantumCircuit.not_isOperationallyDistillable_isSeparableTPChannelClosure_of_isPPT
+      hσpsd hσtr hσppt
+  · open QuantumCircuit in
+    exact isOperationallyDistillable_isBipartiteFiniteRoundLOCC_of_isFiniteCopyDistillable
+      hXpsd hXtr ⟨1, h1dist⟩
+
+/-- **Combined NPT bound-entanglement endpoint for `Werner.rho`:**
+the dimension-8 Werner state `(23 I - 3 F) / 1448` is a trace-one NPT entangled density matrix
+that is finite-copy undistillable, operationally undistillable under both the closure of
+finite-round LOCC (covering infinite-round LOCC) and the closure of separable TP channels,
+and has zero asymptotic distillable entanglement rate under both classes. -/
+theorem npt_bound_entangled :
+    Werner.rho.PosSemidef ∧
+    Werner.rho.trace = 1 ∧
+    ¬ (partialTransposeRight Werner.rho).PosSemidef ∧
+    ¬ Matrix.IsSeparable Werner.rho ∧
+    QuantumInfo.IsFiniteCopyUndistillable Werner.rho ∧
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsBipartiteLOCCClosure Werner.rho ∧
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsSeparableTPChannelClosure Werner.rho ∧
+    QuantumCircuit.distillableEntanglement
+      QuantumCircuit.IsBipartiteLOCCClosure Werner.rho = 0 ∧
+    QuantumCircuit.distillableEntanglement
+      QuantumCircuit.IsSeparableTPChannelClosure Werner.rho = 0 :=
+  ⟨Werner.rho_posSemidef, Werner.trace_rho,
+    Werner.rho_not_posSemidef_partialTransposeRight, Werner.rho_not_isSeparable,
+    isFiniteCopyUndistillable_rho,
+    not_isOperationallyDistillable_isBipartiteLOCCClosure_rho,
+    not_isOperationallyDistillable_isSeparableTPChannelClosure_rho,
+    distillableEntanglement_isBipartiteLOCCClosure_rho_eq_zero,
+    distillableEntanglement_isSeparableTPChannelClosure_rho_eq_zero⟩
 
 end NPTEnt.Main

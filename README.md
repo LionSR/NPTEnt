@@ -14,9 +14,9 @@ Website: [sirui-lu.com/NPTEnt](https://sirui-lu.com/NPTEnt/) ([blueprint](https:
 
 ## Background and attribution
 
-Whether every bipartite quantum state with negative partial transpose (NPT) can be distilled into Bell pairs by LOCC has been open since Horodecki, Horodecki, and Horodecki introduced bound entanglement in 1998. DiVincenzo, Shor, Smolin, Terhal, and Thapliyal (2000) and Dür, Cirac, Lewenstein, and Bruß (2000) conjectured that certain NPT Werner states are undistillable for every finite number of copies, and formulated the Schmidt-rank-two criterion for $N$-copy distillability. Shor, Smolin, and Terhal (2001) showed that bound-entangled NPT Werner states imply nonadditivity and nonconvexity of distillable entanglement.
+Whether every bipartite quantum state with negative partial transpose (NPT) can be distilled into Bell pairs by local operations and classical communication (LOCC) has been open since Horodecki, Horodecki, and Horodecki introduced bound entanglement in 1998. DiVincenzo, Shor, Smolin, Terhal, and Thapliyal (2000) and Dür, Cirac, Lewenstein, and Bruß (2000) conjectured that certain NPT Werner states are undistillable for every finite number of copies, and formulated the Schmidt-rank-two criterion for $N$-copy distillability. Lewenstein, Bruß, Cirac, Kraus, Kuś, Samsonowicz, Sanpera, and Tarrach (2000) proved that finite-copy distillability is equivalent to operational LOCC distillability, Cirac, Dür, Kraus, and Lewenstein (2001) characterized separable and completely PPT-preserving maps via the bipartite Choi correspondence, and Kraus, Lewenstein, and Cirac (2002) linked $N$-copy undistillability of NPT states to non-decomposable entanglement witnesses and superactivation by PPT bound entangled states. Piroli, Styliaris, and Cirac (2021) placed finite-round adaptive LOCC circuits and their topological closure in a unified circuit framework, while Shor, Smolin, and Terhal (2001) showed that bound-entangled NPT Werner states imply nonadditivity and nonconvexity of distillable entanglement.
 
-This repository formalizes the construction and single-copy certificate of Islam Faisal ([arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1)) over [QICLean](https://github.com/LionSR/QICLean), together with a self-contained Lean 4 proof of the Dür–Cirac–Lewenstein–Bruß all-$N$ undistillability criterion using two-qubit filtering and recurrence purification (following the two-qubit distillability reduction of Horodecki, Horodecki, and Horodecki, 1997).
+This repository formalizes the construction and exact rational single-copy certificate of Islam Faisal ([arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1)) over [QICLean](https://github.com/LionSR/QICLean), where the reusable general theory from all five Cirac-line papers (DCLB 2000, the 2000 primer, CDKL 2001, KLC 2002, and Piroli, Styliaris, and Cirac 2021) is formalized in a single unified framework.
 
 ## Verified results
 
@@ -35,29 +35,29 @@ where $F$ is the swap operator and $|u\rangle = \sum_{i=0}^{7} |i,i\rangle$. Eve
 | Single-copy certificate | $J + Q \succeq 0$, $J - Q \succeq 0$, $Q^{\Gamma_{\mathrm{in}}} \succeq 0$, and $(J - Q)(\vert u\rangle \otimes I) = 0$ on $(\mathbb{C}^8)^{\otimes 4}$ | [`appendixA_certificate`](NPTEnt/Certificate/Verification.lean), [`auxiliaryMapS_spec`](NPTEnt/Main.lean) |
 | All-copy Bell-overlap cap | $\mathrm{Tr}(\Omega_2\,\Lambda(\rho^{\otimes N})) \le \frac{1+\sqrt{2}}{4}\mathrm{Tr}(\Lambda(\rho^{\otimes N}))$ for every $N \ge 1$ and every separable operation $\Lambda$ into two qubits | [`bellOverlap_separableOperation_le`](NPTEnt/Main.lean), [`bellOverlap_normalized_separableOperation_le`](NPTEnt/Main.lean), [`hasUniformBellOverlapCap_rho`](NPTEnt/Main.lean) |
 | Finite-copy undistillability | $\langle\psi\vert(\rho^{\otimes N})^{T_A}\vert\psi\rangle \ge 0$ and $\langle\psi\vert(\rho^{\otimes N})^{T_B}\vert\psi\rangle \ge 0$ for every $N > 0$ and every vector $\psi$ of Schmidt rank at most $2$ | [`isFiniteCopyUndistillable_rho`](NPTEnt/Main.lean), [`npt_finiteCopyUndistillable`](NPTEnt/Main.lean) |
-| Zero finite-round LOCC rate | $E_D(\rho) = 0$ for finite-round LOCC with finitely many outcomes | [`distillableEntanglement_isBipartiteFiniteRoundLOCC_rho_eq_zero`](NPTEnt/Main.lean), [`npt_zero_finiteRoundLOCC_distillableEntanglement`](NPTEnt/Main.lean) |
+| Operational undistillability and zero rate | Not operationally distillable and $E_D(\rho) = 0$ under finite-round LOCC, its closure (covering infinite-round LOCC), separable channels, and their closure | [`not_isOperationallyDistillable_isBipartiteLOCCClosure_rho`](NPTEnt/Main.lean), [`distillableEntanglement_isBipartiteLOCCClosure_rho_eq_zero`](NPTEnt/Main.lean), [`npt_bound_entangled`](NPTEnt/Main.lean) |
+| Non-decomposable witnesses and PPT superactivation | For every $N > 0$, $W_{\rho^{\otimes N}} = \Omega_2 \boxtimes (\rho^{\otimes N})^{T_A}$ is a non-decomposable entanglement witness, and there exists a PPT entangled state $\sigma$ such that $\rho^{\otimes N} \boxtimes \sigma$ is operationally distillable by finite-round LOCC | [`klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactivation`](NPTEnt/Main.lean) |
 
-The two combined theorems in [`NPTEnt/Main.lean`](NPTEnt/Main.lean) are:
+The combined bound-entanglement theorem in [`NPTEnt/Main.lean`](NPTEnt/Main.lean) is:
 
 ```lean
-theorem npt_finiteCopyUndistillable :
+theorem npt_bound_entangled :
     Werner.rho.PosSemidef ∧
     Werner.rho.trace = 1 ∧
     ¬ (partialTransposeRight Werner.rho).PosSemidef ∧
     ¬ Matrix.IsSeparable Werner.rho ∧
-    QuantumInfo.IsFiniteCopyUndistillable Werner.rho
-
-theorem npt_zero_finiteRoundLOCC_distillableEntanglement :
-    Werner.rho.PosSemidef ∧
-    Werner.rho.trace = 1 ∧
-    ¬ (partialTransposeRight Werner.rho).PosSemidef ∧
-    ¬ Matrix.IsSeparable Werner.rho ∧
-    QuantumCircuit.HasUniformBellOverlapCap Werner.rho ((1 + Real.sqrt 2) / 4) ∧
+    QuantumInfo.IsFiniteCopyUndistillable Werner.rho ∧
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsBipartiteLOCCClosure Werner.rho ∧
+    ¬ QuantumCircuit.IsOperationallyDistillable
+        QuantumCircuit.IsSeparableTPChannelClosure Werner.rho ∧
     QuantumCircuit.distillableEntanglement
-      QuantumCircuit.IsBipartiteFiniteRoundLOCC Werner.rho = 0
+      QuantumCircuit.IsBipartiteLOCCClosure Werner.rho = 0 ∧
+    QuantumCircuit.distillableEntanglement
+      QuantumCircuit.IsSeparableTPChannelClosure Werner.rho = 0
 ```
 
-Both theorems follow from the uniform Bell-overlap bound $(1 + \sqrt{2})/4 < 1$ by separate arguments. Finite-copy undistillability is proved via two-qubit filtering ([`TwoQubitDistillability.lean`](NPTEnt/TwoQubitDistillability.lean)), a 12-element finite isotropic twirl and parity filter ([`QubitRecurrence.lean`](NPTEnt/QubitRecurrence.lean)), and recurrence amplification of $g(f) = (10f^2 - 2f + 1)/(8f^2 - 4f + 5)$ ([`RecurrenceAmplification.lean`](NPTEnt/RecurrenceAmplification.lean)); it is not deduced from rate zero (see [finite-copy undistillability](docs/finite-copy-undistillability.md)). The rate theorem covers finite-round LOCC with finitely many outcomes. Infinite-round LOCC, its closure, and downstream activation, nonadditivity, and nonconvexity consequences are not claimed here.
+All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, and PPT superactivation are proved upstream in [QICLean](https://github.com/LionSR/QICLean). Downstream nonadditivity and nonconvexity consequences of Shor, Smolin, and Terhal (2001) are not yet formalized here.
 
 ## Additional candidates
 
@@ -84,7 +84,11 @@ The verification scripts confirm that the Lean proofs contain no unfinished step
 - M. Horodecki, P. Horodecki, and R. Horodecki, *Mixed-state entanglement and distillation: Is there a "bound" entanglement in nature?*, Phys. Rev. Lett. 80, 5239 (1998). [doi:10.1103/PhysRevLett.80.5239](https://doi.org/10.1103/PhysRevLett.80.5239)
 - D. P. DiVincenzo, P. W. Shor, J. A. Smolin, B. M. Terhal, and A. V. Thapliyal, *Evidence for bound entangled states with negative partial transpose*, Phys. Rev. A 61, 062312 (2000). [doi:10.1103/PhysRevA.61.062312](https://doi.org/10.1103/PhysRevA.61.062312)
 - W. Dür, J. I. Cirac, M. Lewenstein, and D. Bruß, *Distillability and partial transposition in bipartite systems*, Phys. Rev. A 61, 062313 (2000). [doi:10.1103/PhysRevA.61.062313](https://doi.org/10.1103/PhysRevA.61.062313)
+- M. Lewenstein, D. Bruß, J. I. Cirac, B. Kraus, M. Kuś, J. Samsonowicz, A. Sanpera, and R. Tarrach, *Separability and distillability in composite quantum systems: a primer*, J. Mod. Opt. 47, 2481 (2000). [doi:10.1080/09500340008232176](https://doi.org/10.1080/09500340008232176)
+- J. I. Cirac, W. Dür, B. Kraus, and M. Lewenstein, *Entangling operations and their implementation using a small amount of entanglement*, Phys. Rev. Lett. 86, 544 (2001). [doi:10.1103/PhysRevLett.86.544](https://doi.org/10.1103/PhysRevLett.86.544)
 - P. W. Shor, J. A. Smolin, and B. M. Terhal, *Nonadditivity of bipartite distillable entanglement follows from a conjecture on bound entangled Werner states*, Phys. Rev. Lett. 86, 2681 (2001). [doi:10.1103/PhysRevLett.86.2681](https://doi.org/10.1103/PhysRevLett.86.2681)
+- B. Kraus, M. Lewenstein, and J. I. Cirac, *Characterization of distillable and activable states using entanglement witnesses*, Phys. Rev. A 65, 042327 (2002). [doi:10.1103/PhysRevA.65.042327](https://doi.org/10.1103/PhysRevA.65.042327)
+- L. Piroli, G. Styliaris, and J. I. Cirac, *Quantum circuits assisted by local operations and classical communication: transformations and phases of matter*, Phys. Rev. Lett. 127, 220503 (2021). [doi:10.1103/PhysRevLett.127.220503](https://doi.org/10.1103/PhysRevLett.127.220503)
 - P. Horodecki, Ł. Rudnicki, and K. Życzkowski, *Five open problems in quantum information theory*, PRX Quantum 3, 010101 (2022). [doi:10.1103/PRXQuantum.3.010101](https://doi.org/10.1103/PRXQuantum.3.010101)
 - Islam Faisal, *Bound Entanglement with Negative Partial Transpose Exists*, [arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1) (2026).
 
