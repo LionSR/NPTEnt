@@ -129,8 +129,9 @@ Using the three-copy endpoint inequality gives the larger interval
 $-(n+1)/(3n-1)\le\alpha<-1/3$ for $n\ge3$. At its left endpoint
 the state is $((3n-1)I-(n+1)F)/(24n-12)$ and the negative eigenvalue is
 $-1/(6n-3)$. This follows by taking $m=3$, $r=3/n$ in the same identity.
-Both intervals shrink to the PPT boundary and leave the question of a fixed
-three-dimensional all-copy example open.
+Both intervals shrink to the PPT boundary. A different construction, using
+two equivalent symmetric-power summands, gives a fixed qutrit NPT state with
+an all-copy Choi certificate. [Qutrit certificate](qutrit-flag-certificate.md)
 [Three-copy endpoint inequality](https://www.mefyi.com/papers/werner-states-copies/)
 
 The five-copy bound at $\alpha=-47/100$ gives, for $n\ge5$,

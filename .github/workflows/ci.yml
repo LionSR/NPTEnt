@@ -62,6 +62,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/qutrit-verifier"
           "$RUNNER_TEMP/qutrit-verifier/bin/pip" install numpy python-flint
           "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_multiplicity.py
+      - name: Check both rational NPT qutrit certificates
+        run: |
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/test_qutrit_flag_blocks.py
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_flags.py
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_44.json
       - uses: ./.github/actions/blueprint-env
       - name: Generate bibliography and declaration index
         run: |

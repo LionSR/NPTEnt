@@ -7,135 +7,39 @@ between repeated summands are arbitrary real matrices.
 """
 
 import argparse
-from collections import Counter
 from functools import lru_cache
 from itertools import combinations_with_replacement, product
-from math import factorial, sqrt
 
 import cvxpy as cp
 import numpy as np
-from check_qutrit_symmetric_duals import qutrit_weight_spaces
-from check_symmetric_power import assignments, highest, multiplicity
 from qutrit_choi_faces import choi_faces, largest_violation
-from scipy import linalg, sparse
-from search_symmetric_power import SETTINGS, local_endpoints
-
-
-@lru_cache(None)
-def oriented(colours):
-    """Pairing coefficients with a distinguished row and column ordering."""
-    counts = {0: 1}
-    for t in colours:
-        if sum(t[:4]) != sum(t[4:]):
-            return ()
-        out = Counter()
-        for a, v in assignments(t[:4], t[4:]):
-            for b, z in counts.items():
-                out[a + b] += v * z
-        counts = out
-    return tuple(counts.items())
-
-
-def swapped(key):
-    p = [1, 0, 2, 3]
-    return sum(
-        ((key >> (8 * (4 * i + j))) & 255) << (8 * (4 * p[i] + p[j]))
-        for i, j in product(range(4), repeat=2)
-    )
+from qutrit_flag_blocks import chart as rational_chart
+from scipy import linalg
+from search_symmetric_power import SETTINGS
 
 
 @lru_cache(maxsize=1)
 def chart(p):
-    """Matrices of input partial transpose and the four local endpoints."""
-    occ = list(combinations_with_replacement(range(3), p))
-    m = (p, p, 1, 1)
-    keys = sorted(k for k, _ in assignments(m, m))
-    index = {k: i for i, k in enumerate(keys)}
-    A = []
-    B = []
-    bs = []
-    # End(Sym^p V) has highest weights (k,0,-k). Adding two boxes can only
-    # give middle coordinate 0, 1, or 2.
-    for w, rows in qutrit_weight_spaces(occ, middle_weights=(0, 1, 2)):
-        oriented.cache_clear()
-        _, cols = highest(rows, 3)
-        n = len(cols)
-        if not n:
-            continue
-        metric = np.array(
-            [multiplicity(a) * multiplicity(b) for a, b, i, j in rows], float
+    """Put the exact rational restrictions in orthonormal coordinates for the solver."""
+    coordinates = rational_chart(p)
+    scales = np.sqrt(
+        np.array(
+            [
+                a * b
+                for s in coordinates.spaces
+                for a, b in product(s.norm_factors, repeat=2)
+            ],
+            dtype=float,
         )
-        u, _ = linalg.qr(
-            np.sqrt(metric)[:, None] * np.array(cols, float).T, mode="economic"
+    )
+    local = scales[:, None] * np.array(coordinates.local, dtype=float)
+    transpose = np.zeros((len(scales), len(scales)))
+    for source, target, matrix in coordinates.transpose_blocks.values():
+        transpose[np.ix_(target, source)] = (
+            np.array(matrix, dtype=float) * scales[target, None] / scales[None, source]
         )
-        seed = w in [(2, 0, 0), (1, 1, 0)]
-        if seed:
-            phys = [(0, 0)] if w[0] == 2 else [(0, 1), (1, 0)]
-            z = u.T @ np.array(
-                [
-                    int(a == b)
-                    * sum((-1) ** h for h, v in enumerate(phys) if v == (i, j))
-                    for a, b, i, j in rows
-                ]
-            )
-            z /= linalg.norm(z)
-            u = u @ np.column_stack((z, linalg.null_space(z[None, :])))
-        # A nonsingular minor recovers a highest-weight restriction from a few rows.
-        ix = linalg.qr(u.T, mode="economic", pivoting=True)[2][:n]
-        inv = linalg.inv(u[ix])
-        rix = np.repeat(ix, len(rows))
-        cix = np.tile(np.arange(len(rows)), n)
-        factors = (
-            inv.T.repeat(len(rows), axis=0)[:, :, None] * u[cix, None, :]
-        ).reshape(-1, n * n)
-        r = []
-        c = []
-        v = []
-        local = np.zeros((len(factors), 4))
-        for h, (ii, jj) in enumerate(zip(rix, cix)):
-            a, b, i, j = rows[ii]
-            A0, B0, I, J = rows[jj]
-            cc = tuple(
-                sorted(
-                    (
-                        a.count(t),
-                        B0.count(t),
-                        int(i == t),
-                        int(j == t),
-                        A0.count(t),
-                        b.count(t),
-                        int(I == t),
-                        int(J == t),
-                    )
-                    for t in range(3)
-                )
-            )
-            factor = sqrt(metric[ii] * metric[jj]) / factorial(p) ** 2
-            for t, x in oriented(cc):
-                r.append(h)
-                c.append(index[t])
-                v.append(x * factor)
-            local[h] = np.outer(
-                local_endpoints(3, p, False, a, i, A0, I),
-                local_endpoints(3, p, True, b, j, B0, J),
-            ).ravel()
-        A.append(
-            (
-                sparse.csr_matrix((v, (r, c)), shape=(len(factors), len(keys))).T
-                @ factors
-            ).T
-        )
-        B.append(factors.T @ local)
-        bs.append((seed, n))
-    T0 = np.vstack(A)
-    bounds = linalg.norm(T0, axis=0)
-    bounds[bounds == 0] = 1
-    A = T0 / bounds
-    assert linalg.svdvals(A)[-1] > 1e-10
-    T = (T0[:, [index[swapped(t)] for t in keys]] / bounds) @ linalg.pinv(A)
-    assert np.max(abs(T @ T - np.eye(len(T)))) < 2e-7
-    T[abs(T) < 1e-11] = 0
-    return bs, T, np.vstack(B)
+    spaces = [(s.has_seed, s.order) for s in coordinates.spaces]
+    return spaces, transpose, local
 
 
 def setup(p, weights):

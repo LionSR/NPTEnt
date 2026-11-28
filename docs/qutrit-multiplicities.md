@@ -1,4 +1,10 @@
-# A qutrit obstruction with two equivalent adjoint summands
+# Qutrit preparations with equivalent irreducible summands
+
+Two copies of a symmetric power give explicit NPT Werner states at degrees 44
+and 54. The stronger certificate gives normalized swap expectation `-1/5000`.
+[Qutrit states and rational Choi certificates](qutrit-flag-certificate.md)
+
+## An obstruction with two equivalent adjoint summands
 
 Let \(V=\mathbb C^3\) and \(R=V\otimes V\). Give Alice's input the representation
 \(\bar R\) and her output the defining representation \(V\). Suppose her
@@ -110,8 +116,9 @@ expectation of approximately \(0.006885\). At degree 24 the weights
 \((0,0.95,0.9933333333333333)\) gave approximately \(0.002639\).
 At degree 28, weights $(0,1-1.2/28,1-0.16/28)$ gave approximately
 $0.001641$. These floating-point results at the stated weights have
-reduced solver accuracy. The search has yet to produce a negative value
-with a rational Choi certificate.
+reduced solver accuracy. Splitting the input by its auxiliary trace degree
+allows higher powers, where two labels already suffice. At degrees 44 and
+54 the negative swap expectations have rational certificates.
 [Symmetric-power search](../scripts/search_qutrit_flags.py)
 
 For a fixed Alice channel, one can impose the kernel equation before

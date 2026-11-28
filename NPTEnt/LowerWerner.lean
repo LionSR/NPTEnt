@@ -9,9 +9,9 @@ import QICLean.Channel.Entanglement.Separable
 /-!
 # Werner states from the symmetric-power certificates
 
-The four-dimensional and five-dimensional states have negative partial-transpose
-eigenvalues `-1/5984` and `-1/4640`. Both eigenvectors lie on the maximally
-entangled line.
+The three-, four- and five-dimensional states have negative partial-transpose
+eigenvalues `-1/15000`, `-1/5984` and `-1/4640`. In each case the eigenvector
+lies on the maximally entangled line.
 -/
 
 open scoped Matrix ComplexOrder
@@ -22,6 +22,9 @@ abbrev Space (d : ℕ) := Fin d × Fin d
 
 private noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ :=
   (z : ℂ)⁻¹ • ((a : ℂ) • 1 - (b : ℂ) • swapMatrix d)
+
+/-- The qutrit Werner state with swap expectation `-1/5000`. -/
+noncomputable def three := form 3 15001 5003 120000
 
 /-- The four-dimensional Werner state prepared with the seventh symmetric power. -/
 noncomputable def four := form 4 399 100 5984
@@ -75,6 +78,10 @@ private theorem eigen_form (d a b z : ℕ) : partialTransposeRight (form d a b z
     MulOpposite.unop_op]
   ring
 
+/-- Positivity and normalization of the qutrit state. -/
+theorem three_density : three.PosSemidef ∧ three.trace = 1 :=
+  ⟨form_pos _ _ _ _ (by decide), by norm_num [three, trace_form]⟩
+
 /-- Positivity and normalization of the four-dimensional state. -/
 theorem four_density : four.PosSemidef ∧ four.trace = 1 := by
   exact ⟨form_pos _ _ _ _ (by decide), by norm_num [four, trace_form]⟩
@@ -83,6 +90,10 @@ theorem four_density : four.PosSemidef ∧ four.trace = 1 := by
 theorem five_density : five.PosSemidef ∧ five.trace = 1 := by
   exact ⟨form_pos _ _ _ _ (by decide), by norm_num [five, trace_form]⟩
 
+/-- The maximally entangled line has eigenvalue `-1/15000` after partial transpose. -/
+theorem three_eigen : partialTransposeRight three *ᵥ diagonal 3 =
+    (-(15000 : ℂ)⁻¹) • diagonal 3 := by norm_num [three, eigen_form]
+
 /-- Explicit negative eigenvalue in dimension four. -/
 theorem four_eigen : partialTransposeRight four *ᵥ diagonal 4 =
     (- (5984 : ℂ)⁻¹) • diagonal 4 := by norm_num [four, eigen_form]
@@ -90,6 +101,14 @@ theorem four_eigen : partialTransposeRight four *ᵥ diagonal 4 =
 /-- Explicit negative eigenvalue in dimension five. -/
 theorem five_eigen : partialTransposeRight five *ᵥ diagonal 5 =
     (- (4640 : ℂ)⁻¹) • diagonal 5 := by norm_num [five, eigen_form]
+
+/-- The qutrit state is NPT. -/
+theorem three_npt : ¬ Matrix.IsPPT three := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have e := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [three_eigen, dotProduct_smul, dot_diagonal] at e
+  norm_num [smul_eq_mul, Complex.le_def] at e
 
 /-- The four-dimensional state is NPT. -/
 theorem four_npt : ¬ Matrix.IsPPT four := by

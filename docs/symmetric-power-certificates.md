@@ -12,7 +12,8 @@ side. Its degree can grow while the dimension of the physical state stays fixed.
 In local dimension two every negative test vector for the partial transpose
 has Schmidt rank at most two and already witnesses one-copy distillability.
 Thus three is the only smaller local dimension that can support an NPT state
-undistillable at every copy number.
+undistillable at every copy number. Two equivalent auxiliary summands yield
+such a qutrit state. [Repeated symmetric-power certificate](qutrit-flag-certificate.md)
 
 ## The local channels
 
