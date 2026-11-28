@@ -115,4 +115,3 @@ example : checkGramResidual (n := Fin 1) (k := Fin 0) 0
     (fun _ _ => 1) 0 = false := by decide
 
 end NPTEnt.SymmetricWeight
-
