@@ -89,9 +89,12 @@ output slots force these counts to differ by at most two. Thus at most three
 letters of either occupation participate in an internal trace and at most two
 more meet an output slot. This bounds the changes to either occupation by
 five. On each ordered pair of degrees the verifier checks that the restricted
-diagrams have full row rank by rational elimination. Exchanging the two input labels on the diagrams gives the
-transpose map. Its action on every selected diagram and its square on every
-degree pair are checked exactly. [Rational coordinates](../scripts/qutrit_flag_blocks.py)
+diagrams have full row rank by rational elimination. Exchanging the two input
+labels on the diagrams gives the transpose map. Its action on every selected
+diagram and its square on every degree pair are checked exactly. At degrees
+one, two and three one can also form the physical matrices directly. For all
+permutations of the individual tensor factors, ordinary input partial
+transpose agrees with the reduced map. [Rational coordinates](../scripts/qutrit_flag_blocks.py) · [Physical check](../scripts/test_qutrit_flag_blocks.py)
 
 In a highest-weight space with a seed component, take the first basis
 vector along that component. The matched-label seed is then proportional to
