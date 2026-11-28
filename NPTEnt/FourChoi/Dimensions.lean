@@ -70,4 +70,3 @@ theorem embeddedFour_npt_undistillable {d : ℕ} (h : 4 ≤ d) :
       exact hcap
 
 end NPTEnt.FourChoi
-

@@ -9,7 +9,7 @@ recovered and checked on a spanning family of permutation operators.
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from itertools import product
 from math import comb, factorial, gcd
 
@@ -263,6 +263,7 @@ def partial_transpose_blocks(restrictions, groups, permutation):
     }
 
 
+@lru_cache(maxsize=1)
 def chart(p):
     check(type(p) is int and 1 <= p < 255, "Degree outside the occupation encoding")
     occ, local = local_forms(p)

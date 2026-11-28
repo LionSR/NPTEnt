@@ -9,4 +9,3 @@ lake build NPTEnt.FourChoi.Contractions.Step6
 lake build NPTEnt.FourChoi.WitnessCoordinates
 lake build NPTEnt.FourChoi.FullForms
 lake build NPTEnt.FourChoi.Dimensions
-
