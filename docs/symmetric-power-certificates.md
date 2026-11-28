@@ -386,17 +386,19 @@ the rational occupation witness in `symmetric_four.json`.
 [Full theorem](../NPTEnt/FourChoi.lean) ·
 [Coefficient comparison](../scripts/check_four_choi_source.py)
 
-In dimension five, Lean proves the state is a density matrix with negative
-partial transpose, the local maps are completely positive, and these maps
-give the claimed preparation. It also proves positivity of the 27 tabulated
-highest-weight forms. Identification with the full Choi matrices and the
-seed equations have exact Python checks. The table generator also recovers
-the 87 highest-weight forms for dimension four, independently of the
-harmonic proof above.
-[States](../NPTEnt/LowerWerner.lean) ·
-[Local maps](../NPTEnt/SymmetricPowerLocal.lean) ·
-[Preparation](../NPTEnt/SymmetricPowerOccupation.lean) ·
-[Restricted forms](../NPTEnt/SymmetricPowerBlocks.lean)
+In dimension five, Lean proves the density and NPT properties, local complete
+positivity, preparation, and positivity of the 27 tabulated highest-weight
+forms. It now also proves the full complex physical seed-kernel equation
+for the sparse auxiliary, mode-permutation transport to sorted weights,
+and positivity of 30 stored full-weight forms of order at most 13.
+The four larger representatives have exact integer witnesses but are not
+Lean-checked. Identification of the stored forms with the full Choi matrices,
+removal of the kernel lift, and global positivity remain open. There is no
+unconditional five-dimensional all-copy Lean theorem.
+[Physical kernel](../NPTEnt/SymmetricCertificate/FiveBridge.lean) ·
+[Mode transport](../NPTEnt/SymmetricWeight/FiveOrbit.lean) ·
+[Stored-block checks](../NPTEnt/SymmetricWeight/README.md) ·
+[Verification scope](low-dimensional-certificates.md)
 
 For the four-dimensional state, a three-dimensional NPT output would require
 more than 249 copies. [Proof of the compression bound](dimension-compression.md)
