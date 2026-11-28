@@ -54,7 +54,7 @@ def inverse(matrix):
     return [row[n:] for row in rows]
 
 
-def qutrit_weight_spaces(occupations):
+def qutrit_weight_spaces(occupations, *, middle_weights=None):
     """Enumerate one dominant weight at a time in occupation-basis order."""
     degree = len(occupations[0])
     index = {tuple(a.count(t) for t in range(3)): k for k, a in enumerate(occupations)}
@@ -63,6 +63,8 @@ def qutrit_weight_spaces(occupations):
     # The weights sum to two and each component lies in [-degree, degree+2].
     for top in range(1, degree+3):
         for middle in range(-degree, top+1):
+            if middle_weights is not None and middle not in middle_weights:
+                continue
             bottom = 2-top-middle
             if not -degree <= bottom <= middle:
                 continue

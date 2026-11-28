@@ -12,7 +12,9 @@ from itertools import product
 import cvxpy as cp
 import numpy as np
 from check_qutrit_multiplicity import BASE, PERMS, WORDS, axes
-from scipy import linalg, sparse
+from qutrit_choi_faces import choi_faces, largest_violation
+from scipy import linalg
+from search_symmetric_power import SETTINGS
 
 
 def projectors():
@@ -121,78 +123,36 @@ def chart():
     return [(s, n) for s, n, _ in bases], T, L, O
 
 
-def setup():
-    blocks, T, L, O = chart()
-    T = sparse.csr_matrix(T)
-    N = T.shape[0]
+def setup(effects, support_effects):
+    """The certificate program for three positive effects with sum equal to one."""
+    blocks, transform, local, objective = chart()
     m = 2
-    flags = list(product(range(m), repeat=2))
-    F = len(flags)
-    pars = [cp.Parameter((m, m), symmetric=True) for _ in range(3)]
     bob = [cp.Variable((m, m), symmetric=True) for _ in range(3)]
-    objective = sum(
-        O[u, v] * cp.sum(cp.multiply(pars[u], bob[v]))
-        for u, v in product(range(3), repeat=2)
+    local_constraints = [Y >> 0 for Y in bob]
+    local_constraints.append(sum(cp.trace(Y) for Y in bob) == 1)
+    pairs = list(product(range(3), repeat=2))
+    products = {(u, v): cp.kron(effects[u], bob[v]) for u, v in pairs}
+    swap = sum(
+        objective[u, v] * cp.sum(cp.multiply(effects[u], bob[v])) for u, v in pairs
     )
-    cons = [Y >> 0 for Y in bob]
-    cons.append(sum(cp.trace(Y) for Y in bob) == 1)
-    q = [[None] * F for _ in range(F)]
-    first = 0
-    ids = []
-    rev = np.empty(N, int)
-    for seed, n in blocks:
-        ix = np.arange(first, first + n * n).reshape(n, n)
-        rev[ix.ravel()] = ix.T.ravel()
-        ids.append(ix)
-        first += n * n
-    for s in range(F):
-        for t in range(s, F):
-            q[s][t] = cp.Variable(N)
-    for s in range(F):
-        for t in range(s):
-            q[s][t] = q[t][s][rev]
-    qt = [[T @ q[t][s] for t in range(F)] for s in range(F)]
-    joint = []
-    for a, b in flags:
-        row = []
-        for c, d in flags:
-            row.append(
-                sparse.csr_matrix(L)
-                @ cp.hstack(
-                    [
-                        pars[u][a, c] * bob[v][b, d]
-                        for u, v in product(range(3), repeat=2)
-                    ]
-                )
+    joint, reference = [], []
+    start = 0
+    for _, n in blocks:
+        local_block = local[start : start + n**2].T.reshape(3, 3, n, n)
+        joint.append(sum(cp.kron(products[u, v], local_block[u, v]) for u, v in pairs))
+        reference.append(
+            sum(
+                np.kron(np.kron(support_effects[u], np.eye(m)), local_block[u, v])
+                for u, v in pairs
             )
-        joint.append(row)
-    for (seed, n), ix in zip(blocks, ids):
-
-        def block(M, indices=ix, size=n):
-            return cp.bmat(
-                [
-                    [
-                        cp.reshape(M[s][t][indices.ravel()], (size, size), order="C")
-                        for t in range(F)
-                    ]
-                    for s in range(F)
-                ]
-            )
-
-        Q = block(q)
-        P = block(qt)
-        J = block(joint)
-        for s in range(F):
-            z = cp.reshape(q[s][s][ix.ravel()], (n, n), order="C")
-            cons.append(z == z.T)
-        cons.extend([J + Q >> 0, P >> 0])
-        if seed:
-            e = np.kron([1, 0, 0, 1], np.eye(n)[0]) / np.sqrt(2)
-            V = linalg.null_space(e[None, :])
-            cons.extend([(J - Q) @ e == 0, V.T @ (J - Q) @ V >> 0])
-        else:
-            cons.append(J - Q >> 0)
-    return cp.Problem(cp.Minimize(objective), cons), pars
+        )
+        start += n**2
+    cones, physical = choi_faces(blocks, transform, joint, reference, [1, 0, 0, 1])
+    return (
+        cp.Problem(cp.Minimize(swap), local_constraints + cones),
+        local_constraints,
+        physical,
+    )
 
 
 def main():
@@ -222,21 +182,32 @@ def main():
         parser.error(
             "weights must be nonnegative and sum to one, the mixture must lie in [0,1], and iterations must be positive"
         )
-    problem, parameters = setup()
     plane = linalg.null_space(np.sqrt(v)[None, :])
-    for par, row, degree in zip(parameters, plane, (3, 6, 15)):
-        par.value = args.mix * np.outer(row, row) + (
-            1 - args.mix
-        ) * degree / 24 * np.eye(2)
-    value = problem.solve(
-        solver="SCS", eps=5e-6, max_iters=args.iterations, use_indirect=False
+    effects = [
+        args.mix * np.outer(row, row) + (1 - args.mix) * degree / 24 * np.eye(2)
+        for row, degree in zip(plane, (3, 6, 15), strict=True)
+    ]
+    support_effects = (
+        [np.eye(2)] * 3
+        if args.mix < 1
+        else [
+            np.outer(row, row) / np.dot(row, row) if np.any(row) else np.zeros((2, 2))
+            for row in plane
+        ]
     )
+    problem, local_constraints, physical = setup(effects, support_effects)
+    try:
+        value = problem.solve(
+            **(SETTINGS | {"max_iter": args.iterations}), max_threads=1
+        )
+    except cp.error.SolverError:
+        value = problem.solve(solver="SCS", eps=5e-6, max_iters=args.iterations)
     print("Swap expectation", value, "status", problem.status)
     if problem.status in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE):
-        residual = max(
-            np.max(np.abs(constraint.violation())) for constraint in problem.constraints
+        print(
+            "Largest constraint violation",
+            largest_violation(local_constraints, physical),
         )
-        print("Largest constraint violation", residual)
 
 
 if __name__ == "__main__":

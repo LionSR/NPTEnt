@@ -108,10 +108,22 @@ The search included \(m=2,3,4\). For three copies of the degree-16
 representation, the weights \((0,0.93,0.99)\) gave a computed swap
 expectation of approximately \(0.006885\). At degree 24 the weights
 \((0,0.95,0.9933333333333333)\) gave approximately \(0.002639\).
-These are floating-point optimization results at the stated parameter
-values. The solver marked both as having reduced accuracy. The search
-has yet to produce a negative value with a rational Choi certificate.
+At degree 28, weights $(0,1-1.2/28,1-0.16/28)$ gave approximately
+$0.001641$. These floating-point results at the stated weights have
+reduced solver accuracy. The search has yet to produce a negative value
+with a rational Choi certificate.
 [Symmetric-power search](../scripts/search_qutrit_flags.py)
+
+For a fixed Alice channel, one can impose the kernel equation before
+solving the inequalities. Let $J_0$ be the joint Choi matrix for a
+full-rank Bob channel. Every allowed $J$ is supported on
+$\operatorname{ran} J_0$. In each highest-weight space choose an isometry
+$V$ onto the part of this range orthogonal to the prescribed seed.
+Then $0\preceq J-Q\preceq 2J$ and the kernel equation are equivalent to
+$J-Q=VSV^*$, $S\succeq0$, and $2J-VSV^*\succeq0$.
+Input partial transpose is evaluated on the full space. The program
+reports the largest violation of the original three inequalities, the
+kernel equation and the local constraints. [Support reduction](../scripts/qutrit_choi_faces.py)
 
 A second family permits noncommuting multiplicity operators. Take
 \(R=\mathfrak{sl}_3(\mathbb C)\otimes\mathbb C^2\), with the adjoint
@@ -126,8 +138,8 @@ multiplicity labels; the eight highest-weight spaces before adjoining
 these labels have orders \(1,1,3,6,2,9,7,6\).
 
 For the plane perpendicular to \((1,1,1)\) and a half-and-half mixture,
-the numerical program gave about \(0.1304\) with maximum constraint
-violation \(2.7\times10^{-4}\). The depolarizing endpoint returns
+the numerical program after support reduction gave about \(0.13050415\)
+with maximum constraint violation below \(5\times10^{-11}\). The depolarizing endpoint returns
 \(1/3\) to within \(10^{-7}\). The exact lower bound in the first section
 applies to the separate input \(V\otimes V\). Existence of an example
 with a repeated adjoint input remains open.
