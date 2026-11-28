@@ -2,14 +2,13 @@
 
 General entanglement theory belongs in QICLean; NPTEnt contains the explicit
 state, local maps, certificate data, and their mathematical application. The
-initial foundations landed in QICLean main via
+initial foundations landed in QICLean `main` via
 [PR #1245](https://github.com/LionSR/QICLean/pull/1245), and the unified Cirac
-LOCC, distillability, witness, and superactivation theory is on branch
-[feat/cirac-locc-distillability](https://github.com/LionSR/QICLean/tree/feat/cirac-locc-distillability)
-in [PR #1252](https://github.com/LionSR/QICLean/pull/1252).
+LOCC, distillability, witness, and superactivation theory landed in QICLean
+`main` via [PR #1252](https://github.com/LionSR/QICLean/pull/1252).
 
-NPTEnt pins published immutable QICLean commit
-`fc388798212ca57550d173cd2e9071dbe82867ae` in `lakefile.toml` and
+NPTEnt pins published immutable QICLean `main` commit
+`6e86cef47f29af4d40cfb94c6b5e7d6e29c769d3` in `lakefile.toml` and
 `lake-manifest.json`. There is no absolute path dependency. Former downstream
 copies `NPTEnt.RecurrenceAmplification`, `NPTEnt.QubitRecurrence`, and
 `NPTEnt.TwoQubitDistillability` have been upstreamed into QICLean and deleted

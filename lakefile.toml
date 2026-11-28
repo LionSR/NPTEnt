@@ -9,7 +9,7 @@ weak.linter.mathlibStandardSet = true
 [[require]]
 name = "QICLean"
 git = "https://github.com/LionSR/QICLean.git"
-rev = "fc388798212ca57550d173cd2e9071dbe82867ae"
+rev = "6e86cef47f29af4d40cfb94c6b5e7d6e29c769d3"
 
 [[require]]
 name = "mathlib"
