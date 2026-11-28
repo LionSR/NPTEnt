@@ -35,3 +35,10 @@ Starting at \(k=0\), subtract the trace-free lift of the Gram form at that
 degree. Each term of the remainder has an additional contraction. The process
 ends at \(k=7\). Its last Gram form for \(J-Q\) has five positive pivots and
 two zero pivots. The other 23 Gram forms are positive definite.
+
+To check this certificate alone, run `sh scripts/build_four_choi.sh` from the
+repository root after fetching the Mathlib cache. This checks the Gram forms,
+mixed Laplacians and contractions in succession, then assembles the three
+inequalities and the seed equation. In a single-threaded macOS run, the largest
+measured physical memory footprint of a new certificate module was 1.48 GiB.
+The same process reported a maximum resident size of 3.84 GiB including mapped files.

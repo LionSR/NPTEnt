@@ -36,13 +36,7 @@ jobs:
       - name: Build the eight-dimensional certificate
         run: lake build NPTEnt.Main
       - name: Check the independent four-dimensional certificate tables in sequence
-        env:
-          LEAN_NUM_THREADS: 1
-        run: |
-          lake build NPTEnt.FourChoi.Grams.Layer7
-          lake build NPTEnt.FourChoi.Harmonics.Layer7Part3
-          lake build NPTEnt.FourChoi.Contractions.Step6
-          lake build NPTEnt.FourChoi
+        run: sh scripts/build_four_choi.sh
       - name: Build
         run: lake build
       - name: Test verification guards

@@ -316,8 +316,13 @@ zero distillable entanglement under finite-round, finite-outcome LOCC.
 [Tensor-power criterion](https://arxiv.org/abs/2611.34921v1)
 [Recurrence implication](../NPTEnt/Main.lean)
 
-An isometric embedding into any $\mathbb C^n$ with $n\ge4$, followed by
-$U\otimes U$ twirling, preserves the swap expectation $-1/1496$. The twirl
+For every $n\ge4$, the isometric embedding of the four-dimensional state
+in the first four coordinates is NPT and undistillable from every finite
+number of copies. Local compression recovers the original state, and every
+operation on the embedded copies composes with the isometry on each copy.
+[Lean theorem for all dimensions at least four](../NPTEnt/FourChoi/Dimensions.lean)
+
+Applying the $U\otimes U$ twirl preserves its swap expectation $-1/1496$. The twirl
 on this single input is a finite convex combination of points of its compact
 unitary orbit. Thus it can be applied with shared randomness. In the
 convention $I+\alpha F$ the resulting parameter is

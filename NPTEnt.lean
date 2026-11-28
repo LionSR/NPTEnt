@@ -1,5 +1,5 @@
 import NPTEnt.Main
-import NPTEnt.FourChoi
+import NPTEnt.FourChoi.Dimensions
 import NPTEnt.SymmetricPowerDistillability
 import NPTEnt.SymmetricPowerBlocks
 import QICLean.Channel.Entanglement.ChoiCertificate

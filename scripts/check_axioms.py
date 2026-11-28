@@ -61,6 +61,7 @@ DECLARATIONS = [
     "NPTEnt.SymmetricPowerOccupation.four_undistillable_of_choi",
     "NPTEnt.FourChoi.choi_conditions",
     "NPTEnt.FourChoi.four_npt_undistillable",
+    "NPTEnt.FourChoi.embeddedFour_npt_undistillable",
     "NPTEnt.SymmetricPowerOccupation.five_undistillable_of_choi",
     "NPTEnt.SymmetricPowerBlocks.four_positive",
     "NPTEnt.SymmetricPowerBlocks.five_positive",

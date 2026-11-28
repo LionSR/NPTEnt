@@ -27,6 +27,23 @@ def ChoiConditions {r d : ℕ} [NeZero r] (m : Model r d)
   (Matrix.partialTransposeFst Q).PosSemidef ∧
   (rectangular m - Q) * Matrix.conjVecTensorId (Fin d × Fin d) (seed m) = 0
 
+/-- The homogeneous Bell-overlap bound for every finite product-Kraus operation. -/
+theorem bellOverlap_le_of_choi {r d : ℕ} [NeZero r] (m : Model r d)
+    (hlocal : IsKrausCP (leftMap m) ∧ IsKrausCP (rightMap m))
+    {ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} {c : ℝ} (hc : 0 ≤ c)
+    (hprep : ρ = (c : ℂ) • joint m (vecMulVec (seed m) (star (seed m))))
+    (Q : Matrix (ChoiSpace r d) (ChoiSpace r d) ℂ) (hq : ChoiConditions m Q)
+    (n : ℕ) (op : QuantumInfo.SeparableOperation (Fin n → Fin d) (Fin n → Fin d) (Fin 2) (Fin 2)) :
+    maxEntangledOverlap 2 (op.map (QuantumInfo.bipartiteCopies n ρ)) ≤
+      (1 + Real.sqrt 2) / 4 * (op.map (QuantumInfo.bipartiteCopies n ρ)).trace.re := by
+  have hcj : rectangular m = Matrix.rectangularChoi (joint m) :=
+    (Matrix.rectangularChoi_leftInverse_operatorSchmidtMap _).symm
+  rw [ChoiConditions, hcj] at hq
+  obtain ⟨_, _, hadd, hsub, hcop, hu⟩ :=
+    exists_map_of_choiCertificate hq.1 hq.2.1 hq.2.2.1 hq.2.2.2
+  exact QuantumInfo.bellOverlap_separableOperation_le hlocal.1 hlocal.2 (joint_kronecker m)
+    hadd hsub hcop hu hc hprep n op
+
 private theorem undistillable_of_choi {r d : ℕ} [NeZero r] (m : Model r d)
     (hlocal : IsKrausCP (leftMap m) ∧ IsKrausCP (rightMap m))
     {ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ} (hρ : ρ.PosSemidef)
@@ -34,17 +51,11 @@ private theorem undistillable_of_choi {r d : ℕ} [NeZero r] (m : Model r d)
     (hprep : ρ = (c : ℂ) • joint m (vecMulVec (seed m) (star (seed m))))
     (Q : Matrix (ChoiSpace r d) (ChoiSpace r d) ℂ) (hq : ChoiConditions m Q) :
     QuantumInfo.IsFiniteCopyUndistillable ρ := by
-  have hcj : rectangular m = Matrix.rectangularChoi (joint m) :=
-    (Matrix.rectangularChoi_leftInverse_operatorSchmidtMap _).symm
-  rw [ChoiConditions, hcj] at hq
-  obtain ⟨_, _, hadd, hsub, hcop, hu⟩ :=
-    exists_map_of_choiCertificate hq.1 hq.2.1 hq.2.2.1 hq.2.2.2
   apply QuantumInfo.isFiniteCopyUndistillable_of_uniform_bellOverlap_cap hρ
     (c := (1 + Real.sqrt 2) / 4)
   · nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg (2 : ℝ)]
   · intro n _ op
-    exact QuantumInfo.bellOverlap_separableOperation_le hlocal.1 hlocal.2 (joint_kronecker m)
-      hadd hsub hcop hu hc hprep n op
+    exact bellOverlap_le_of_choi m hlocal hc hprep Q hq n op
 
 /-- The four-dimensional all-copy conclusion given the full Choi inequalities and kernel. -/
 theorem four_undistillable_of_choi (Q : Matrix (ChoiSpace 120 4) (ChoiSpace 120 4) ℂ)
