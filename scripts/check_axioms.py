@@ -15,6 +15,7 @@ DECLARATIONS = [
     "NPTEnt.Main.partialTransposeBob_bipartiteCopies_rho_eq_fst",
     "NPTEnt.Main.partialTransposeBob_bipartiteCopies_rho_schmidtRankLE_two_nonneg",
     "NPTEnt.Main.npt_finiteCopyUndistillable",
+    "NPTEnt.DistillationNonadditivity.exists_zero_rate_ppt_activator",
     "NPTEnt.Main.not_isOperationallyDistillable_isBipartiteFiniteRoundLOCC_rho",
     "NPTEnt.Main.not_isOperationallyDistillable_isBipartiteLOCCClosure_rho",
     "NPTEnt.Main.not_isOperationallyDistillable_isSeparableTPChannel_rho",

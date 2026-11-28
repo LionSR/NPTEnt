@@ -57,7 +57,7 @@ theorem npt_bound_entangled :
       QuantumCircuit.IsSeparableTPChannelClosure Werner.rho = 0
 ```
 
-All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, and PPT superactivation are proved upstream in [QICLean](https://github.com/LionSR/QICLean). Downstream nonadditivity and nonconvexity consequences of Shor, Smolin, and Terhal (2001) are not yet formalized here.
+All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, and PPT superactivation are proved upstream in [QICLean](https://github.com/LionSR/QICLean). [`exists_zero_rate_ppt_activator`](NPTEnt/DistillationNonadditivity.lean) proves that two states with zero asymptotic distillation rate jointly admit operational distillation. The proof does not establish a positive asymptotic rate of the joint state or the resulting nonadditivity and nonconvexity of that rate.
 
 ## Additional candidates
 

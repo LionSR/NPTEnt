@@ -1,4 +1,5 @@
 import NPTEnt.Main
+import NPTEnt.DistillationNonadditivity
 import QICLean.Channel.Entanglement.ChoiCertificate
 import QICLean.Channel.Entanglement.BellOverlapBound
 import QICLean.Channel.Entanglement.BipartiteChoi
