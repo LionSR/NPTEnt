@@ -35,4 +35,3 @@ Starting at \(k=0\), subtract the trace-free lift of the Gram form at that
 degree. Each term of the remainder has an additional contraction. The process
 ends at \(k=7\). Its last Gram form for \(J-Q\) has five positive pivots and
 two zero pivots. The other 23 Gram forms are positive definite.
-

@@ -48,4 +48,3 @@ elab_rules : command
       termination_by fuel
       let all ← cover n 0 n
       elabCommand (← `(private theorem $name : ∀ i, ($f) i = true := Covers.all $all))
-

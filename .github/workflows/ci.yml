@@ -30,6 +30,16 @@ jobs:
           QICLean.Channel.Entanglement.ChoiCertificate
           QICLean.Channel.Entanglement.BellOverlapBound
           QICLean.Circuit.Model.Distillation
+      - name: Build the eight-dimensional certificate
+        run: lake build NPTEnt.Main
+      - name: Check the independent four-dimensional certificate tables in sequence
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          lake build NPTEnt.FourChoi.Grams.Layer7
+          lake build NPTEnt.FourChoi.Harmonics.Layer7Part3
+          lake build NPTEnt.FourChoi.Contractions.Step6
+          lake build NPTEnt.FourChoi
       - name: Build
         run: lake build
       - name: Test verification guards
@@ -48,6 +58,13 @@ jobs:
         run: python3 scripts/generate_lean_certificate.py --check
       - name: Check additional candidate certificates
         run: python3 -B scripts/check_additional_certificates.py
+      - name: Compare the ququart Lean coefficients with the occupation witness
+        run: python3 -B scripts/check_four_choi_source.py
+      - name: Check the qutrit multiplicity obstruction
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qutrit-verifier"
+          "$RUNNER_TEMP/qutrit-verifier/bin/pip" install numpy python-flint
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_multiplicity.py
       - uses: ./.github/actions/blueprint-env
       - name: Generate bibliography and declaration index
         run: |

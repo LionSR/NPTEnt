@@ -345,20 +345,52 @@ python3 -B scripts/check_symmetric_weight_blocks.py data/certificates/symmetric_
 python3 -B scripts/check_symmetric_weight_blocks.py data/certificates/symmetric_five.json
 ```
 
-Lean proves positivity and trace of the two physical states, their negative
-partial-transpose eigenvalues, complete positivity of both preparing maps,
-and the exact preparation identities. Lean also proves positive
-semidefiniteness of all 87 and 27 tabulated restrictions. The command
-`python3 -B scripts/generate_symmetric_blocks.py` recalculates those tables
-from the occupation formulas. The identification of the tables with the
-full Choi forms and the singlet kernel equations are verified in Python.
-These are the remaining steps for an unconditional all-copy theorem in
-Lean.
-[States and NPT](../NPTEnt/LowerWerner.lean) ·
-[Local complete positivity](../NPTEnt/SymmetricPowerLocal.lean) ·
-[Preparation identities](../NPTEnt/SymmetricPowerOccupation.lean) ·
-[Restricted forms](../NPTEnt/SymmetricPowerBlocks.lean) ·
-[Choi criterion for the two states](../NPTEnt/SymmetricPowerDistillability.lean)
+### The full four-dimensional proof
+
+In dimension four the physical Choi matrix acts on a space of dimension
+$120^2\cdot 4^2=230400$. Its three order inequalities can be proved in the
+polynomial ring of the coherent coordinates. A pairing monomial records
+how the input and output indices are contracted. Extracting its occupation
+coefficients recovers the physical matrix.
+
+Group the terms according to the number $k$ of contracted auxiliary slots.
+For $0\leq k\leq7$ the surviving tensor features have Gram matrices of
+orders $72,72,57,43,31,21,13,7$, respectively. The Fischer inner product
+makes multiplication by a scalar product adjoint to the corresponding
+mixed Laplacian. Thus a harmonic polynomial which agrees with the raw
+Gram form modulo traces is its projection on the trace-free subspace.
+Projecting on both sides and restoring the contracted scalar products
+preserves positivity. The eight forms obtained in this way sum to the
+prescribed Choi polynomial. This argument applies to each of $J+Q$,
+$J-Q$, and $Q^{\Gamma_{\rm in}}$.
+[Gram forms](../NPTEnt/FourChoi/Gram.lean) ·
+[Harmonic projection](../NPTEnt/FourChoi/Fischer.lean) ·
+[Sum of the trace layers](../NPTEnt/FourChoi/GlobalPositive.lean)
+
+The seed equation has a shorter verification. The seventh power of the
+input scalar product expands in the diagonal occupation basis. Pairing
+against this power is therefore proportional to multiplying the physical
+matrix by $\bar u\otimes I$. Seven applications of the adjoint Laplacian
+annihilate $J-Q$. Lean proves the four Choi conditions and finite-copy
+undistillability of $(399I-100F)/5984$. Its partial transpose has eigenvalue
+$-1/5984$ on the maximally entangled line.
+The 228 integer coefficient entries can also be reproduced directly from
+the rational occupation witness in `symmetric_four.json`.
+[Input contraction](../NPTEnt/FourChoi/SeedKernel.lean) ·
+[Full theorem](../NPTEnt/FourChoi.lean) ·
+[Coefficient comparison](../scripts/check_four_choi_source.py)
+
+In dimension five, Lean proves the state is a density matrix with negative
+partial transpose, the local maps are completely positive, and these maps
+give the claimed preparation. It also proves positivity of the 27 tabulated
+highest-weight forms. Identification with the full Choi matrices and the
+seed equations have exact Python checks. The table generator also recovers
+the 87 highest-weight forms for dimension four, independently of the
+harmonic proof above.
+[States](../NPTEnt/LowerWerner.lean) ·
+[Local maps](../NPTEnt/SymmetricPowerLocal.lean) ·
+[Preparation](../NPTEnt/SymmetricPowerOccupation.lean) ·
+[Restricted forms](../NPTEnt/SymmetricPowerBlocks.lean)
 
 For the four-dimensional state, a three-dimensional NPT output would require
 more than 249 copies. [Proof of the compression bound](dimension-compression.md)
