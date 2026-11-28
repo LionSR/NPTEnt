@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import NPTEnt.SymmetricPowerLocal
-import NPTEnt.TwoQubitDistillability
+import QICLean.Channel.Entanglement.TwoQubitDistillability
 import QICLean.Channel.Entanglement.BellOverlapBound
 
 /-!
@@ -39,7 +39,7 @@ private theorem undistillable_of_choi {r d : ℕ} [NeZero r] (m : Model r d)
   rw [ChoiConditions, hcj] at hq
   obtain ⟨_, _, hadd, hsub, hcop, hu⟩ :=
     exists_map_of_choiCertificate hq.1 hq.2.1 hq.2.2.1 hq.2.2.2
-  apply TwoQubitDistillability.isFiniteCopyUndistillable_of_uniform_bellOverlap_cap hρ
+  apply QuantumInfo.isFiniteCopyUndistillable_of_uniform_bellOverlap_cap hρ
     (c := (1 + Real.sqrt 2) / 4)
   · nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg (2 : ℝ)]
   · intro n _ op

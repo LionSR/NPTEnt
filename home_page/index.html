@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NPT Bound Entanglement (NPTEnt)</title>
-  <meta name="description" content="Lean 4 formalization effort investigating Islam Faisal's arXiv:2611.34921v1 on NPT bound entanglement, built over QICLean and Mathlib.">
+  <meta name="description" content="Lean 4 formalization of NPT bound entanglement, operational LOCC undistillability, non-decomposable witnesses, and PPT superactivation for arXiv:2611.34921v1 over QICLean and Mathlib.">
   <link rel="canonical" href="https://sirui-lu.com/NPTEnt/">
   <style>
     :root {
@@ -59,7 +59,6 @@
     thead th { font-weight: 400; font-style: italic; color: var(--mute); border-bottom: 1px solid var(--line); }
     .state { white-space: nowrap; font-variant: small-caps; letter-spacing: 0.03em; }
     .done { color: var(--accent); }
-    .open { color: var(--mute); }
     ul.links { list-style: none; padding: 0; margin: 0; }
     ul.links li { margin: 0.45rem 0; }
     .label { color: var(--mute); display: inline-block; min-width: 7.2rem; }
@@ -87,24 +86,24 @@
     <main>
       <h1>NPT Bound Entanglement <span class="abbr">(NPTEnt)</span></h1>
       <p>
-        NPTEnt is a Lean&nbsp;4 investigation of Islam Faisal&rsquo;s preprint
+        NPTEnt is a Lean&nbsp;4 formalization of Islam Faisal&rsquo;s preprint
         <em><a href="https://arxiv.org/abs/2611.34921v1">Bound Entanglement with Negative Partial Transpose Exists</a></em>
-        (arXiv:2611.34921v1, 2026). The central question is whether there exists a bipartite
-        quantum state with negative partial transpose (NPT) that cannot be distilled into
-        maximally entangled pairs by local operations and classical communication.
+        (arXiv:2611.34921v1, 2026), together with the operational LOCC distillability,
+        entanglement-witness, and superactivation framework of D&uuml;r, Cirac, Lewenstein,
+        Bru&szlig;, Kraus, Piroli, and Styliaris.
       </p>
       <p>
-        The preprint proposes a single-copy operator certificate aimed at bounding the all-copy
-        two-qubit Bell overlap under separable operations for the two-qudit Werner state
+        Using a single-copy operator certificate, the formalization proves all-copy Bell-overlap
+        obstructions and full bound entanglement for the two-qudit Werner state
       </p>
       <div class="eq" role="math" aria-label="rho equals (23 I minus 3 F) over 1448 on C^8 tensor C^8">
         <i>&rho;</i> = <span class="frac"><span class="num">23<i>I</i> &minus; 3<i>F</i></span><span class="den">1448</span></span>
         <span class="where">on &#x2102;<sup>8</sup> &otimes; &#x2102;<sup>8</sup>,</span>
       </div>
       <p>
-        where <i>F</i> denotes the swap operator. Reusable quantum-information foundations for
-        this work are being developed upstream in <a href="https://github.com/LionSR/QICLean">QICLean</a>,
-        while paper-specific states and finite witness data remain in NPTEnt.
+        where <i>F</i> denotes the swap operator. Reusable quantum-information theory lives
+        upstream in <a href="https://github.com/LionSR/QICLean">QICLean</a>, while the concrete
+        Werner state, local maps, and exact rational certificate data live in NPTEnt.
       </p>
 
       <h2>Status</h2>
@@ -115,35 +114,33 @@
           </thead>
           <tbody>
             <tr>
-              <td>General foundations (order intervals, Choi certificate, reverse-block, spectral splitting, coherence &amp; Bell-overlap bounds, finite-round LOCC, zero-distillation criterion)</td>
+              <td>General foundations: reverse-block positivity, coherence &amp; Bell-overlap bounds, bipartite Choi &amp; completely PPT-preserving maps, KLC witnesses &amp; superactivation, finite-round LOCC recurrence &amp; operational equivalence across LOCC<sub>&#x2115;</sub>, cl(LOCC), SEP, and cl(SEP)</td>
               <td class="state done">Lean 4 verified (QICLean)</td>
             </tr>
             <tr>
-              <td>Explicit Werner state <i>&rho;</i> &amp; local-map representation</td>
+              <td>Explicit Werner state <i>&rho;</i>, NPT witness, and local-map factorization</td>
               <td class="state done">Lean 4 verified</td>
             </tr>
             <tr>
-              <td>Finite single-copy certificate</td>
+              <td>Exact rational single-copy Appendix&nbsp;A certificate and uniform Bell-overlap cap (1 + &radic;2)/4</td>
               <td class="state done">Lean 4 verified</td>
             </tr>
             <tr>
-              <td>Uniform canonical Bell-overlap cap &amp; zero finite-round LOCC distillation rate</td>
+              <td>Finite-copy undistillability (D&uuml;r&ndash;Cirac&ndash;Lewenstein&ndash;Bru&szlig; all-<i>N</i> Schmidt-rank-&le;2 criterion), operational undistillability, and zero asymptotic distillation rate under LOCC<sub>&#x2115;</sub>, cl(LOCC), SEP, and cl(SEP)</td>
               <td class="state done">Lean 4 verified</td>
             </tr>
             <tr>
-              <td>Full undistillability / bound-entanglement conclusion (incl. D&uuml;r&ndash;Cirac&ndash;Lewenstein&ndash;Bru&szlig; all-<i>N</i> Schmidt-rank-&le;2 criterion)</td>
-              <td class="state open">Not yet proved</td>
+              <td>All-<i>N</i> non-decomposable Kraus&ndash;Lewenstein&ndash;Cirac witnesses and operational PPT-entangled superactivation for <i>&rho;</i><sup>&otimes;<i>N</i></sup></td>
+              <td class="state done">Lean 4 verified</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        The single-copy certificate, canonical all-copy Bell-overlap cap, and zero finite-round,
-        finite-outcome LOCC distillation rate for <i>&rho;</i> are Lean&nbsp;4 verified, while the
-        full undistillability conclusion (including the all-copy Schmidt-rank-&le;2 partial-transpose
-        criterion) remains unproved here; declaration counts are not a measure of completion.
-        Consult the <a href="blueprint/">blueprint</a> and
-        <a href="paper-gaps/">paper-gap notes</a> for current mathematical coverage and open steps.
+        Every theorem listed above is verified in Lean&nbsp;4 with no unfinished proofs, extra
+        axioms, or external numerical oracles. Consult the <a href="blueprint/">blueprint</a> and
+        <a href="paper-gaps/">paper-gap notes</a> for the mathematical dependency graph and
+        recorded source clarifications.
       </p>
 
       <h2>Links</h2>
