@@ -1,0 +1,85 @@
+# A qutrit obstruction with two equivalent adjoint summands
+
+Let \(V=\mathbb C^3\) and \(R=V\otimes V\). Give Alice's input the representation
+\(\bar R\) and her output the defining representation \(V\). Suppose her
+channel is covariant. For the canonical seed \(u=\sum_{a=1}^9|a,a\rangle/3\)
+and a covariant completely positive map on Bob's side, normalize the output
+\(\rho\) to have trace one. If the joint map admits the four Choi certificate
+conditions, then
+\[
+                    \operatorname{Tr}(F\rho) > 1/10000 .
+\]
+Here \(F\) interchanges the two qutrits. The rational certificates in fact
+give the lower bound \(293842/10^8\), rounded down. They exclude a negative
+partial transpose for any output obtained from such an Alice channel with
+an arbitrary completely positive Bob map and arbitrary pure seed. Absorbing
+the seed into Bob's map, filtering Bob's output along a negative test
+vector, and averaging Bob's map would otherwise produce a certified
+covariant output with negative swap expectation. These operations and their
+action on the auxiliary matrix are described in the
+[symmetric-power argument](symmetric-power-certificates.md#allowing-an-arbitrary-channel-on-bobs-side).
+
+## The multiplicity parameters
+
+Alice's Choi representation is \(V^{\otimes3}\). Its completely symmetric
+and antisymmetric subspaces have dimensions ten and one. The orthogonal
+complement consists of two copies of the adjoint representation, of dimension
+eight each. Write \(P_{10},P_1\) for the first two projections. Write \(U,W\)
+for the adjoint projections on which the first two factors have positive and
+negative exchange parity. With \(S_{23}\) the transposition of the last two
+factors, put \(X=U S_{23} W\). Then \(XX^*=3U/4\).
+
+The trace-preserving Choi matrices have the form
+\[
+ A=\tfrac35(1-x)P_{10}+3(1-y)P_1
+   +\tfrac34 x U+\tfrac38 y W+\tfrac58 z(X+X^*).
+\]
+An input phase on one of the two exchange-parity subspaces makes the
+off-diagonal coefficient real and nonnegative. Its conjugate on Bob's
+input preserves the seed. Positivity gives \(0\le x,y\le1\) and
+\(25z^2\le24xy\). In particular \((x,y,z)\in[0,1]^3\).
+After this choice of phase, averaging with complex conjugation allows real
+Bob and auxiliary matrices. Bob's Choi matrix \(B\) is positive and has
+trace nine. Its partial trace need not be scalar since \(R\) is reducible.
+
+## A rational lower bound on each box
+
+Write \(B_0=B,\ B_1=xB,\ B_2=yB,\ B_3=zB\). On a closed box with endpoints
+\(l_h,u_h\) for the three scalar parameters, every such quadruple satisfies
+\[
+ B_0\succeq0,\qquad
+ l_hB_0\preceq B_h\preceq u_hB_0\ (1\le h\le3),\qquad
+ \begin{pmatrix} B_1&B_3\\ B_3&B_2\end{pmatrix}\succeq0 .
+\]
+The joint Choi matrix \(J=A\otimes B\), with the tensor factors reordered,
+is linear in these four matrices. Allowing all quadruples subject to the
+displayed inequalities gives a convex relaxation. A lower bound for this
+relaxation holds for every product channel in the box.
+
+After transposing Bob's two input factors, permutation operators on six
+tensor factors span the joint commutant by Schur–Weyl duality. Averaging a
+permutation and its inverse gives the real symmetric part. The highest-weight
+spaces have orders \(1,1,3,8,2,13,12,11\), with 282 independent symmetric
+entries. In the last two spaces the first coordinate lies on the prescribed
+seed. The verifier computes the action of input partial transpose on all
+permutation operators in rational coordinates. It pairs positive Gram
+matrices with \(J+Q\), the restriction of \(J-Q\) to the seed complement,
+\(Q^{\Gamma_{\rm in}}\), and the local box inequalities. Real multipliers
+enforce the seed columns and the trace normalization.
+
+The rational rounding error is bounded in the same coordinates. Every
+highest-weight column used for an entry of \(Q\) has norm less than two.
+Since \(-J\preceq Q\preceq J\) and \(\operatorname{Tr}J=81\), each entry
+has absolute value at most 324. Five independent physical entries of \(B\)
+give a bound of 36 for each of its permutation coefficients. Multiplication
+by \(x,y,z\) preserves that bound. Subtracting the sum of these bounds times
+the absolute residual coefficients gives the certified lower bound on each
+of thirteen closed boxes. The verifier checks that the boxes cover the
+closed cube. [Rational certificates](../data/certificates/qutrit_multiplicity_duals.json)
+· [Exact verifier](../scripts/check_qutrit_multiplicity.py)
+
+With NumPy and python-flint installed, run the following command.
+
+```sh
+python3 -B scripts/check_qutrit_multiplicity.py
+```
