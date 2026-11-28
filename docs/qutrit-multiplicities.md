@@ -83,3 +83,60 @@ With NumPy and python-flint installed, run the following command.
 ```sh
 python3 -B scripts/check_qutrit_multiplicity.py
 ```
+
+## Repeated irreducible inputs
+
+Consider the auxiliary space
+\[
+             R=\mathrm{Sym}^p(V)\otimes\mathbb C^m ,
+\]
+with trivial action on the second factor. Its local Choi representation
+has two isotypic components. Trace preservation makes the two rescaled
+positive operators on the multiplicity space sum to the identity. They
+have a common eigenbasis. Let \(x_s\) be the first eigenvalue on copy
+\(s\), so the second is \(1-x_s\).
+
+At fixed \((x_s)\), Bob's coefficients and the auxiliary Choi form satisfy
+a semidefinite program. The seed is supported on the matched labels
+\((s,s)\). The program allows a matrix between every two matched labels
+\((s,s)\) and \((t,t)\). For \(s\ne t\) each such block is an arbitrary real
+matrix and the reverse block is its transpose. Input partial transpose
+also interchanges the two flag labels. This retains the coherences that
+would disappear on measuring the seed's multiplicity index.
+
+The search included \(m=2,3,4\). For three copies of the degree-16
+representation, the weights \((0,0.93,0.99)\) gave a computed swap
+expectation of approximately \(0.006885\). At degree 24 the weights
+\((0,0.95,0.9933333333333333)\) gave approximately \(0.002639\).
+These are floating-point optimization results at the stated parameter
+values. The solver marked both as having reduced accuracy. The search
+has yet to produce a negative value with a rational Choi certificate.
+[Symmetric-power search](../scripts/search_qutrit_flags.py)
+
+A second family permits noncommuting multiplicity operators. Take
+\(R=\mathfrak{sl}_3(\mathbb C)\otimes\mathbb C^2\), with the adjoint
+action on the first factor. The local Choi representation contains two
+copies of each irreducible representation of dimensions \(3,6,15\).
+After rescaling by these dimensions, Alice's three positive multiplicity
+operators sum to the identity. Compressing the three coordinate
+projections of \(\mathbb R^3\) to a common plane gives three effects which
+typically fail to commute. Mixing them with \((3,6,15)I/24\) moves the
+channel into the interior. The calculation retains all four joint
+multiplicity labels; the eight highest-weight spaces before adjoining
+these labels have orders \(1,1,3,6,2,9,7,6\).
+
+For the plane perpendicular to \((1,1,1)\) and a half-and-half mixture,
+the numerical program gave about \(0.1304\) with maximum constraint
+violation \(2.7\times10^{-4}\). The depolarizing endpoint returns
+\(1/3\) to within \(10^{-7}\). The exact lower bound in the first section
+applies to the separate input \(V\otimes V\). Existence of an example
+with a repeated adjoint input remains open.
+[Adjoint search](../scripts/search_qutrit_adjoint.py)
+
+To reproduce the two calculations, install NumPy, SciPy, CVXPY, and
+python-flint, then run
+
+```sh
+python3 -B scripts/search_qutrit_flags.py 16 3 --weights 0 .93 .99
+python3 -B scripts/search_qutrit_adjoint.py --mix .5
+```
