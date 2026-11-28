@@ -6,20 +6,26 @@ The guiding principle follows the architecture of CertifiedGaps: isolate the bro
 
 ## Verified integration status
 
-The complete Appendix A certificate, all-copy Bell cap and zero finite-round
-LOCC rate are now Lean-checked in `NPTEnt.Main`. Standard finite-copy definitions
-and the Schmidt-rank-two/filter criterion belong to QICLean. The explicit
-two-qubit filtering construction, finite twirl and recurrence, and the bridge
-from a uniform cap to all-copy undistillability belong to NPTEnt. They prove
-nonnegative partial-transpose expectation on every Schmidt-rank-at-most-two
-vector of every positive number of copies, separately from the rate theorem.
+The complete Appendix A certificate, all-copy Bell-overlap cap, finite-copy
+undistillability (in both Alice and Bob partial-transpose conventions),
+operational undistillability and zero asymptotic rate across finite-round LOCC,
+`cl(LOCC)`, `SEP`, and `cl(SEP)`, all-`N` non-decomposable KLC entanglement
+witnesses with PPT superactivation, and Corollary 1 (unconditional
+Shor–Smolin–Terhal nonadditivity and same-space nonconvexity of asymptotic
+distillable entanglement across `LOCC_N <= P <= cl(SEP)`, via BDSW one-way Bell
+hashing) are all Lean-checked in `NPTEnt.Main` over QICLean and Mathlib. All
+general theory (order intervals, Choi certificates, recurrence amplification,
+finite-round LOCC circuits and closures, bipartite Choi characterizations, KLC
+witnesses, PPT superactivation, BDSW Bell hashing, positive-rate equivalence,
+and SST nonadditivity/nonconvexity) lives upstream in QICLean; paper-specific
+states, maps, and finite certificate data live in NPTEnt.
 
 The derivation below records the original proof digestion. Its historical
-“pending” and “not yet Lean-verified” annotations describe the planning stage,
-not the present status of the concrete certificate or the implemented
-rank-one/cap mechanisms. Stronger arbitrary-filter trace-norm inequalities
-and infinite-round/closure extensions are still not claimed. The Gemini 4-authored blueprint records the finite-copy endpoint through the
-local-filter criterion and finite recurrence amplification, separately from rate zero.
+"pending", "unchecked extension", and "not yet Lean-verified" annotations
+describe the planning stage, not the present verified status of the concrete
+certificate, operational closure, superactivation, or Corollary 1. Stronger
+arbitrary-filter trace-norm inequalities (full Lemma 5 for arbitrary PSD local
+filters) remain tracked separately.
 
 ---
 

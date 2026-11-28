@@ -33,6 +33,7 @@ jobs:
           QICLean.Channel.Entanglement.Superactivation
           QICLean.Circuit.Model.Distillation
           QICLean.Circuit.Model.OperationalDistillability
+          QICLean.Circuit.Model.DistillationRateEquivalence
       - name: Build the eight-dimensional certificate
         run: lake build NPTEnt.Main
       - name: Check the independent four-dimensional certificate tables in sequence

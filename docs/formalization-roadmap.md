@@ -2,7 +2,7 @@
 
 ## Target and status
 
-The source is Islam Faisal, *Bound Entanglement with Negative Partial Transpose Exists*, arXiv:2611.34921v1 (submitted 25 November 2026). The target state is rho = (23 I - 3 SWAP)/1448 on C^8 tensor C^8. The principal claimed bound is that every nonzero two-qubit output of a product-Kraus CP map on any number of copies has normalized Bell overlap at most (1 + sqrt(2))/4. That bound and zero finite-round LOCC rate are proved unconditionally in `NPTEnt.Main`, using the Lean-checked complete certificate. Finite-copy undistillability is obtained separately through explicit two-qubit filtering and finite recurrence amplification; it is not inferred merely from rate zero.
+The source is Islam Faisal, *Bound Entanglement with Negative Partial Transpose Exists*, arXiv:2611.34921v1 (submitted 25 November 2026). The target state is rho = (23 I - 3 SWAP)/1448 on C^8 tensor C^8. The principal claimed bound is that every nonzero two-qubit output of a product-Kraus CP map on any number of copies has normalized Bell overlap at most (1 + sqrt(2))/4. That bound, finite-copy undistillability, operational undistillability and zero asymptotic distillation rate across finite-round LOCC, `cl(LOCC)`, `SEP`, and `cl(SEP)`, all-`N` non-decomposable KLC witnesses with PPT superactivation, and unconditional Shor–Smolin–Terhal nonadditivity and same-space nonconvexity of `E_D^P` (Corollary 1, via BDSW one-way Bell hashing in QICLean) are all proved unconditionally in `NPTEnt.Main`, using the Lean-checked complete certificate.
 
 ## Track A: exact certificate
 
@@ -43,6 +43,6 @@ The shorter one-Bell-pair obstruction can land before the rate interface, but do
 - Finite certificate: exact checked witnesses and complete reduction.
 - Algebraic theorem: every n, every shared-index product-Kraus map, positive output trace, stated normalized cap, no certificate assumption remaining.
 - Operational theorem: LOCC inclusion plus general distillation criterion, precise protocol class, axiom audit of the end theorem.
-- Corollaries: nonadditivity/nonconvexity require activation and other external results formalized or clearly listed as hypotheses; later work.
+- Corollaries: nonadditivity and same-space nonconvexity of `distillableEntanglement P` across `LOCC_N <= P <= cl(SEP)` are proved unconditionally in QICLean (via KLC PPT superactivation and BDSW one-way Bell hashing) and instantiated on `Werner.rho` in `NPTEnt.Main`.
 
 Run Lean, audit dependencies, and synchronize blueprint status at each gate.

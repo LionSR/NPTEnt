@@ -13,14 +13,15 @@ import QICLean.Channel.Entanglement.TwoQubitDistillability
 import QICLean.Channel.Entanglement.Superactivation
 import QICLean.Circuit.Model.Distillation
 import QICLean.Circuit.Model.OperationalDistillability
+import QICLean.Circuit.Model.DistillationRateEquivalence
 
 /-!
-# Main Assembly: NPT Bound Entanglement, Operational LOCC Undistillability, and Superactivation
+# Main Assembly: NPT Bound Entanglement, Operational LOCC Undistillability, and Nonadditivity
 
 This file connects the concrete dimension-8 Werner state `Werner.rho`, the local CP maps
 `LocalMaps.L`, `LocalMaps.M`, and `LocalMaps.C = L ⊗ M`, the unconditionally verified
 Appendix A certificate `Certificate.appendixA_certificate`, and QICLean's unified entanglement
-distillability, witness, superactivation, and operational LOCC frameworks.
+distillability, witness, superactivation, Bell hashing, and operational LOCC frameworks.
 
 ## Scope
 
@@ -44,6 +45,10 @@ The main operational and structural results established here for `Werner.rho` ar
    `bipartiteTensor (bipartiteCopies N Werner.rho) σ` is both `1`-distillable and
    operationally distillable by finite-round LOCC
    (`klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactivation`).
+5. Unconditional Shor–Smolin–Terhal nonadditivity and same-space nonconvexity of the asymptotic
+   distillable entanglement rate `distillableEntanglement P` across every protocol class `P`
+   between finite-round LOCC and the closure of separable channels
+   (`npt_distillableEntanglement_superadditive`, `npt_distillableEntanglement_nonconvex`).
 -/
 
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Kronecker
@@ -525,6 +530,55 @@ theorem klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactiv
   · open QuantumCircuit in
     exact isOperationallyDistillable_isBipartiteFiniteRoundLOCC_of_isFiniteCopyDistillable
       hXpsd hXtr ⟨1, h1dist⟩
+
+/-- **Corollary 1 (nonadditivity of asymptotic distillable entanglement, Shor–Smolin–Terhal
+2001):** for every positive copy count `N`, there exists a normalized PPT entangled state `σ`
+such that for every protocol class `P` between `IsBipartiteFiniteRoundLOCC` and
+`IsSeparableTPChannelClosure` (including `IsBipartiteFiniteRoundLOCC`, `IsBipartiteLOCCClosure`,
+`IsSeparableTPChannel`, and `IsSeparableTPChannelClosure`),
+`E_D^P(Werner.rho^{⊗ N}) = 0`, `E_D^P(σ) = 0`, and
+`0 < E_D^P(Werner.rho^{⊗ N} ⊠ σ)`. -/
+theorem npt_distillableEntanglement_superadditive {N : ℕ} (hN : 0 < N) :
+    ∃ (dC dD : ℕ) (σ : Matrix (Fin dC × Fin dD) (Fin dC × Fin dD) ℂ),
+      σ.PosSemidef ∧ σ.trace = 1 ∧ Matrix.IsPPT σ ∧ ¬ Matrix.IsSeparable σ ∧
+      ∀ {P : QuantumCircuit.BipartiteProtocolClass},
+        QuantumCircuit.ClassLe QuantumCircuit.IsBipartiteFiniteRoundLOCC P →
+        QuantumCircuit.ClassLe P QuantumCircuit.IsSeparableTPChannelClosure →
+        QuantumCircuit.distillableEntanglement P (QuantumInfo.bipartiteCopies N Werner.rho) = 0 ∧
+        QuantumCircuit.distillableEntanglement P σ = 0 ∧
+        0 < QuantumCircuit.distillableEntanglement P
+          (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ) ∧
+        QuantumCircuit.distillableEntanglement P (QuantumInfo.bipartiteCopies N Werner.rho) +
+            QuantumCircuit.distillableEntanglement P σ <
+          QuantumCircuit.distillableEntanglement P
+            (QuantumInfo.bipartiteTensor (QuantumInfo.bipartiteCopies N Werner.rho) σ) :=
+  QuantumCircuit.exists_ppt_entangled_distillableEntanglement_superadditive_of_npt_undistillable
+    hN Werner.rho_posSemidef Werner.trace_rho Werner.rho_not_isPPT isFiniteCopyUndistillable_rho
+
+/-- **Corollary 1 (nonconvexity of asymptotic distillable entanglement, Shor–Smolin–Terhal
+2001):** there exist finite local dimensions `d₁, d₂` and two density matrices `ρ₁, ρ₂` on the
+same bipartite space `Fin d₁ × Fin d₂` (`ρ₁` NPT finite-copy undistillable, `ρ₂` PPT entangled)
+such that for every protocol class `P` between `IsBipartiteFiniteRoundLOCC` and
+`IsSeparableTPChannelClosure`, `E_D^P(ρ₁) = 0`, `E_D^P(ρ₂) = 0`, and
+`0 < E_D^P((1 / 2) • ρ₁ + (1 / 2) • ρ₂)`. -/
+theorem npt_distillableEntanglement_nonconvex :
+    ∃ (d₁ d₂ : ℕ) (ρ₁ ρ₂ : Matrix (Fin d₁ × Fin d₂) (Fin d₁ × Fin d₂) ℂ),
+      (ρ₁.PosSemidef ∧ ρ₁.trace = 1 ∧ ¬ Matrix.IsPPT ρ₁ ∧
+        QuantumInfo.IsFiniteCopyUndistillable ρ₁) ∧
+      (ρ₂.PosSemidef ∧ ρ₂.trace = 1 ∧ Matrix.IsPPT ρ₂ ∧ ¬ Matrix.IsSeparable ρ₂) ∧
+      (((1 / 2 : ℂ) • ρ₁ + (1 / 2 : ℂ) • ρ₂).PosSemidef ∧
+        ((1 / 2 : ℂ) • ρ₁ + (1 / 2 : ℂ) • ρ₂).trace = 1) ∧
+      ∀ {P : QuantumCircuit.BipartiteProtocolClass},
+        QuantumCircuit.ClassLe QuantumCircuit.IsBipartiteFiniteRoundLOCC P →
+        QuantumCircuit.ClassLe P QuantumCircuit.IsSeparableTPChannelClosure →
+        QuantumCircuit.distillableEntanglement P ρ₁ = 0 ∧
+        QuantumCircuit.distillableEntanglement P ρ₂ = 0 ∧
+        0 < QuantumCircuit.distillableEntanglement P ((1 / 2 : ℂ) • ρ₁ + (1 / 2 : ℂ) • ρ₂) ∧
+        (1 / 2 : ENNReal) * QuantumCircuit.distillableEntanglement P ρ₁ +
+            (1 / 2 : ENNReal) * QuantumCircuit.distillableEntanglement P ρ₂ <
+          QuantumCircuit.distillableEntanglement P ((1 / 2 : ℂ) • ρ₁ + (1 / 2 : ℂ) • ρ₂) :=
+  QuantumCircuit.exists_sameSpace_distillableEntanglement_nonconvex_of_npt_undistillable
+    Werner.rho_posSemidef Werner.trace_rho Werner.rho_not_isPPT isFiniteCopyUndistillable_rho
 
 /-- **Combined NPT bound-entanglement endpoint for `Werner.rho`:**
 the dimension-8 Werner state `(23 I - 3 F) / 1448` is a trace-one NPT entangled density matrix

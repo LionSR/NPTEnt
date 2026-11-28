@@ -37,6 +37,7 @@ where $F$ is the swap operator and $|u\rangle = \sum_{i=0}^{7} |i,i\rangle$. Eve
 | Finite-copy undistillability | $\langle\psi\vert(\rho^{\otimes N})^{T_A}\vert\psi\rangle \ge 0$ and $\langle\psi\vert(\rho^{\otimes N})^{T_B}\vert\psi\rangle \ge 0$ for every $N > 0$ and every vector $\psi$ of Schmidt rank at most $2$ | [`isFiniteCopyUndistillable_rho`](NPTEnt/Main.lean), [`npt_finiteCopyUndistillable`](NPTEnt/Main.lean) |
 | Operational undistillability and zero rate | Not operationally distillable and $E_D(\rho) = 0$ under finite-round LOCC, its closure (covering infinite-round LOCC), separable channels, and their closure | [`not_isOperationallyDistillable_isBipartiteLOCCClosure_rho`](NPTEnt/Main.lean), [`distillableEntanglement_isBipartiteLOCCClosure_rho_eq_zero`](NPTEnt/Main.lean), [`npt_bound_entangled`](NPTEnt/Main.lean) |
 | Non-decomposable witnesses and PPT superactivation | For every $N > 0$, $W_{\rho^{\otimes N}} = \Omega_2 \boxtimes (\rho^{\otimes N})^{T_A}$ is a non-decomposable entanglement witness, and there exists a PPT entangled state $\sigma$ such that $\rho^{\otimes N} \boxtimes \sigma$ is operationally distillable by finite-round LOCC | [`klcWitnessCopies_rho_nonDecomposable_and_exists_ppt_entangled_superactivation`](NPTEnt/Main.lean) |
+| Nonadditivity and nonconvexity of $E_D$ | Across every protocol class $\mathrm{LOCC}_{\mathbb{N}} \le \mathcal{P} \le \overline{\mathrm{SEP}}$, $E_D^{\mathcal{P}}(\rho^{\otimes N}) = E_D^{\mathcal{P}}(\sigma) = 0 < E_D^{\mathcal{P}}(\rho^{\otimes N} \boxtimes \sigma)$ and $E_D^{\mathcal{P}}(\rho_1) = E_D^{\mathcal{P}}(\rho_2) = 0 < E_D^{\mathcal{P}}(\tfrac{1}{2}\rho_1 + \tfrac{1}{2}\rho_2)$ on the same space | [`npt_distillableEntanglement_superadditive`](NPTEnt/Main.lean), [`npt_distillableEntanglement_nonconvex`](NPTEnt/Main.lean) |
 
 The combined bound-entanglement theorem in [`NPTEnt/Main.lean`](NPTEnt/Main.lean) is:
 
@@ -57,7 +58,7 @@ theorem npt_bound_entangled :
       QuantumCircuit.IsSeparableTPChannelClosure Werner.rho = 0
 ```
 
-All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, and PPT superactivation are proved upstream in [QICLean](https://github.com/LionSR/QICLean). Downstream nonadditivity and nonconvexity consequences of Shor, Smolin, and Terhal (2001) are not yet formalized here.
+All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, PPT superactivation, one-way Bell hashing (Bennett, DiVincenzo, Smolin, and Wootters 1996), positive-rate equivalence, and the Shor–Smolin–Terhal (2001) nonadditivity and nonconvexity theorems are proved upstream in [QICLean](https://github.com/LionSR/QICLean).
 
 ## Additional candidates
 
@@ -84,6 +85,7 @@ The verification scripts confirm that the Lean proofs contain no unfinished step
 
 - R. F. Werner, *Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*, Phys. Rev. A 40, 4277 (1989). [doi:10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277)
 - A. Peres, *Separability criterion for density matrices*, Phys. Rev. Lett. 77, 1413 (1996). [doi:10.1103/PhysRevLett.77.1413](https://doi.org/10.1103/PhysRevLett.77.1413)
+- C. H. Bennett, D. P. DiVincenzo, J. A. Smolin, and W. K. Wootters, *Mixed-state entanglement and quantum error correction*, Phys. Rev. A 54, 3824 (1996). [doi:10.1103/PhysRevA.54.3824](https://doi.org/10.1103/PhysRevA.54.3824)
 - M. Horodecki, P. Horodecki, and R. Horodecki, *Inseparable two spin-1/2 density matrices can be distilled to a singlet form*, Phys. Rev. Lett. 78, 574 (1997). [doi:10.1103/PhysRevLett.78.574](https://doi.org/10.1103/PhysRevLett.78.574)
 - M. Horodecki, P. Horodecki, and R. Horodecki, *Mixed-state entanglement and distillation: Is there a "bound" entanglement in nature?*, Phys. Rev. Lett. 80, 5239 (1998). [doi:10.1103/PhysRevLett.80.5239](https://doi.org/10.1103/PhysRevLett.80.5239)
 - D. P. DiVincenzo, P. W. Shor, J. A. Smolin, B. M. Terhal, and A. V. Thapliyal, *Evidence for bound entangled states with negative partial transpose*, Phys. Rev. A 61, 062312 (2000). [doi:10.1103/PhysRevA.61.062312](https://doi.org/10.1103/PhysRevA.61.062312)

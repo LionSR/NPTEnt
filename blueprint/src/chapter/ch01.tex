@@ -2,7 +2,7 @@
 
 A central open problem in quantum entanglement theory is whether every bipartite state with negative partial transpose (NPT) can be distilled into maximally entangled pairs by local operations and classical communication (LOCC), or whether NPT bound entangled states exist. Following~\cite{Faisal2026}, we develop a general single-copy operator certificate bounding all-copy two-qubit Bell overlap under separable operations, and apply it to the two-qudit Werner state $\rho = (23I - 3F)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$.
 
-All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificate for $\rho$, the uniform canonical Bell-overlap cap, finite-copy undistillability, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}(\rho)=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, as well as the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and operational PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, are proved below.
+All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificate for $\rho$, the uniform canonical Bell-overlap cap, finite-copy undistillability, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}(\rho)=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, one-way Bell hashing establishing positive-rate equivalence~\cite{Bennett1996MixedState}, and the resulting unconditional nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$~\cite{Shor2001Nonadditivity} are proved below.
 
 \section{Symmetric order intervals and reverse-block positivity}
 
@@ -317,6 +317,47 @@ For a bipartite operator $X$ on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}$, defin
 Because $\Omega_2\succeq 0$ has rank one, $W_X\succeq 0$ is equivalent to $X^{\Gamma_A}\succeq 0$. If $W_X = R + Q^{\Gamma_A}$ with $R,Q\succeq 0$, then $W_X^{\Gamma_A} = \frac{1}{2} F\boxtimes X$ vanishes on product vectors $(e\otimes g)\otimes(e'\otimes f)$ with $\braket{e}{e'}=0$; since $R^{\Gamma_A}$ is nonnegative on product vectors, $Q$ annihilates a spanning family of vectors, giving $Q=0$ and $W_X=R\succeq 0$. Trace duality $\Tr(\Omega_2^{\Gamma_B}\Phi(\sigma^{\otimes N})) = \Tr(W_{\sigma^{\otimes N}} E_\Phi^{\Gamma_B})$ together with Theorem~\ref{thm:bipartite-choi-ppt} and Hahn--Banach separation for the cone of decomposable witnesses yields both equivalences and the PPT-entangled superactivation consequence.
 \end{proof}
 
+\begin{theorem}[One-way Bell hashing and positive-rate equivalence]
+\label{thm:hashing-rate-equivalence}
+\lean{QuantumCircuit.isAchievableDistillationRate_half_isotropicState2, QuantumCircuit.isAchievableDistillationRate_half_of_maxEntangledOverlap_ge, QuantumCircuit.distillableEntanglement_pos_isBipartiteFiniteRoundLOCC_of_isFiniteCopyDistillable, QuantumCircuit.distillableEntanglement_pos_iff_isFiniteCopyDistillable_of_sandwiched, QuantumCircuit.distillableEntanglement_pos_iff_isOperationallyDistillable_of_sandwiched}
+\leanok
+\uses{lem:locc,thm:operational-equivalence}
+Every two-qubit density operator $\tau$ with canonical Bell overlap $\operatorname{Re}\Tr(\Omega_2\tau) \ge 99/100$ achieves asymptotic distillation rate $1/2$ under finite-round adaptive LOCC~\cite{Bennett1996MixedState}. Consequently, for every bipartite density operator $\sigma$ and every protocol class $\mathcal{P}$ satisfying $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$, the following three conditions are equivalent:
+\begin{enumerate}
+  \item $E_D^{\mathcal{P}}(\sigma) > 0$;
+  \item $\sigma$ is finite-copy distillable;
+  \item $\sigma$ is operationally distillable under $\mathcal{P}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leanok
+Applying the two-round finite-round LOCC isotropic twirl independently to each copy reduces any two-qubit state $\tau$ with Bell overlap $f \ge 99/100$ to $n$ copies of the Bell-diagonal isotropic state $\rho_f$. For $m = \lfloor n/2 \rfloor$ and $r = n - m$, a one-way finite-round LOCC hashing circuit performs $r$ rounds of local Clifford extraction, bilateral CNOT parity accumulation onto a pivot pair, computational-basis measurement of the pivot, and classical feed-forward Pauli correction. Averaging over all parity schedules yields a schedule whose collision mass inside the Hamming-weight-$(\le n/50)$ typical set $T_n$ is at most $|T_n|/2^r \le (9/10)^n$, while Chebyshev's inequality bounds the tail probability outside $T_n$ by $100/n$; trace-norm error therefore vanishes as $n\to\infty$, giving achievable rate $1/2$. For any finite-copy distillable density operator $\sigma$, Theorem~\ref{thm:operational-equivalence} supplies an $M$-copy finite-round LOCC circuit preparing a two-qubit state with trace-norm error below $1/100$ (hence Bell overlap at least $99/100$), and block composition achieves rate $(4M)^{-1} > 0$ under $\mathrm{LOCC}_{\mathbb{N}}$. Monotonicity across $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$ together with Theorem~\ref{thm:operational-equivalence} yields both equivalences.
+\end{proof}
+
+\begin{theorem}[Nonadditivity and nonconvexity from NPT bound entanglement]
+\label{thm:sst-general}
+\lean{QuantumCircuit.exists_ppt_entangled_distillableEntanglement_superadditive_of_npt_undistillable, QuantumCircuit.exists_sameSpace_distillableEntanglement_nonconvex_of_npt_undistillable}
+\leanok
+\uses{thm:klc-superactivation,thm:hashing-rate-equivalence}
+Let $\sigma$ be a finite-copy undistillable NPT density operator on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}$~\cite{Shor2001Nonadditivity}.
+\begin{enumerate}
+  \item For every $N\ge 1$, there exists a PPT entangled density operator $\tau$ such that for every protocol class $\mathcal{P}$ with $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$,
+  \[
+    E_D^{\mathcal{P}}(\sigma^{\otimes N}) = 0, \qquad E_D^{\mathcal{P}}(\tau) = 0, \qquad
+    E_D^{\mathcal{P}}(\sigma^{\otimes N} \boxtimes \tau) > 0.
+  \]
+  \item There exist local dimensions $d_1, d_2$ and two density operators $\rho_1, \rho_2$ on $\mathbb{C}^{d_1}\otimes\mathbb{C}^{d_2}$ (with $\rho_1$ NPT and finite-copy undistillable, and $\rho_2$ PPT entangled) such that for every protocol class $\mathcal{P}$ with $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$,
+  \[
+    E_D^{\mathcal{P}}(\rho_1) = 0, \qquad E_D^{\mathcal{P}}(\rho_2) = 0, \qquad
+    E_D^{\mathcal{P}}\!\left(\tfrac{1}{2}\rho_1 + \tfrac{1}{2}\rho_2\right) > 0.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leanok
+For part~(1), blocking preserves finite-copy undistillability of $\sigma^{\otimes N}$, so $E_D^{\mathcal{P}}(\sigma^{\otimes N}) = 0$ by Theorem~\ref{thm:hashing-rate-equivalence}. Theorem~\ref{thm:klc-superactivation} produces a PPT entangled state $\tau$ (which has $E_D^{\mathcal{P}}(\tau) = 0$) whose tensor product $\sigma^{\otimes N}\boxtimes\tau$ is $1$-distillable, giving $E_D^{\mathcal{P}}(\sigma^{\otimes N}\boxtimes\tau) > 0$ by Theorem~\ref{thm:hashing-rate-equivalence}. For part~(2), take $\tau$ for $N=1$ and embed $\sigma$ and $\tau$ into mutually orthogonal local subspaces on $\mathbb{C}^{d_A+d_C}\otimes\mathbb{C}^{d_B+d_D}$ as $\rho_1$ and $\rho_2$. Local isometric embeddings preserve finite-copy undistillability, NPT, PPT, and entanglement, so $E_D^{\mathcal{P}}(\rho_1) = E_D^{\mathcal{P}}(\rho_2) = 0$. On two copies of the equal mixture $\frac{1}{2}\rho_1 + \frac{1}{2}\rho_2$, projecting the first copy onto the $\sigma$-subspace and the second onto the $\tau$-subspace extracts $\frac{1}{4}(\sigma\boxtimes\tau)$, making the mixture $2$-distillable and hence strictly positive in $E_D^{\mathcal{P}}$ by Theorem~\ref{thm:hashing-rate-equivalence}.
+\end{proof}
+
 \section{The two-qudit Werner state}
 
 A bipartite state is \emph{separable} if it is a convex combination of product states $\sigma_A\otimes\sigma_B$, and \emph{entangled} otherwise. The \emph{partial transpose} $\sigma^{\Gamma}$ transposes the second factor, $(X\otimes Y)^{\Gamma}=X\otimes Y^T$; a state is \emph{PPT} if $\sigma^{\Gamma}\succeq 0$ and \emph{NPT} otherwise.
@@ -494,4 +535,20 @@ For every $N\ge 1$, the Kraus--Lewenstein--Cirac operator $W_{\rho^{\otimes N}} 
 \begin{proof}
 \leanok
 Since $\rho$ is a trace-one NPT density operator that is $N$-undistillable by Theorem~\ref{thm:bound}, Theorem~\ref{thm:klc-superactivation} yields the non-decomposable witness $W_{\rho^{\otimes N}}$ and a trace-one PPT entangled state $\sigma$ such that $\rho^{\otimes N}\boxtimes\sigma$ is $1$-distillable. By Theorem~\ref{thm:operational-equivalence}, $\sigma$ is operationally undistillable under $\overline{\mathrm{LOCC}}$ and $\overline{\mathrm{SEP}}$, whereas the $1$-distillable product density operator $\rho^{\otimes N}\boxtimes\sigma$ is operationally distillable by finite-round LOCC.
+\end{proof}
+
+\begin{theorem}[Nonadditivity and nonconvexity of distillable entanglement]
+\label{thm:nonadditivity-nonconvexity}
+\lean{NPTEnt.Main.npt_distillableEntanglement_superadditive, NPTEnt.Main.npt_distillableEntanglement_nonconvex}
+\leanok
+\uses{thm:bound,thm:sst-general}
+For every protocol class $\mathcal{P}$ satisfying $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$ (in particular $\mathrm{LOCC}_{\mathbb{N}}$, $\overline{\mathrm{LOCC}}$, $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$), the asymptotic distillable entanglement $E_D^{\mathcal{P}}$ is neither additive nor convex~\cite{Shor2001Nonadditivity,Faisal2026}:
+\begin{enumerate}
+  \item for every $N\ge 1$, there exists a PPT entangled state $\sigma$ such that $E_D^{\mathcal{P}}(\rho^{\otimes N}) = E_D^{\mathcal{P}}(\sigma) = 0 < E_D^{\mathcal{P}}(\rho^{\otimes N}\boxtimes\sigma)$;
+  \item there exist two density operators $\rho_1, \rho_2$ on the same bipartite Hilbert space ($\rho_1$ NPT finite-copy undistillable, $\rho_2$ PPT entangled) such that $E_D^{\mathcal{P}}(\rho_1) = E_D^{\mathcal{P}}(\rho_2) = 0 < E_D^{\mathcal{P}}\!\left(\tfrac{1}{2}\rho_1 + \tfrac{1}{2}\rho_2\right)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leanok
+Instantiate Theorem~\ref{thm:sst-general} at the finite-copy undistillable NPT Werner state $\rho = (23I-3F)/1448$ from Theorem~\ref{thm:bound}.
 \end{proof}
