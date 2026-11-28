@@ -29,6 +29,7 @@ jobs:
           NPTEnt.Certificate.Operators NPTEnt.Certificate.Symmetry
           QICLean.Channel.Entanglement.ChoiCertificate
           QICLean.Channel.Entanglement.BellOverlapBound
+          QICLean.Channel.Entanglement.TraceNormCoherence
           QICLean.Channel.Entanglement.TwoQubitDistillability
           QICLean.Channel.Entanglement.Superactivation
           QICLean.Circuit.Model.Distillation

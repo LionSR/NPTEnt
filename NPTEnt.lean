@@ -1,4 +1,5 @@
 import NPTEnt.Main
+import NPTEnt.TraceNormCoherence
 import NPTEnt.FourChoi.Dimensions
 import NPTEnt.SymmetricPowerDistillability
 import NPTEnt.SymmetricPowerBlocks

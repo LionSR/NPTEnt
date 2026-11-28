@@ -60,6 +60,8 @@ theorem npt_bound_entangled :
 
 All general theorems on finite-copy distillability, two-qubit recurrence purification, finite-round LOCC circuits, topological closure of LOCC and separable channels, bipartite Choi characterizations, non-decomposable witnesses, PPT superactivation, one-way Bell hashing (Bennett, DiVincenzo, Smolin, and Wootters 1996), positive-rate equivalence, and the Shor–Smolin–Terhal (2001) nonadditivity and nonconvexity theorems are proved upstream in [QICLean](https://github.com/LionSR/QICLean).
 
+The [arbitrary-PSD-filter coherence bound](NPTEnt/TraceNormCoherence.lean) formalizes Lemma 5 of the preprint for the normalized Werner state. No rank-one or invertibility assumption is imposed on the local filters.
+
 ## Additional candidates
 
 Beyond the baseline state $\rho$, [`scripts/check_additional_certificates.py`](scripts/check_additional_certificates.py) checks exact rational single-copy certificates for three further NPT states: $\rho(8, -75/569)$, $\rho(9, -125/1004)$, and a non-Werner perturbation at $d = 8$. Related depolarization, filtering, higher-dimensional, and interpolation families are discussed in [additional candidates](docs/additional-candidates.md) and [example families](docs/example-families.md). These are exact computational checks and mathematical notes, not Lean proofs.

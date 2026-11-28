@@ -23,9 +23,8 @@ states, maps, and finite certificate data live in NPTEnt.
 The derivation below records the original proof digestion. Its historical
 "pending", "unchecked extension", and "not yet Lean-verified" annotations
 describe the planning stage, not the present verified status of the concrete
-certificate, operational closure, superactivation, or Corollary 1. Stronger
-arbitrary-filter trace-norm inequalities (full Lemma 5 for arbitrary PSD local
-filters) remain tracked separately.
+certificate, operational closure, superactivation, full Lemma 5 for arbitrary
+PSD local filters (`NPTEnt.traceNorm_coherence_le`), or Corollary 1.
 
 ---
 
