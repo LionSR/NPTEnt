@@ -54,7 +54,7 @@ private theorem replacement (X : Matrix Pair Pair ℂ) :
   by_cases h : a = b
   · simp [h,Matrix.single_apply,Matrix.trace,Matrix.diag]
   · have hn (u : Pair) : ¬(u = a ∧ u = b) := fun e ↦ h (e.1.symm.trans e.2)
-    simp [h,hn,Matrix.single_apply,Matrix.one_apply]
+    simp [h,hn]
 
 private theorem noise_apply (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) (X : Matrix Pair Pair ℂ) :
     (noise t).map X = (t : ℂ) • X + (((1-t)/9 : ℝ) : ℂ) • (X.trace • 1) := by
@@ -104,6 +104,48 @@ theorem qutrit_interval_of_endpoint (h : IsFiniteCopyUndistillable threeEndpoint
     threeEndpoint_density.1.isHermitian).mpr
   refine ⟨T.comp (S.tensorCopies n),?_⟩
   rwa [SeparableOperation.map_comp,SeparableOperation.map_tensorCopies_bipartiteCopies,hS]
+
+/-- The symmetric and alternating eigenspaces give positivity for every physical swap expectation. -/
+theorem qutrit_density_of_swap {f : ℝ} (hlo : -1 ≤ f) (hhi : f ≤ 1) :
+    (qutrit f).PosSemidef := by
+  let P := (1 : Matrix (Space 3) (Space 3) ℂ) + swapMatrix 3
+  have he : (1/2 : ℂ) • (Pᴴ * P) = P := by
+    dsimp [P]
+    simp only [Matrix.conjTranspose_add, Matrix.conjTranspose_one, Matrix.swapMatrix_conjTranspose,
+      add_mul, mul_add, mul_one, one_mul, Matrix.swapMatrix_mul_self]
+    module
+  have hp : P.PosSemidef := he ▸ (Matrix.posSemidef_conjTranspose_mul_self P).smul
+    (by positivity : (0 : ℂ) ≤ 1/2)
+  have hq : qutrit f = (((1+f)/24 : ℝ):ℂ) • P +
+      (((1-f)/12 : ℝ):ℂ) • (1 - swapMatrix 3) := by
+    dsimp [P,qutrit]
+    module
+  rw [hq]
+  exact (hp.smul (by exact_mod_cast (by linarith : 0 ≤ (1+f)/24))).add
+    ((one_sub_swapMatrix_posSemidef 3).smul (by exact_mod_cast (by linarith : 0 ≤ (1-f)/12)))
+
+/-- For nonnegative swap expectation the two partial-transpose eigenvalues are nonnegative. -/
+theorem qutrit_ppt_of_swap {f : ℝ} (hlo : 0 ≤ f) (hhi : f ≤ 1) : (qutrit f).IsPPT := by
+  have hs : swapMatrix 3 = (3 : ℂ) • partialTransposeLeft (omegaProj 3) := by
+    rw [partialTransposeLeft_omegaProj,smul_smul]
+    norm_num
+  have ht : partialTransposeLeft (swapMatrix 3) = (3:ℂ) • omegaProj 3 := by
+    calc
+      _ = partialTransposeLeft ((3:ℂ) • partialTransposeLeft (omegaProj 3)) := congrArg _ hs
+      _ = (3:ℂ) • partialTransposeLeft (partialTransposeLeft (omegaProj 3)) := rfl
+      _ = _ := by rw [partialTransposeLeft_partialTransposeLeft]
+  have hq : partialTransposeLeft (qutrit f) =
+      (((3-f)/24 : ℝ):ℂ) • (1 - omegaProj 3) + ((f/3 : ℝ):ℂ) • omegaProj 3 := by
+    change ((3-(f:ℂ))/24) • partialTransposeLeft (1 : Matrix (Space 3) (Space 3) ℂ) +
+      ((3*(f:ℂ)-1)/24) • partialTransposeLeft (swapMatrix 3) = _
+    rw [partialTransposeLeft_one,ht]
+    push_cast
+    module
+  unfold Matrix.IsPPT
+  rw [hq]
+  exact ((one_sub_omegaProj_posSemidef 3).smul
+    (by exact_mod_cast (by linarith : 0 ≤ (3-f)/24))).add
+    ((omegaProj_posSemidef 3).smul (by exact_mod_cast (by linarith : 0 ≤ f/3)))
 
 end
 end NPTEnt.QutritChoi

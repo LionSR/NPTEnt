@@ -157,6 +157,12 @@ theorem qutrit_trace (f : ℝ) : (qutrit f).trace = 1 := by
   simp [qutrit, trace_swap, Matrix.trace_add, Matrix.trace_smul, Fintype.card_prod, smul_eq_mul]
   ring
 
+/-- The real parameter on the qutrit Werner line is the expectation of the swap. -/
+theorem qutrit_swap_expectation (f : ℝ) : (swapMatrix 3 * qutrit f).trace = (f : ℂ) := by
+  simp [qutrit, mul_add, swapMatrix_mul_self, trace_swap,
+    Matrix.trace_add, Matrix.trace_smul, Fintype.card_prod, smul_eq_mul]
+  ring
+
 theorem qutrit_eigen (f : ℝ) : partialTransposeRight (qutrit f) *ᵥ diagonal 3 =
     ((f : ℂ)/3) • diagonal 3 := by
   have hone : partialTransposeRight (1 : Matrix (Space 3) (Space 3) ℂ) = 1 := by

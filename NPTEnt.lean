@@ -1,6 +1,6 @@
 import NPTEnt.Main
 import NPTEnt.TraceNormCoherence
-import NPTEnt.FourChoi.Dimensions
+import NPTEnt.NPTDimensions
 import NPTEnt.Certificate.QutritAKLT
 import NPTEnt.QutritWerner
 import NPTEnt.SymmetricPowerDistillability
@@ -14,4 +14,3 @@ import QICLean.Channel.Entanglement.Superactivation
 import QICLean.Circuit.Model.Distillation
 import QICLean.Circuit.Model.OperationalDistillability
 import NPTEnt.LowDimensionalCertificates
-import NPTEnt.QutritChoi

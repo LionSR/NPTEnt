@@ -89,5 +89,18 @@ theorem qutrit_npt_undistillable {f : ℝ} (hf : -(1/2000) ≤ f) (hneg : f < 0)
       IsFiniteCopyUndistillable (qutrit f) :=
   qutrit_interval_of_endpoint threeEndpoint_undistillable hf hneg
 
+/-- Undistillability extends through the entire nonnegative-swap part of the physical
+Werner line. Its partial transpose is positive exactly when the swap expectation is nonnegative. -/
+theorem qutrit_undistillable_range {f : ℝ} (hf : -(1/2000) ≤ f) (h1 : f ≤ 1) :
+    (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧
+      ((qutrit f).IsPPT ↔ 0 ≤ f) ∧ IsFiniteCopyUndistillable (qutrit f) := by
+  rcases lt_or_ge f 0 with hn | hp
+  · obtain ⟨hd,ht,hnpt,hu⟩ := qutrit_npt_undistillable hf hn
+    exact ⟨hd,ht,iff_of_false hnpt (not_le.mpr hn),hu⟩
+  · have h := qutrit_ppt_of_swap hp h1
+    exact ⟨qutrit_density_of_swap (by linarith) h1, qutrit_trace _, iff_of_true h hp,
+      isFiniteCopyUndistillable_of_partialTransposeFst_posSemidef
+        (by rwa [partialTransposeFst_eq_partialTransposeLeft])⟩
+
 end
 end NPTEnt.QutritChoi

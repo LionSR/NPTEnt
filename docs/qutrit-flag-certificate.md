@@ -28,7 +28,10 @@ $x_1,x_2$ specify Alice's two local effects and $f=\operatorname{Tr}(F\rho)$.
 For $f=-1/K$ the normalized output is
 $((3K+1)I-(K+3)F)/(24K)$. Its negative partial-transpose eigenvalue is
 $-1/(3K)$. In local dimension two every NPT state is distillable from one
-copy, since every test vector has Schmidt rank at most two.
+copy, since every test vector has Schmidt rank at most two. Together with
+the higher-dimensional embeddings, the qutrit example proves that a square
+bipartite system admits an NPT undistillable state exactly when $d\ge3$.
+[Dimension theorem](../NPTEnt/NPTDimensions.lean)
 
 ## The preparation
 
@@ -172,6 +175,13 @@ of the resulting interval gives $-1/2000\le f<0$, including the two
 earlier rational examples in the table.
 [Local mixing](../NPTEnt/QutritChoi/Interval.lean) ·
 [Interval theorem](../NPTEnt/QutritChoi.lean)
+
+For $0\le f\le1$ the partial transpose has eigenvalue $f/3$ on the
+maximally entangled line and $(3-f)/24$ on its orthogonal complement.
+This gives the full proved interval $[-1/2000,1]$ for undistillability,
+with the PPT boundary at $f=0$.
+[Partial-transpose decomposition](../NPTEnt/QutritChoi/Interval.lean) ·
+[Complete interval](../NPTEnt/QutritChoi.lean)
 
 With python-flint and NumPy installed, the following commands check the certificates.
 
