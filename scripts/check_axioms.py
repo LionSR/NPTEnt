@@ -75,6 +75,8 @@ DECLARATIONS = [
     "NPTEnt.QutritChoi.Jet.path_by_pieces",
     "NPTEnt.QutritChoi.Packed.vanishes",
     "NPTEnt.QutritChoi.finite_seed",
+    "NPTEnt.QutritChoi.exists_finite_seed",
+    "NPTEnt.QutritChoi.Jet.global_angular",
     "NPTEnt.QutritChoi.qutrit_interval_of_endpoint",
     "NPTEnt.LowerWerner.four_npt",
     "NPTEnt.LowerWerner.five_npt",

@@ -21,3 +21,5 @@ import NPTEnt.QutritChoi.Quadrature
 import NPTEnt.QutritChoi.Preparation
 import NPTEnt.QutritChoi.AngularPath
 import NPTEnt.QutritChoi.BatchScores
+import NPTEnt.QutritChoi.FinitePreparation
+import NPTEnt.QutritChoi.GlobalExpansion
