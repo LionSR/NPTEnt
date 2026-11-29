@@ -23,3 +23,6 @@ import NPTEnt.QutritChoi.AngularPath
 import NPTEnt.QutritChoi.BatchScores
 import NPTEnt.QutritChoi.FinitePreparation
 import NPTEnt.QutritChoi.GlobalExpansion
+import NPTEnt.QutritChoi.WeightBounds
+import NPTEnt.QutritChoi.CompareReadings
+import NPTEnt.QutritChoi.LocalPositive
