@@ -36,28 +36,28 @@ theorem output_pair (u v : Output) (s t : Flag) :
     simp [outputMode,coordinate,rowSite,colSite,variableIndex,point,eq_comm]
 
 private theorem matrix_scalars (a b c d : Prop) [Decidable a] [Decidable b] [Decidable c] [Decidable d] :
-    (( (48000:ℚ)⁻¹ * (6001*(if a then 1 else 0)*(if b then 1 else 0) -
-      2003*(if c then 1 else 0)*(if d then 1 else 0)) : ℚ) : ℂ) =
-      (48000:ℂ)⁻¹ * (6001*(if a∧b then 1 else 0)-2003*(if c∧d then 1 else 0)) := by
+    (( (44400:ℚ)⁻¹ * (5551*(if a then 1 else 0)*(if b then 1 else 0) -
+      1853*(if c then 1 else 0)*(if d then 1 else 0)) : ℚ) : ℂ) =
+      (44400:ℂ)⁻¹ * (5551*(if a∧b then 1 else 0)-1853*(if c∧d then 1 else 0)) := by
   by_cases ha : a <;> by_cases hb : b <;> by_cases hc : c <;> by_cases hd : d <;>
     norm_num [ha,hb,hc,hd]
 
 theorem werner_entry (u v : Output) :
-    (atOutput u v werner : ℂ) = LowerWerner.threeEndpoint u v := by
+    (atOutput u v werner : ℂ) = LowerWerner.qutrit1850 u v := by
   obtain ⟨i,j⟩ := u
   obtain ⟨k,l⟩ := v
   let E := atOutput (i,j) (k,l)
   have hj (s t : Flag) := output_pair (i,j) (k,l) s t
-  change (E werner : ℂ) = ((48000:ℂ)⁻¹ • ((6001:ℂ) • (1 : Matrix Output Output ℂ) -
-    (2003:ℂ) • Matrix.swapMatrix 3)) (i,j) (k,l)
-  have hv : E werner = (48000:ℚ)⁻¹ * (6001*(if i=k then 1 else 0)*(if j=l then 1 else 0) -
-      2003*(if i=l then 1 else 0)*(if j=k then 1 else 0)) := by
+  change (E werner : ℂ) = ((44400:ℂ)⁻¹ • ((5551:ℂ) • (1 : Matrix Output Output ℂ) -
+    (1853:ℂ) • Matrix.swapMatrix 3)) (i,j) (k,l)
+  have hv : E werner = (44400:ℚ)⁻¹ * (5551*(if i=k then 1 else 0)*(if j=l then 1 else 0) -
+      1853*(if i=l then 1 else 0)*(if j=k then 1 else 0)) := by
     have h22 : E (pair 2 2) = if i=k then 1 else 0 := hj 0 0
     have h33 : E (pair 3 3) = if j=l then 1 else 0 := hj 1 1
     have h23 : E (pair 2 3) = if i=l then 1 else 0 := hj 0 1
     have h32 : E (pair 3 2) = if j=k then 1 else 0 := hj 1 0
     have hw : Words.eval letter wernerTerms =
-        (6001 : ℤ) • (pair 2 2 * (pair 3 3 * 1)) + ((-2003 : ℤ) • (pair 2 3 * (pair 3 2 * 1)) + 0) := by
+        (5551 : ℤ) • (pair 2 2 * (pair 3 3 * 1)) + ((-1853 : ℤ) • (pair 2 3 * (pair 3 2 * 1)) + 0) := by
       simp only [wernerTerms,Words.eval,mon,pow_one]
       rfl
     simp only [werner,hw,map_smul,map_add,map_mul,map_zsmul,map_zero,map_one,h22,h33,h23,h32]

@@ -45,8 +45,6 @@ theorem batchScores_correct (L : List Sampled) (g : Fin 33) (h : Fin 12) :
      (L.map fun C ↦ weighted C (channel h) (rowFlag h) (colFlag h) g).sum := by
   simp [batchScores,h.isLt,List.map_map,Function.comp_def,reading_correct]
 
-def weightBatch (b : ℕ) := (sampled.drop (6*b)).take 6
-
 structure ScoreTable (b : ℕ) (g : Fin 33) where
   values : Array ℤ
   checked : batchScores (weightBatch b) g = values

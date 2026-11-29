@@ -32,7 +32,7 @@ structure FiniteSeed (w : Node →₀ ℚ) : Prop where
   output (u v : Output) :
     ((∑ x∈w.support, w x * ∑ y∈w.support, w y *
       entry (evalNode x u) (evalNode y v) summedPreparation : ℚ) : ℂ) =
-      (1540 * (Nat.factorial 54 : ℂ)^2) * LowerWerner.threeEndpoint v u
+      (1540 * (Nat.factorial 54 : ℂ)^2) * LowerWerner.qutrit1850 v u
 
 theorem exists_finite_seed : ∃ w, FiniteSeed w := by
   classical

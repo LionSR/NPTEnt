@@ -23,7 +23,7 @@ theorem prepared : contractInput (flip (contractInput (product 0 + product 1))) 
     (smul_add (denominator : ℚ) (product 0) (product 1)).trans
       ((congrArg₂ (·+·) (scaled 0) (scaled 1)).trans whole_add.symm)
   have hz : (denominator : ℚ) ≠ 0 := by norm_num [denominator]
-  have hm : (denominator : ℚ) * ((1540 * (Nat.factorial 54 : ℚ)^2) * (48000:ℚ)⁻¹) =
+  have hm : (denominator : ℚ) * ((1540 * (Nat.factorial 54 : ℚ)^2) * (44400:ℚ)⁻¹) =
       (multiplier : ℚ) := by norm_num [denominator,Nat.factorial,multiplier]
   have hh : (denominator : ℚ) • L (product 0 + product 1) =
       (denominator : ℚ) • ((1540 * (Nat.factorial 54 : ℚ)^2) • werner) := by

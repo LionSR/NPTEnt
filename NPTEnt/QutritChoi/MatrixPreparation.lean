@@ -44,11 +44,11 @@ theorem joint_paired (w : Node →₀ ℚ) (a b : Aux ↥w.support) (u v : Outpu
       diagonalProduct,h,map_zero,Rat.cast_zero]
   all_goals rfl
 
-private theorem symmetric (u v : Output) : LowerWerner.threeEndpoint v u = LowerWerner.threeEndpoint u v := by
+private theorem symmetric (u v : Output) : LowerWerner.qutrit1850 v u = LowerWerner.qutrit1850 u v := by
   obtain ⟨i,j⟩ := u
   obtain ⟨k,l⟩ := v
-  change ((48000:ℂ)⁻¹ • ((6001:ℂ) • (1 : Matrix Output Output ℂ) - (2003:ℂ) • swapMatrix 3)) (k,l) (i,j) =
-    ((48000:ℂ)⁻¹ • ((6001:ℂ) • (1 : Matrix Output Output ℂ) - (2003:ℂ) • swapMatrix 3)) (i,j) (k,l)
+  change ((44400:ℂ)⁻¹ • ((5551:ℂ) • (1 : Matrix Output Output ℂ) - (1853:ℂ) • swapMatrix 3)) (k,l) (i,j) =
+    ((44400:ℂ)⁻¹ • ((5551:ℂ) • (1 : Matrix Output Output ℂ) - (1853:ℂ) • swapMatrix 3)) (i,j) (k,l)
   simp [Matrix.smul_apply,Matrix.sub_apply,Matrix.one_apply,swapMatrix_apply,eq_comm,and_comm]
 
 private theorem double_sum {α : Type*} (S : Finset α) (c : α → ℂ) (F : α → α → ℂ) :
@@ -61,7 +61,7 @@ private theorem double_sum {α : Type*} (S : Finset α) (c : α → ℂ) (F : α
 
 theorem prepared_operator (w : Node →₀ ℚ) (hw : FiniteSeed w) :
     operatorSchmidtMap (joint (xNode w) (yNode w)) (vecMulVec (seed (weight w)) (star (seed (weight w)))) =
-      (1540 * (Nat.factorial 54 : ℂ)^2) • LowerWerner.threeEndpoint := by
+      (1540 * (Nat.factorial 54 : ℂ)^2) • LowerWerner.qutrit1850 := by
   ext u v
   rw [compress]
   simp only [joint_paired]

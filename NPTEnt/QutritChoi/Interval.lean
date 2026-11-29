@@ -66,32 +66,37 @@ private theorem noise_apply (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) (X : Matrix 
     one_kronecker_one,Matrix.conjTranspose_one,one_mul,mul_one,Finset.univ_unique,
     Finset.sum_singleton,Matrix.single_kronecker_single,← Finset.smul_sum,replacement]
 
-private def retention (f : ℝ) := (2000-6000*f)/2003
-
-private theorem mix_endpoint (f : ℝ) :
-    qutrit f = (retention f : ℂ) • threeEndpoint +
-      (((1-retention f)/9 : ℝ) : ℂ) • (1 : Matrix Pair Pair ℂ) := by
-  rw [← qutrit_endpoint]
-  simp only [qutrit,smul_add,smul_smul,retention]
+private theorem affine_mix (t f₀ : ℝ) :
+    qutrit (t*f₀ + (1-t)/3) = (t : ℂ) • qutrit f₀ +
+      (((1-t)/9 : ℝ) : ℂ) • (1 : Matrix Pair Pair ℂ) := by
+  simp only [qutrit,smul_add,smul_smul]
   push_cast
   module
 
-/-- Every state between the endpoint and the maximally mixed state is its
-image under an explicit separable operation. -/
-theorem exists_operation_of_swap {f : ℝ} (h0 : -(1/2000) ≤ f) (h1 : f ≤ 1/3) :
-    ∃ S : SeparableOperation V V V V, S.map threeEndpoint = qutrit f := by
-  have ha : 0 ≤ retention f := by dsimp [retention]; linarith
-  have hb : retention f ≤ 1 := by dsimp [retention]; linarith
-  exact ⟨noise (retention f), by
-    rw [noise_apply _ ha hb,threeEndpoint_density.2,one_smul,← mix_endpoint]⟩
+/-- Mixing with the maximally mixed product state gives every swap
+expectation between the chosen lower endpoint and one third. -/
+theorem exists_operation_of_swap_interval {f₀ f : ℝ} (h₀ : f₀ < 1/3)
+    (hf : f₀ ≤ f) (h₁ : f ≤ 1/3) :
+    ∃ S : SeparableOperation V V V V, S.map (qutrit f₀) = qutrit f := by
+  let t := (1/3-f)/(1/3-f₀)
+  have hd : 0 < 1/3-f₀ := sub_pos.mpr h₀
+  have ht : 0 ≤ t := div_nonneg (sub_nonneg.mpr h₁) hd.le
+  have hu : t ≤ 1 := (div_le_one hd).mpr (by linarith)
+  have htf : t*f₀ + (1-t)/3 = f := by
+    have he : t * (1/3-f₀) = 1/3-f := div_mul_cancel₀ _ hd.ne'
+    linarith only [he]
+  refine ⟨noise t, ?_⟩
+  rw [noise_apply _ ht hu,qutrit_trace,one_smul,← affine_mix,htf]
 
-/-- The lower endpoint controls the whole interval under local mixing. -/
-theorem qutrit_interval_of_endpoint (h : IsFiniteCopyUndistillable threeEndpoint)
-    {f : ℝ} (hf : -(1/2000) ≤ f) (hneg : f < 0) :
+/-- A one-copy separable replacement on each tensor factor transfers
+all-copy undistillability from any lower Werner endpoint. -/
+theorem qutrit_interval_of_lower_endpoint {f₀ f : ℝ}
+    (hp₀ : (qutrit f₀).PosSemidef) (h : IsFiniteCopyUndistillable (qutrit f₀))
+    (hf : f₀ ≤ f) (hneg : f < 0) :
     (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧ ¬ Matrix.IsPPT (qutrit f) ∧
       IsFiniteCopyUndistillable (qutrit f) := by
-  obtain ⟨S,hS⟩ := exists_operation_of_swap hf (by linarith)
-  have hp : (qutrit f).PosSemidef := hS ▸ S.map_posSemidef threeEndpoint_density.1
+  obtain ⟨S,hS⟩ := exists_operation_of_swap_interval (by linarith) hf (by linarith)
+  have hp : (qutrit f).PosSemidef := hS ▸ S.map_posSemidef hp₀
   refine ⟨hp,qutrit_trace f,qutrit_npt hneg,?_⟩
   intro n
   rw [isNUndistillable_iff_not_isNDistillable]
@@ -99,11 +104,23 @@ theorem qutrit_interval_of_endpoint (h : IsFiniteCopyUndistillable threeEndpoint
   have hn0 := hn.1
   obtain ⟨T,hT⟩ :=
     (isNDistillable_iff_exists_separableOperation_trace_omegaProjPT_neg hn0 hp.isHermitian).mp hn
-  apply (isNUndistillable_iff_not_isNDistillable n threeEndpoint).mp (h n)
-  apply (isNDistillable_iff_exists_separableOperation_trace_omegaProjPT_neg hn0
-    threeEndpoint_density.1.isHermitian).mpr
+  apply (isNUndistillable_iff_not_isNDistillable n (qutrit f₀)).mp (h n)
+  apply (isNDistillable_iff_exists_separableOperation_trace_omegaProjPT_neg hn0 hp₀.isHermitian).mpr
   refine ⟨T.comp (S.tensorCopies n),?_⟩
   rwa [SeparableOperation.map_comp,SeparableOperation.map_tensorCopies_bipartiteCopies,hS]
+
+/-- Separable local replacement from the earlier degree-54 endpoint. -/
+theorem exists_operation_of_swap {f : ℝ} (hf : -(1/2000) ≤ f) (h₁ : f ≤ 1/3) :
+    ∃ S : SeparableOperation V V V V, S.map threeEndpoint = qutrit f := by
+  rw [← qutrit_endpoint]
+  exact exists_operation_of_swap_interval (by norm_num) hf h₁
+
+theorem qutrit_interval_of_endpoint (h : IsFiniteCopyUndistillable threeEndpoint)
+    {f : ℝ} (hf : -(1/2000) ≤ f) (hneg : f < 0) :
+    (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧ ¬ Matrix.IsPPT (qutrit f) ∧
+      IsFiniteCopyUndistillable (qutrit f) := by
+  rw [← qutrit_endpoint] at h
+  exact qutrit_interval_of_lower_endpoint (qutrit_endpoint.symm ▸ threeEndpoint_density.1) h hf hneg
 
 /-- The symmetric and alternating eigenspaces give positivity for every physical swap expectation. -/
 theorem qutrit_density_of_swap {f : ℝ} (hlo : -1 ≤ f) (hhi : f ≤ 1) :

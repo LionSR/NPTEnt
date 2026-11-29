@@ -18,23 +18,23 @@ namespace Weight162
 def paths : Array (ℕ × ℕ × ℕ) := #[(54, 1, 1)]
 
 def difference : Form := ⟨399010590362548828125, #[
-      181328624,
+      181949016,
       0,
-      168551162888]⟩
+      168548793944]⟩
 
 theorem difference_checked : difference.checked 2 = true := by decide +kernel
 
-def total : Form := ⟨1192419847080000000000000000000, #[
-      556854237682399653,
+def total : Form := ⟨794946564720000000000000000000, #[
+      368341195067098989,
       0,
-      581077469746007651650]⟩
+      389564022579385555900]⟩
 
 theorem total_checked : total.checked 2 = true := by decide +kernel
 
-def transpose : Form := ⟨160627867992542270154016967400000000000000000000, #[
-      19931309648593993309746976757674227166,
+def transpose : Form := ⟨2248790151895591782156237543600000000000000000000, #[
+      278625924211875191933548335785489147023,
       0,
-      3643340239805242159263389004828502719]⟩
+      53131963147361894082105999794701211648]⟩
 
 theorem transpose_checked : transpose.checked 2 = true := by decide +kernel
 

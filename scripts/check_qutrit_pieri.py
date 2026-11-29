@@ -91,7 +91,7 @@ def verify_physical(record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     default = (
-        Path(__file__).resolve().parents[1] / "data/certificates/qutrit_flags_2000.json"
+        Path(__file__).resolve().parents[1] / "data/certificates/qutrit_flags_1850.json"
     )
     parser.add_argument("certificate", type=Path, nargs="?", default=default)
     args = parser.parse_args()

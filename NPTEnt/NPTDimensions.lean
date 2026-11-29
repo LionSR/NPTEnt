@@ -31,9 +31,9 @@ theorem exists_npt_undistillable_iff_three_le (d : ℕ) :
   · intro hd
     rcases eq_or_lt_of_le hd with h | h
     · subst d
-      exact ⟨LowerWerner.threeEndpoint, LowerWerner.threeEndpoint_density.1,
-        LowerWerner.threeEndpoint_density.2, LowerWerner.threeEndpoint_npt,
-        QutritChoi.threeEndpoint_undistillable⟩
+      exact ⟨LowerWerner.qutrit1850, LowerWerner.qutrit1850_density.1,
+        LowerWerner.qutrit1850_density.2, LowerWerner.qutrit1850_npt,
+        QutritChoi.qutrit1850_undistillable⟩
     · exact ⟨_, FourChoi.embeddedFour_npt_undistillable h⟩
 
 end NPTEnt

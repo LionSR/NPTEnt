@@ -2,13 +2,13 @@
 
 Let $F$ exchange the two copies of $V=\mathbb C^3$, and write
 $f=\operatorname{Tr}(F\rho)$ for the swap expectation of a Werner state.
-For every $-1/2000\le f<0$, the normalized qutrit Werner state has negative
+For every $-1/1850\le f<0$, the normalized qutrit Werner state has negative
 partial transpose and is undistillable at every finite copy number. At the
 left endpoint the state is
 $$
-                  \rho=\frac{6001 I-2003 F}{48000}.
+                  \rho=\frac{5551 I-1853 F}{44400}.
 $$
-Its partial transpose has eigenvalue $-1/6000$ on the maximally entangled
+Its partial transpose has eigenvalue $-1/5550$ on the maximally entangled
 line. Lean proves the endpoint by exhibiting a single Choi witness on the
 full physical space. A separable operation then gives every other state in
 the interval.
@@ -16,14 +16,15 @@ the interval.
 
 The auxiliary representation is
 $R=\operatorname{Sym}^p(V)\otimes\mathbb C^2$, with trivial action on
-the second factor. The following three choices give direct certificates. Here
+the second factor. The following four choices give direct certificates. Here
 $x_1,x_2$ specify Alice's two local effects and $f=\operatorname{Tr}(F\rho)$.
 
 | $p$ | $\dim R$ | $(x_1,x_2)$ | $f$ | Highest weights | Certificate |
 |---:|---:|---|---:|---:|---|
 | 44 | 2070 | $(1/1000,2193/2200)$ | $-1/40000$ | 133 | [Degree 44](../data/certificates/qutrit_flags_44.json) |
 | 54 | 3080 | $(1/1000,673/675)$ | $-1/5000$ | 163 | [Degree 54](../data/certificates/qutrit_flags.json) |
-| 54 | 3080 | $(1/10000,2693/2700)$ | $-1/2000$ | 163 | [Degree 54, stronger endpoint](../data/certificates/qutrit_flags_2000.json) |
+| 54 | 3080 | $(1/10000,2693/2700)$ | $-1/2000$ | 163 | [Degree 54 at $-1/2000$](../data/certificates/qutrit_flags_2000.json) |
+| 54 | 3080 | $(1/10000,2693/2700)$ | $-1/1850$ | 163 | [Degree 54 at $-1/1850$](../data/certificates/qutrit_flags_1850.json) |
 
 For $f=-1/K$ the normalized output is
 $((3K+1)I-(K+3)F)/(24K)$. Its negative partial-transpose eigenvalue is
@@ -110,7 +111,7 @@ $Q^{\Gamma_{\rm in}}\succeq0$ on the full physical spaces, and
 $(J-Q)(\bar u\otimes I)=0$. Every positivity calculation has order at
 most eight and uses fraction-free elimination.
 
-## The polynomial calculation at $f=-1/2000$
+## The polynomial calculation at $f=-1/1850$
 
 Write $x,Y,z,w$ for four vectors and $X,y,Z,W$ for four covectors. The first
 two labels describe the symmetric inputs and the last two the outputs.
@@ -136,14 +137,14 @@ The sum of the two order forms is twice the product preparation. Exchanging
 the two input species on each side gives the input partial transpose.
 Contracting each row of the difference form 54 times gives zero. Applying
 the normalized contraction on both sides of the preparation gives
-$1540(6001I-2003F)/48000$. These identities are checked as polynomials
+$1540(5551I-1853F)/44400$. These identities are checked as polynomials
 on the full physical space. Lean also proves the two seed equations for
 the explicit physical difference form. In each of its 1,772 diagrams the
 contraction pairs at most two exceptional output vectors. The other vector
 slots contribute a factorial. The 56 batches each contain at most 32
 diagrams. For the product preparation Lean proves the double contraction
 with the same seed. Its unnormalized value is $1540(54!)^2$ times the
-Werner kernel at $f=-1/2000$.
+Werner kernel at $f=-1/1850$.
 [Double contraction](../NPTEnt/QutritChoi/Preparation.lean)
 
 For each of 33 possible output diagrams, the four auxiliary degrees
@@ -153,12 +154,16 @@ absolute coefficients is strictly smaller than the base. Equality of the
 two integer evaluations therefore implies equality of the radial
 polynomials. Lean checks all four flag entries of all three forms in
 each of the 33 diagrams and identifies the positive sums on the full
-physical space. [Physical Choi forms](../NPTEnt/QutritChoi/PhysicalForms.lean) ·
+physical space. Each comparison batch contains at most six highest weights.
+Its 33 output diagrams are checked in groups of 16 and 17. [Physical Choi forms](../NPTEnt/QutritChoi/PhysicalForms.lean) ·
 [Full seed equation](../NPTEnt/QutritChoi/DiagonalSeed.lean) ·
 [Full polynomial verification](../scripts/check_qutrit_pieri.py)
 
-One finite family of rational point evaluations realizes the seed on both
-local inputs. In these coordinates the local Choi matrices are positive,
+The symmetric-power representation has dimension 3,080. To apply the finite
+matrix criterion, choose one finite family of rational point evaluations
+that realizes the seed on both local inputs. Each local matrix is indexed
+by a flag and a point in the support of the same weight function. In these
+coordinates the local Choi matrices are positive,
 the joint map factors on tensor products, and the same seed annihilates
 $J-Q$ and prepares $1540(54!)^2\rho$. These are the hypotheses of the
 tensor-power Choi criterion, so no finite number of copies of $\rho$ is
@@ -168,20 +173,26 @@ distillable.
 [Prepared operator](../NPTEnt/QutritChoi/MatrixPreparation.lean)
 
 Replacing the two systems by independent maximally mixed qutrits with
-probability $1-t$ gives swap expectation $-t/2000+(1-t)/3$. Any
+probability $1-t$ gives swap expectation $-t/1850+(1-t)/3$. Any
 distillation from copies of this mixture would compose with the local
 replacement on each copy to distill the endpoint. Taking the negative part
-of the resulting interval gives $-1/2000\le f<0$, including the two
+of the resulting interval gives $-1/1850\le f<0$, including all three
 earlier rational examples in the table.
 [Local mixing](../NPTEnt/QutritChoi/Interval.lean) ·
 [Interval theorem](../NPTEnt/QutritChoi.lean)
 
 For $0\le f\le1$ the partial transpose has eigenvalue $f/3$ on the
 maximally entangled line and $(3-f)/24$ on its orthogonal complement.
-This gives the full proved interval $[-1/2000,1]$ for undistillability,
+This gives the full proved interval $[-1/1850,1]$ for undistillability,
 with the PPT boundary at $f=0$.
 [Partial-transpose decomposition](../NPTEnt/QutritChoi/Interval.lean) ·
 [Complete interval](../NPTEnt/QutritChoi.lean)
+
+To check the Lean proof with limited memory, run the table families in succession.
+
+```sh
+sh scripts/build_qutrit_choi.sh
+```
 
 With python-flint and NumPy installed, the following commands check the certificates.
 
@@ -189,15 +200,16 @@ With python-flint and NumPy installed, the following commands check the certific
 python3 -B scripts/check_qutrit_flags.py
 python3 -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_44.json
 python3 -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_2000.json
+python3 -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_1850.json
 python3 -B scripts/check_qutrit_pieri.py
 ```
 
-With NumPy, SciPy and CVXPY installed as well, the degree-44 witness can be
+With NumPy, SciPy and CVXPY installed as well, the degree-54 witness can be
 regenerated at the prescribed rational swap. The search maximizes a common
 positivity margin, rounds in the exact kernel subspace and verifies every
 inequality before writing the certificate.
 
 ```sh
-python3 -B scripts/search_qutrit_flags.py 44 2 --weights 1/1000 2193/2200 \
-  --certify-swap=-1/40000 --output regenerated-qutrit.json
+python3 -B scripts/search_qutrit_flags.py 54 2 --weights 1/10000 2693/2700 \
+  --certify-swap=-1/1850 --output regenerated-qutrit.json
 ```

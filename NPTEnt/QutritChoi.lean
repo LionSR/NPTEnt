@@ -11,12 +11,13 @@ import QICLean.Channel.Entanglement.ChoiDistillability
 /-!
 # A qutrit Werner interval undistillable at every finite copy number
 
-The endpoint has swap expectation `-1/2000`. Its auxiliary representation
+The endpoint has swap expectation `-1/1850`. Its auxiliary representation
 has two equivalent summands of degree 54. The two Choi order forms and
 the partial transpose are positive on the full auxiliary space, and
 the finite diagonal seed both annihilates the difference and prepares
-the stated Werner matrix. Separable local replacement gives the interval
-between this endpoint and zero swap expectation.
+the stated Werner matrix. Separable local replacement gives the negative-swap
+interval from this endpoint to zero. At nonnegative swap expectation the
+partial transpose is positive.
 -/
 
 open scoped Matrix BigOperators Kronecker ComplexOrder
@@ -50,8 +51,8 @@ theorem choi_conditions (w : Node →₀ ℚ) (hw : FiniteSeed w) :
   · rw [sub_eq]
     exact (marked_positive _ _ (F := physicalTarget .difference) (@hD)).add hoff
 
-/-- No finite number of copies of `(6001 I - 2003 F)/48000` is distillable. -/
-theorem threeEndpoint_undistillable : IsFiniteCopyUndistillable threeEndpoint := by
+/-- No finite number of copies of `(5551 I - 1853 F)/44400` is distillable. -/
+theorem qutrit1850_undistillable : IsFiniteCopyUndistillable qutrit1850 := by
   classical
   obtain ⟨w,hw⟩ := exists_finite_seed
   let x := xNode w
@@ -74,24 +75,33 @@ theorem threeEndpoint_undistillable : IsFiniteCopyUndistillable threeEndpoint :=
     dsimp [c]
     push_cast
     exact inv_mul_cancel₀ (by positivity)
-  have hρ : threeEndpoint = (c:ℂ) • C (vecMulVec (seed (weight w)) (star (seed (weight w)))) := by
+  have hρ : qutrit1850 = (c:ℂ) • C (vecMulVec (seed (weight w)) (star (seed (weight w)))) := by
     change _ = _ • operatorSchmidtMap (joint (xNode w) (yNode w)) _
     rw [prepared_operator w hw,smul_smul,hc',one_smul]
   have hQ : ChoiWitness (rectangularChoi C) (FlagChoi.witness x y) (seed (weight w)) := by
     rw [show rectangularChoi C = joint x y from rectangularChoi_leftInverse_operatorSchmidtMap _]
     exact choi_conditions w hw
-  exact finiteCopyUndistillable_of_choiWitness hL hM (joint_kronecker (leftChoi x) (rightChoi y)) hc hρ hQ threeEndpoint_density.1
+  exact finiteCopyUndistillable_of_choiWitness hL hM (joint_kronecker (leftChoi x) (rightChoi y)) hc hρ hQ qutrit1850_density.1
 
 /-- The whole negative-swap interval consists of normalized NPT qutrit states,
 each undistillable at every finite copy number. -/
-theorem qutrit_npt_undistillable {f : ℝ} (hf : -(1/2000) ≤ f) (hneg : f < 0) :
+theorem qutrit_npt_undistillable {f : ℝ} (hf : -(1/1850) ≤ f) (hneg : f < 0) :
     (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧ ¬ Matrix.IsPPT (qutrit f) ∧
-      IsFiniteCopyUndistillable (qutrit f) :=
-  qutrit_interval_of_endpoint threeEndpoint_undistillable hf hneg
+      IsFiniteCopyUndistillable (qutrit f) := by
+  refine qutrit_interval_of_lower_endpoint (f₀ := -(1/1850)) ?_ ?_ hf hneg
+  · rw [qutrit_eq_1850]
+    exact qutrit1850_density.1
+  · rw [qutrit_eq_1850]
+    exact qutrit1850_undistillable
+
+/-- The previously certified swap expectation `-1/2000` lies in the negative interval. -/
+theorem threeEndpoint_undistillable : IsFiniteCopyUndistillable threeEndpoint := by
+  rw [← qutrit_endpoint]
+  exact (qutrit_npt_undistillable (f := -(1/2000)) (by norm_num) (by norm_num)).2.2.2
 
 /-- Undistillability extends through the entire nonnegative-swap part of the physical
 Werner line. Its partial transpose is positive exactly when the swap expectation is nonnegative. -/
-theorem qutrit_undistillable_range {f : ℝ} (hf : -(1/2000) ≤ f) (h1 : f ≤ 1) :
+theorem qutrit_undistillable_range {f : ℝ} (hf : -(1/1850) ≤ f) (h1 : f ≤ 1) :
     (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧
       ((qutrit f).IsPPT ↔ 0 ≤ f) ∧ IsFiniteCopyUndistillable (qutrit f) := by
   rcases lt_or_ge f 0 with hn | hp
