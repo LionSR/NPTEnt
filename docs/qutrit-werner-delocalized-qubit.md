@@ -1,0 +1,48 @@
+# A delocalized qubit in the qutrit Werner form
+
+Put $W=2I-|u_3\rangle\langle u_3|$, $u_3=\sum_a|aa\rangle$.  Separate each qutrit into a vacuum and two colors.  Encode a qubit on Alice by
+$$ V|a\rangle=\sum_{i=1}^n c_i |0\cdots a_i\cdots0\rangle \quad (a=1,2),\qquad \sum_i |c_i|^2=1.$$
+The compression of $W^{\otimes n}$ to this logical qubit and arbitrary Bob is positive for $n\le15$.  At any length it is positive on every Bob occupation sector $\ell$ with $k=n-\ell+1\le4$, or with $k\ge4$ and $(\ell-5)(k-4)\le12$.  All sites may choose their own vacuum and color basis, accompanied by conjugate changes of basis on Bob.
+
+To prove the assertion, retain Alice's full one-excitation space, factored as position $P$ and color $R$. Whiten Bob's vacuum blocks by conjugation with $\bigotimes_i(2I-|0\rangle\langle0|)^{-1/2}$.  Spin-flip the logical qubit, sending its Bell vector with a Bob color to the two-qubit singlet up to sign. Write $J$ for the resulting form. In Bob's sector $\ell$, call an Alice position matched when Bob's position there is occupied. The diagonal on mismatched positions is $2I$. For matched positions, fix the set $T$ of Bob's $\ell-1$ remaining occupied sites, and let $i$ run outside $T$. Each such fiber has a logical spin, one active color at $i$, and the colors in $T$. Under the canonical relabeling of the active site, the diagonal blocks are $P_+= (I+F)/2$ on the two distinguished spins and off-diagonal blocks are $P_-=(I-F)/2$.  All remaining off-diagonal blocks vanish. Indeed the one-site diagonal after whitening is $\delta_{ab}(I+|0\rangle\langle0|)-|a\rangle\langle b|/2$. Between distinct excited sites the two off-diagonal matrix units each have coefficient $-1/\sqrt2$; their product transfers the normalized Bell projector to the other active site. The spin flip gives the asserted singlet projector.
+
+For $k=n-\ell+1\ge2$, set $t=1/(k-1)$. Let $D$ be supported on matched blocks with diagonal $P_+$ and off-diagonals $-tP_+$. It is positive by the spectrum of the constant-off-diagonal $k$-by-$k$ matrix. Put $B=(J-D)^{\Gamma_P}$. Its off-diagonal terms act only on mismatched positions. For each fixed union $U$ of the position and Bob's occupied sites, label the blocks by the missing site $i\in U$, placing the logical spin in that slot. All fibers identify with $m=\ell+1$ spin-$1/2$ sites. Under this identification the diagonal is $2I$, while each off-diagonal block is $tP_+-P_-$ on slots $i,j$. Indeed, position transposition reverses only the labels, leaving the color transfer unchanged. Relabeling the outgoing active color and logical spin then interchanges the two slots after applying $P_-+tP_+$. Multiplication on the left by their swap gives the stated signs.
+
+Let $G_{ij}=\tfrac12\sum_{a=1}^3\sigma_a^{(i)}\sigma_a^{(j)}$ for Pauli matrices $\sigma_a$. This is a Gram matrix with diagonal $3I/2$ and off-diagonal $F_{ij}-I/2$. Writing $J_m$ for the all-ones matrix, the mismatched block is exactly
+$$B_U=\tfrac32(1-t)I+\tfrac12(1+t)G+\tfrac14(3t-1)J_m\otimes I.$$
+This matrix is positive when $t\ge1/3$. For $t<1/3$ it is bounded below by $[6(1-t)-(1-3t)m]I/4$, using $J_m\le mI$. This lower bound is nonnegative under the stated inequality. The full-occupation sector $k=1$ consists entirely of disjoint diagonal matched blocks, and occupation zero has compression $2I$. Thus $J=D+B^{\Gamma_P}$ with $D,B\ge0$. Compressing to a pure position $c$ is positive, since transposition amounts to conjugating that position vector. Undo the local congruence. For $m>6$ and $k>4$ the two positive integers $m-6$ and $k-4$ have sum $n-8$. When $n\le15$ their product is at most $12$, as required.
+
+The first length for which this explicit decomposition can fail is sixteen. For even $m$, choose a unit vector $v$ which is a product of $m/2$ singlets. Then $\sum_i\sigma_a^{(i)}v=0$ for every $a$, and consequently $G(\mathbf1\otimes v)=0$. For $n=16$ and $\ell=9$ one has $m=10$, $k=8$, $t=1/7$, and $B_U$ has eigenvalue $-1/7$ on this vector. This is a failure of the given certificate; it provides no negative rank-two witness for the original operator.
+
+In fact, at $(n,\ell)=(16,9)$ there is no decomposition $J=D+E^{\Gamma_P}$ with $D,E\ge0$ on this sector. To see this, average a putative pair over site permutations and over independent phases, assigning phase $e^{i\theta_i}$ to position $i$ and $e^{-i\theta_i}$ to either occupied Bob color at site $i$. These symmetries are product unitaries across position versus all other variables, and $J$ is invariant. On $E$ one uses the conjugate position unitary, so feasibility is preserved. In $D$ a matched block has character $e^{-i\sum_{j\in T}\theta_j}$; a mismatched position has its own character, determined uniquely by its positive entry at the vacant site and its negative entries at the occupied sites. Thus the only blocks of $D$ connecting distinct positions are within the matched blocks for fixed $T$. Permutations fixing $T$ pointwise give identical diagonal $Y$ and identical off-diagonal $X=X^*$ on the canonically identified fibers. Since $E$ has positive diagonal blocks, $0\le Y\le P_+$. Positivity of $D$ forces $X=P_+XP_+$ by testing vectors from the kernel of the diagonal block. Testing the constant vector in its $k$ positions gives $Y+(k-1)X\ge0$. In particular $X\ge-t P_+$.
+
+Now fix a mismatched block $U$ in $E$. Its diagonal is at most $2I$. Its $(i,j)$ block is $-P_-^{ij}-X^{ij}$, where $X^{ij}$ denotes the preceding $X$ with the shared logical and active spin placed in the two slots and the spectator spins placed on $U\setminus\{i,j\}$. Indeed, the output interchange in the transposition fixes the range of $X$ pointwise, since it is contained in the triplet. Each such off-diagonal is therefore bounded above as a Hermitian operator by $-P_-^{ij}+tP_+^{ij}$. It follows, on vectors of the form $\mathbf1_m\otimes v$, that the expectation of $E$ is at most that of $B_U$. For the product of singlets used above this is negative. This contradiction covers arbitrary positive $D,E$ through the symmetry average. It does not decide positivity of $J$ on product vectors for the position bipartition.
+
+## A sufficient condition at every length
+
+Return to the encoding with scalar amplitudes, and set $p_i=|c_i|^2$, $p_{\max}=\max_i p_i$. For $n\ge5$ let $q$ be the sum of the four smallest weights. A sufficient condition at arbitrary length is
+$$
+                    \sum_i p_i^2\le 2q(1+q-p_{\max}).
+$$
+Indeed, occupations with at most three holes are covered by $k\le4$. In every other sector write $q_S=\sum_{i\notin S}p_i\ge q>0$. After dropping the positive square in the [compressed form](qutrit-werner-code-compressions.md), nonnegativity on $S$ follows if the scalar Gram majorant $\operatorname{diag}(p_i)_{i\in S}+ww^*$ is at most $(1+q_S)I$, where $w_i=\sqrt{p_i}$ on $S$. The rank-one update condition is $\sum_{i\in S}p_i/(1+q_S-p_i)\le1$, or equivalently
+$$
+           \sum_{i\in S}\frac{p_i^2}{1+q_S-p_i}\le2q_S.
+$$
+The asserted bound implies this inequality. For example, take $p_1=c/\sqrt n$ and the other $n-1$ weights equal, for fixed $0<c<\sqrt7$. Then $n\sum_i p_i^2\to1+c^2$ and $2nq(1+q-p_{\max})\to8$. The endpoint inequality therefore holds on these codes for every sufficiently large $n$, although the ratio of the largest weight to the smallest diverges.
+
+## Site-dependent maps on the logical qubit
+
+Allow a different linear map $A_i$ from the logical qubit to the two colors at each site, so that $Vx=\sum_i|0\cdots(A_ix)_i\cdots0\rangle$. Assume $\sum_iA_i^*A_i=I$ and put $d_i=|\det A_i|$. In a sector of fixed Bob occupation $\ell$, a sufficient condition for the compressed endpoint form to be positive is
+$$
+        2\sum_{j\notin S}d_j\ge\left(\sum_{i\in S}d_i^2\right)^{1/2}
+        \qquad (|S|=\ell).
+$$
+At four sites only the sector with $\ell=3$ requires this condition. Hence $2\min_i d_i\ge(\sum_i d_i^2-\min_i d_i^2)^{1/2}$ suffices for positivity with arbitrary Bob. In particular the four determinants may be equal with the maps otherwise unrestricted.
+
+Indeed, make the same positive congruence on Bob as above. Write a logical-qubit and Bob vector in this sector as $\sum_S z_S$, resolving the set $S$ of occupied sites; the vector $z_S$ has $1+\ell$ qubits. In the [one-excitation block formula](qutrit-werner-code-compressions.md), the last term is a positive square. On each $z_S$, the remaining terms have expectation
+$$
+  2\sum_{j\notin S}m_{j,S} + \sum_{i\in S}(m_{i,S}-h_{i,S}).
+$$
+Here $m_{i,S}=\operatorname{Tr}(A_i\rho_R^S A_i^*)$, where $\rho_R^S$ is the unnormalized logical marginal of $z_S$. Also $h_{i,S}=\langle\Omega|\sigma_{i,S}|\Omega\rangle$ with $\Omega=|11\rangle+|22\rangle$, $\sigma_{i,S}=(A_i\otimes I)\rho_{Ri}^S(A_i^*\otimes I)$, and $\rho_{Ri}^S$ the corresponding two-qubit marginal.
+
+Write $C$ for concurrence, extended homogeneously to positive matrices. For a two-qubit pure state of coefficient matrix $X$, the inequality $|\operatorname{Tr}X|^2\le \|X\|_F^2+2|\det X|$ follows by summing its two singular values. Taking the infimum over pure-state decompositions gives $h_{i,S}-m_{i,S}\le C(\sigma_{i,S})$. Applying $A_i$ to a minimizing ensemble of $\rho_{Ri}^S$ bounds this by $d_i C(\rho_{Ri}^S)$. If $b_S=\sqrt{\det\rho_R^S}$ then the arithmetic-geometric mean inequality gives $m_{j,S}\ge2d_j b_S$, and qubit monogamy gives $\sum_{i\in S}C(\rho_{Ri}^S)^2\le4b_S^2$. Cauchy–Schwarz now yields the displayed sufficient condition. The unrestricted estimates for $\ell=0,1,2,n$ in the one-excitation block formula prove the four-site corollary. [Osborne and Verstraete, General Monogamy Inequality for Bipartite Qubit Entanglement](https://arxiv.org/abs/quant-ph/0502176)

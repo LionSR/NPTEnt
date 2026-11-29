@@ -1,0 +1,411 @@
+\documentclass[aps,prl,reprint,floatfix,nofootinbib,longbibliography,amsmath,amssymb]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,booktabs,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\input{npt_diagrams}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+
+\begin{document}
+
+\title{NPT Bound Entanglement in Every Local Dimension \texorpdfstring{$d \ge 3$}{d >= 3}}
+\author{Working Note}
+\noaffiliation
+\date{\today}
+
+\begin{abstract}
+Faisal~\cite{Faisal2026} recently proved that bound entangled states with a non-positive partial transpose (NPT) exist by constructing a single-copy Choi witness for a Werner state in local dimension $d=8$, using local maps on $\C^d$ that fail to reach the NPT region at $d=3$ and numerically remain PPT up to $d=7$. Here we formulate a general single-copy undistillability criterion for local completely positive maps acting on arbitrary finite-dimensional auxiliary spaces and arbitrary pure entangled seeds. The criterion is stable under tensor products of distinct certified states and separable operations. Decoupling the auxiliary spaces from the physical dimension yields explicit NPT bound-entangled Werner states in every admissible dimension $d\ge 3$: via a $7$-boson symmetric space $\Sym^7(\C^4)$ at $d=4$ (covering all $d\ge 4$), $\Sym^2(\C^5)$ at $d=5$, a $3$-fermion antisymmetric space $\bigwedge^3(\C^6)$ with identical local channels at $d=6$, and a $54$-boson space paired with an auxiliary qubit flag $\Sym^{54}(\C^3)\otimes\C^2$ at $d=3$, overcoming an obstruction we establish for a single $U(3)$-covariant symmetric space ($1\le p\le 32$).
+\end{abstract}
+
+\maketitle
+
+A longstanding question in quantum information theory, raised in Refs.~\cite{Horodecki1998,DiVincenzo2000,Dur2000}, is whether every bipartite density operator with a non-positive partial transpose (NPT) can be distilled into maximally entangled states by local operations and classical communication (LOCC). Consider two parties, Alice ($A$) and Bob ($B$), holding $d$-level systems with physical Hilbert spaces $\cH_A=\cH_B=\C^d$ and computational basis $\{\ket{1},\dots,\ket{d}\}$. Let $\Pi_d\ket{i,j}=\ket{j,i}$ be the flip operator, $S_d=(\openone+\Pi_d)/2$ and $A_d=(\openone-\Pi_d)/2$ the symmetric and antisymmetric projectors, and $\ket{\Phi_d}=\frac{1}{\sqrt{d}}\sum_{i=1}^d\ket{i,i}$ the maximally entangled state, with projectors $P_d=\ketbra{\Phi_d}{\Phi_d}$ and $Q_d=\openone-P_d$, where $\openone$ denotes the identity operator. Under partial transposition $T_A$ on Alice's system, $\Pi_d^{T_A}=d\,P_d$~\cite{Dur2000}. Following D\"ur, Cirac, Lewenstein, and Bru\ss~\cite{Dur2000}, we parameterize the $U\otimes U$-invariant Werner states~\cite{Werner1989} by
+\begin{equation}\label{eq:werner}
+  \rho_\beta = \frac{d\openone - (1+\beta)\Pi_d}{d\,M(\beta)},
+  \qquad
+  \rho_\beta^{T_A} = \frac{Q_d - \beta P_d}{M(\beta)},
+\end{equation}
+where $M(\beta)=d^2-1-\beta$ and $-(d+1)\le\beta\le d-1$. In this convention, the swap expectation is $f=\tr(\Pi_d\rho_\beta)=-d\beta/M(\beta)$ and the antisymmetric weight is $\tr(A_d\rho_\beta)=(1-f)/2$. The state $\rho_\beta$ is PPT and separable for $\beta\le 0$ ($f\ge 0$), NPT for $\beta>0$ ($f<0$), and $1$-copy distillable if and only if $\beta > \frac{d}{2}-1$~\cite{Dur2000}. (In the convention $\rho\propto\openone+\alpha_{\mathrm{F}}\Pi_d$ of Ref.~\cite{Faisal2026}, $\alpha_{\mathrm{F}}=-(1+\beta)/d$.) For $d=2$, every vector in $\C^2\otimes\C^2$ has Schmidt rank at most $2$, so any negative eigenvector of $\rho^{T_A}$ witnesses $1$-copy distillability~\cite{Horodecki1997,Dur2000}. Thus $d=3$ is the minimal local dimension in which NPT bound entanglement can exist (Fig.~\ref{fig:werner-phase}).
+
+\begin{figure}[t]
+  \centering
+  \wernerphasediagram
+  \caption{Separability and distillability of the $U\otimes U$-invariant Werner states $\rho_\beta$ of~\eqref{eq:werner}, updating Fig.~1 of Ref.~\cite{Dur2000} (axis not to scale). While Ref.~\cite{Dur2000} proved $N$-undistillability on shrinking intervals $\beta\le 4^{-N}\to 0$, our auxiliary-space certificates establish fixed, $N$-independent intervals $0<\beta\le\beta_d$ of NPT bound-entangled states in every local dimension $d\ge 3$ (Table~\ref{tab:states}).}
+  \label{fig:werner-phase}
+\end{figure}
+
+\smallskip\noindent\textit{Faisal's criterion and the $d=8$ threshold.---}For a linear map $\Lambda:\cB(\cH_{\mathrm{in}})\to\cB(\cH_{\mathrm{out}})$, let $J_\Lambda=\sum_{a,b}\ketbra{a}{b}\otimes\Lambda(\ketbra{a}{b})$ be its Choi--Jamio\l kowski operator~\cite{Jamiolkowski1972,Choi1975,Cirac2001} in a fixed orthonormal basis $\{\ket{a}\}$ of $\cH_{\mathrm{in}}$ (proportional to the unnormalized state $E=J_\Lambda/\dim\cH_{\mathrm{in}}$ of Ref.~\cite{Cirac2001}). Then $\Lambda$ is completely positive (CP) if and only if $J_\Lambda\ge 0$, and completely copositive ($\Lambda\circ T$ is CP) if and only if $J_\Lambda^{T_{\mathrm{in}}}\ge 0$, where $T_{\mathrm{in}}$ transposes the full input space $\cH_{\mathrm{in}}$.
+
+Faisal~\cite{Faisal2026} considers a bipartite state prepared as $\rho\propto(\cE_A\otimes\cE_B)(P_d)$ from two input copies $A',B'$ of $\C^d$ by square $U(d)$-covariant CP maps on $\C^d$,
+\begin{equation}\label{eq:square}
+  \cE_A(X)=a\tr(X)\openone - b X^T, \qquad \cE_B(X)=c\tr(X)\openone + e X,
+\end{equation}
+and proves that if there exists a Hermitian Choi operator $J_\cS$ of a linear map $\cS$ on $\cB(\C^d\otimes\C^d)$ obeying the single-copy conditions
+\begin{equation}\label{eq:cert-square}
+  J_\cE \pm J_\cS \ge 0, \qquad J_\cS^{T_{A'B'}} \ge 0, \qquad (J_\cE - J_\cS)(\ket{\Phi_d}\otimes\openone)=0,
+\end{equation}
+with $\cE=\cE_A\otimes\cE_B$ and $T_{A'B'}$ transposing both input systems $A',B'$ (in contrast to the single-party partial transpose $T_{A'A}$ characterizing PPT-preserving maps~\cite{Cirac2001}), then $\cE^{\otimes N}-\cS^{\otimes N}$ remains CP while $\cS^{\otimes N}$ is completely copositive for every $N$. Together with agreement on $\ket{\Phi_d}^{\otimes N}$, this bounds the off-diagonal coherence of any two-qubit state produced from $\rho^{\otimes N}$ by a separable operation $\Lambda$, capping its Bell fidelity uniformly at $(1+\sqrt{2})/4<1$ for every $N$. Because any distillable state can be transformed by separable operations (and LOCC) into two-qubit states with Bell fidelity arbitrarily close to $1$~\cite{Horodecki1997,Dur2000}, this single-copy certificate implies that $\rho$ is undistillable at every copy number and has zero distillable entanglement, $E_D(\rho)=0$.
+
+Ref.~\cite{Faisal2026} realized~\eqref{eq:cert-square} in local dimension $d=8$, obtaining the NPT bound-entangled Werner state $\rho_{1/23}=(23\openone-3\Pi_8)/1448$. Because positive rescaling of $\cE_A$ or $\cE_B$ leaves~\eqref{eq:cert-square} unchanged, the square ansatz~\eqref{eq:square} carries only two free ratios ($a/b$ and $c/e$), while $U(d)$-covariance allows averaging $J_\cS$ into the span of the $4!=24$ partially transposed permutation operators on $(\C^d)^{\otimes 4}$ by Schur--Weyl duality (dimension $24$ for $d\ge 4$, $23$ for $d=3$).
+
+Within this square ansatz, however, \emph{no NPT state is certified below $d=8$}. At $d=3$, we prove analytically that~\eqref{eq:cert-square} admits no NPT solution (\hyperref[app:constructions]{Appendix~B}); for $4\le d\le 7$, numerical optimization over $a/b\in[1,4]$ remains strictly in the PPT region (reaching $7\alpha_{\mathrm{F}}\approx -0.980>-1$ at $d=7$). Nor can one compress the $d=8$ state downward: as shown in Ref.~\cite{Dur2000}, projecting $\rho_\beta$ onto $\C^k\otimes\C^k$ ($k<d$) yields $\beta_k=\frac{k}{d}(\beta+1)-1$, which becomes PPT whenever $\beta\le\frac{d}{k}-1$. Because $\beta=1/23<1/7$, Faisal's $d=8$ state loses NPT on every $7\times 7$ subspace, so reaching $d<8$ requires enlarging the witness construction.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$d$ & Auxiliary space $\cH_{A'}$ ($\dim$) & Werner state $\rho_\beta$ & $f=\tr(\Pi_d\rho_\beta)$ & DCLB $\beta$ & $1$-dist.\ $\frac{d}{2}-1$ \\
+\midrule
+$3$ & $\Sym^{44}(\C^3)\otimes\C^2$ ($2070$) & $(120001\openone-40003\Pi_3)/960000$ & $-1/40000$ & $8/120001$ & $1/2$ \\
+$3$ & $\Sym^{54}(\C^3)\otimes\C^2$ ($3080$) & $(15001\openone-5003\Pi_3)/120000$ & $-1/5000$ & $8/15001$ & $1/2$ \\
+$4$ & $\Sym^{7}(\C^4)$ ($120$) & $(399\openone-100\Pi_4)/5984$ & $-1/1496$ & $1/399$ & $1$ \\
+$5$ & $\Sym^{2}(\C^5)$ ($15$) & $(1547\openone-311\Pi_5)/37120$ & $-1/928$ & $8/1547$ & $3/2$ \\
+$6$ & $\bigwedge^{3}(\C^6)$ ($20$, $\cE_A=\cE_B$) & $(29\openone-5\Pi_6)/1014$ & $-1/169$ & $1/29$ & $2$ \\
+$8$ & $\C^8$ ($8$, Ref.~\cite{Faisal2026}) & $(23\openone-3\Pi_8)/1448$ & $-1/181$ & $1/23$ & $3$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit NPT bound-entangled Werner states across local dimensions $d\ge 3$ in the DCLB parameter $\beta$ of~\eqref{eq:werner}. For $d=3,4,5$, $\cH_{B'}=\overline{\cH_{A'}}$; for $d=6$, $\cH_{B'}=\cH_{A'}$. All certificates are exact algebraic proofs over $\Q$ or $\Z$; the general bound~\eqref{eq:hetero-cap}, the $d=4$ proof, and the bare coordinate embeddings of $\rho_4$ into all $d\ge 4$ are additionally verified in Lean~4 (\hyperref[app:constructions]{Appendix~B}).}
+\label{tab:states}
+\end{table*}
+
+\smallskip\noindent\textit{General auxiliary-space criterion.---}To decouple the expressiveness of the witness from the physical dimension $d$, consider any finite collection of bipartite states $\rho^{(1)},\dots,\rho^{(N)}$ acting on possibly distinct physical spaces $\cH_{A_k}\otimes\cH_{B_k}$. Physically, we view each $\rho^{(k)}$ as prepared from an entangled resource $\ket{\psi^{(k)}}\in\cH_{A_k'}\otimes\cH_{B_k'}$ of \emph{unrestricted} auxiliary dimension by local CP maps $\cE_{A_k}:\cB(\cH_{A_k'})\to\cB(\cH_{A_k})$ and $\cE_{B_k}:\cB(\cH_{B_k'})\to\cB(\cH_{B_k})$, so that $\rho^{(k)}=\cE^{(k)}(\ketbra{\psi^{(k)}}{\psi^{(k)}})/\tr[\cE^{(k)}(\ketbra{\psi^{(k)}}{\psi^{(k)}})]$ with $\cE^{(k)}=\cE_{A_k}\otimes\cE_{B_k}$ and positive trace.
+
+Suppose that for each $k=1,\dots,N$ there exists a Hermitian Choi operator $J_{\cS^{(k)}}$ on $(\cH_{A_k'}\otimes\cH_{B_k'})\otimes(\cH_{A_k}\otimes\cH_{B_k})$ satisfying
+\begin{align}\label{eq:general-cert}
+  J_{\cE^{(k)}} \pm J_{\cS^{(k)}} &\ge 0, \qquad
+  J_{\cS^{(k)}}^{T_{A_k'B_k'}} \ge 0, \nonumber\\
+  \bigl(J_{\cE^{(k)}} - J_{\cS^{(k)}}\bigr)&\bigl(\ket{\psi^{(k)\ast}}\otimes\openone_{A_kB_k}\bigr) = 0,
+\end{align}
+where $\ket{\psi^{(k)\ast}}$ is the entrywise complex conjugate in the basis defining $T_{A_k'B_k'}$. Then (\hyperref[app:general]{Appendix~A}) the composite state $\rho_{\mathrm{tot}}=\bigotimes_{k=1}^N\rho^{(k)}$ satisfies the uniform Bell-overlap bound
+\begin{equation}\label{eq:hetero-cap}
+  \tr\bigl[\Phi\,\Lambda(\rho_{\mathrm{tot}})\bigr]
+  \le \frac{1+\sqrt{2}}{4}\,\tr\bigl[\Lambda(\rho_{\mathrm{tot}})\bigr]
+\end{equation}
+for every separable operation $\Lambda$ mapping $\rho_{\mathrm{tot}}$ to two qubits~\cite{Rains1999} and every maximally entangled two-qubit projector $\Phi$.
+\begin{proofdiagram}
+  \auxprepdiagram
+\end{proofdiagram}
+
+Equation~\eqref{eq:hetero-cap} has two immediate consequences:
+\begin{enumerate}
+  \item \emph{Undistillability for all copy numbers:} Taking $\rho^{(k)}=\rho$ shows that $\rho$ is $N$-undistillable for every finite $N$. Indeed, if $\rho^{\otimes K}$ could be filtered by rank-$2$ local operators onto an entangled two-qubit state $\tau$~\cite{Horodecki1998,Dur2000}, then applying that filter to $m$ independent $K$-copy blocks and running two-qubit LOCC recurrence purification on $\tau^{\otimes m}$~\cite{Bennett1996,Horodecki1997} would form a single $mK$-copy separable operation outputting Bell fidelity arbitrarily close to $1$, contradicting~\eqref{eq:hetero-cap}:
+  \begin{proofdiagram}
+    \distillcontradictiondiagram
+  \end{proofdiagram}
+  Likewise, discarding excess qubit pairs rules out $E_D(\rho)>0$; because~\eqref{eq:hetero-cap} is a closed linear inequality in $\Lambda$, the bound extends by continuity to the closures $\overline{\mathrm{LOCC}}\subseteq\overline{\mathrm{SEP}}$, and by the same argument applies to any finite tensor product $\bigotimes_{k=1}^N\rho^{(k)}$ of distinct certified states.
+  \item \emph{Extension to higher dimensions and non-Werner balls:} Since~\eqref{eq:hetero-cap} is preserved by composition with separable operations, embedding any certified state on $\C^d\otimes\C^d$ with $\tr(\Pi_d\rho)=-1/K<0$ isometrically into $\C^{d'}\otimes\C^{d'}$ ($d'\ge d$) conserves $\tr(A_{d'}\rho_{\mathrm{emb}})=\tr(A_d\rho)>1/2$. Applying the $U\otimes U$ depolarization superoperator $\cD(X)=\int d\mu_U(U\otimes U)X(U\otimes U)^\dagger$~\cite{Werner1989,Horodecki1999,Dur2000,Vollbrecht2001} (realizable by a finite shared-randomness mixture of local unitaries) and mixing with $\openone/(d')^2$ yields NPT bound-entangled Werner states $\rho_\beta$ for every $d'\ge d$ (with negative partial-transpose eigenvalue down to $-1/(K d')$, e.g.\ $-1/(5000\,d')$ from $\rho_3$) throughout
+  \begin{equation}\label{eq:beta-interval}
+    0 < \beta \le \frac{(d')^2 - 1}{d' K + 1}.
+  \end{equation}
+  Likewise, mixing $\rho$ slightly with states inside the separable ball around $\openone/d^2$~\cite{Gurvits2002} is a single LOCC channel, immediately producing an explicit open ball of non-Werner NPT bound-entangled states (\hyperref[app:general]{Appendix~A}).
+\end{enumerate}
+
+Applying~\eqref{eq:general-cert} to symmetric, exterior, and flag-assisted auxiliary spaces yields explicit NPT bound-entangled Werner states in every local dimension $d\ge 3$ (Table~\ref{tab:states}):
+\begin{align}
+  \rho_3 &= \frac{15001\openone - 5003\Pi_3}{120000}, &
+  \rho_4 &= \frac{399\openone - 100\Pi_4}{5984}, \label{eq:rho34}\\
+  \rho_5 &= \frac{1547\openone - 311\Pi_5}{37120}, &
+  \rho_6 &= \frac{29\openone - 5\Pi_6}{1014}. \label{eq:rho56}
+\end{align}
+In particular, $\rho_4$ already supplies explicit NPT bound-entangled Werner intervals~\eqref{eq:beta-interval} for every $d\ge 4$, while $\rho_3$ covers $0<\beta\le 8/15001$ at $d=3$ and hence all $d\ge 3$.
+
+\smallskip\noindent\textit{Bosonic and fermionic constructions for $d\ge 4$.---}For $d=4$ and $d=5$, let each party hold $p$ identical bosonic qudits in $\cH_{A'}=\Sym^p(\C^d)$ and its conjugate $U(d)$-space $\cH_{B'}=\overline{\Sym^p(\C^d)}$ (dimension $r$), so that the maximally entangled seed $\ket{\Phi_r}\in\cH_{A'}\otimes\cH_{B'}$ is $U\otimes U^\ast$-invariant. Under $U(d)$, each local Choi space splits into two irreducible subspaces,
+\begin{align}\label{eq:ud-split}
+  \cH_{A'}\otimes\C^d &= \Sym^{p+1}(\C^d) \oplus \Sym^{p+1}(\C^d)^\perp, \nonumber\\
+  \cH_{B'}\otimes\C^d &= \cH_{\mathrm{con}} \oplus \cH_{\mathrm{con}}^\perp,
+\end{align}
+where $\cH_{\mathrm{con}}\cong\overline{\Sym^{p-1}(\C^d)}$ is embedded via the adjoint of single-boson contraction. Denoting the orthogonal projections onto $\Sym^{p+1}(\C^d)$ and $\cH_{\mathrm{con}}$ by $P_{\mathrm{sym}}$ and $P_{\mathrm{con}}$, the corresponding dimensions are
+\begin{equation}\label{eq:sym-dims}
+  \begin{gathered}
+    r = \binom{d+p-1}{p}, \\
+    r_{\mathrm{sym}} = \binom{d+p}{p+1}, \qquad
+    r_{\mathrm{con}} = \binom{d+p-2}{p-1}.
+  \end{gathered}
+\end{equation}
+These projections define four trace-preserving extremal CP maps,
+\begin{align}\label{eq:sym-maps}
+  J_{\cE_A^{(0)}} &= r\frac{\openone-P_{\mathrm{sym}}}{dr-r_{\mathrm{sym}}}, &
+  J_{\cE_A^{(1)}} &= r\frac{P_{\mathrm{sym}}}{r_{\mathrm{sym}}}, \nonumber\\
+  J_{\cE_B^{(0)}} &= r\frac{P_{\mathrm{con}}}{r_{\mathrm{con}}}, &
+  J_{\cE_B^{(1)}} &= r\frac{\openone-P_{\mathrm{con}}}{dr-r_{\mathrm{con}}},
+\end{align}
+from which we form the convex mixtures ($x,y\in[0,1]$)
+\begin{equation}\label{eq:sym-mix}
+  \cE_A = x\cE_A^{(0)} + (1-x)\cE_A^{(1)}, \quad
+  \cE_B = y\cE_B^{(0)} + (1-y)\cE_B^{(1)};
+\end{equation}
+setting $p=1$ recovers precisely Faisal's square ansatz~\eqref{eq:square}. Acting on $\ket{\Phi_r}$ prepares a Werner state with (\hyperref[app:constructions]{Appendix~B})
+\begin{equation}\label{eq:swap}
+  \tr(\Pi_d\rho) = (x,\,1-x)\begin{pmatrix}-1/p & 1/(d-1) \\ 1 & 1/(d+p)\end{pmatrix}\binom{y}{1-y}.
+\end{equation}
+
+Physically, if Alice symmetrizes an extra boson ($\cE_A^{(1)}$) while Bob extracts one boson from his $p$-boson register ($\cE_B^{(0)}$), the two output particles remain completely symmetric ($\tr(\Pi_d\rho)=1$). Shifting weight onto Alice's orthogonal complement ($\cE_A^{(0)}$) instead introduces antisymmetric correlations, reaching $\tr(\Pi_d\rho)=-1/p<0$:
+\begin{proofdiagram}
+  \bosonicdiagram
+\end{proofdiagram}
+
+Increasing $p$ enlarges the auxiliary space available to $J_\cS$ while keeping only two mixing weights $(x,y)$. Valid certificates~\eqref{eq:general-cert} appear at $p=2$ ($r=15$) for $d=5$ and at $p=7$ ($r=120$) for $d=4$, yielding $\rho_5$ and $\rho_4$ in Eqs.~\eqref{eq:rho34}--\eqref{eq:rho56}. In both cases, $U(d)$-invariance decomposes~\eqref{eq:general-cert} into small positive blocks; for $d=4$, we carry out this reduction explicitly in the bosonic Bargmann--Fock representation (\hyperref[app:constructions]{Appendix~B}).
+
+A complementary fermionic mechanism succeeds at $d=6$ using \emph{identical} local channels $\cE_A=\cE_B$. Consider six fermions occupying six modes ($\C^6$) in their unique completely antisymmetric Slater determinant state, partitioned evenly so that Alice and Bob each hold three fermions in $\cH_{A'}=\cH_{B'}=\bigwedge^3(\C^6)$ ($r=20$). Both parties independently run the same channel: with probability $t=5/13$, keep one randomly chosen fermion (tracing out the other two); with probability $1-t$, replace it by the maximally mixed state $\openone/6$.
+\begin{proofdiagram}
+  \fermionicdiagram
+\end{proofdiagram}
+Because any two particles of a Slater determinant are in the antisymmetric state $A_6/15$, the output is
+\begin{equation}\label{eq:rho6-fermi}
+  \rho_6 = (1-t^2)\frac{\openone}{36} + t^2\frac{A_6}{15} = \frac{29\openone - 5\Pi_6}{1014}
+  \qquad \Bigl(t=\frac{5}{13}\Bigr),
+\end{equation}
+which is NPT ($\beta=1/29$) and admits an exact signed-permutation witness $J_\cS$ (\hyperref[app:constructions]{Appendix~B}).
+
+\smallskip\noindent\textit{Dimension $d=3$: single-branch obstruction and auxiliary qubit flag.---}At the minimal dimension $d=3$, a single $U(3)$-covariant symmetric space $\cH_{A'}=\Sym^p(\C^3)$ encounters an obstruction. For $p=1$ (the square maps~\eqref{eq:square}), compressing the single-copy block-positivity consequence of~\eqref{eq:general-cert} onto three basis vectors yields a $3\times 3$ matrix whose determinant is strictly negative throughout the NPT range (\hyperref[app:constructions]{Appendix~B}). More generally, we construct exact rational test vectors ($1\le p\le 5$) and exact rational semidefinite-programming (SDP) dual certificates~\cite{Vandenberghe1996} ($6\le p\le 32$) that rule out $\cH_{A'}=\Sym^p(\C^3)$ for every $1\le p\le 32$, together with a rational dual relaxation ruling out the reducible input $\cH_{A'}=\C^3\otimes\C^3$ ($\tr(\Pi_3\rho)>2.9\times 10^{-3}$) (\hyperref[app:constructions]{Appendix~B}). In fact, these exclusions hold for \emph{any} NPT output state and completely arbitrary auxiliary space $\cH_{B'}$, CP map $\cE_B$, and pure seed on Bob's side: writing a negative eigenvector of $\rho^{T_B}$ as $(\openone_3\otimes K^\dagger)\ket{\Phi_3}$ permits filtering solely on Bob's output, absorbing the seed into $\cE_B$, and Haar-averaging $\cE_B$ over $U(3)$ while holding $\cE_A$ fixed (\hyperref[app:constructions]{Appendix~B}).
+
+To circumvent this barrier, we attach one auxiliary qubit flag (basis $\{\ket{1},\ket{2}\}$) to each $p$-boson space,
+\begin{equation}\label{eq:R3}
+  \cH_{A'} = \Sym^p(\C^3)\otimes\C^2, \qquad \cH_{B'} = \overline{\Sym^p(\C^3)}\otimes\C^2,
+\end{equation}
+and prepare the coherent superposition of two matched branches,
+\begin{equation}\label{eq:seed3}
+  \ket{\psi} = \frac{1}{\sqrt{2}}\bigl(\ket{\Phi_r}\ket{1,1} + \ket{\Phi_r}\ket{2,2}\bigr),
+  \qquad r = \binom{p+2}{2}.
+\end{equation}
+Both local CP maps act diagonally in the flag basis: on branch $m\in\{1,2\}$, Alice applies a trace-preserving channel and Bob applies a CP map built from~\eqref{eq:sym-maps} at $d=3$,
+\begin{align}\label{eq:flag-maps}
+  \cE_A^{(m)} &= x_m\cE_A^{(0)} + (1-x_m)\cE_A^{(1)}, \nonumber\\
+  \cE_B^{(m)} &= b_{m0}\cE_B^{(0)} + b_{m1}\cE_B^{(1)},
+\end{align}
+with $x_m\in[0,1]$, $b_{mj}\ge 0$, and $\sum_{m,j}b_{mj}=1$. Then $\tr[\cE(\ketbra{\psi}{\psi})]=1/2$, and the normalized output has swap expectation
+\begin{equation}\label{eq:flag-swap}
+  \tr(\Pi_3\rho) = \sum_{m=1}^2 (x_m,\,1-x_m)\,W\,\binom{b_{m0}}{b_{m1}},
+\end{equation}
+where $W$ is the $2\times 2$ matrix in~\eqref{eq:swap} at $d=3$.
+
+The key mechanism lies in the flag structure of $J_\cS$. Decompose the two-flag space into matched and unmatched sectors, $V_{\mathrm{match}}=\operatorname{span}\{\ket{1,1},\ket{2,2}\}$ and $V_{\mathrm{unmatch}}=\operatorname{span}\{\ket{1,2},\ket{2,1}\}$. Setting $J_\cS=0$ on $V_{\mathrm{unmatch}}$ (with zero cross-blocks between $V_{\mathrm{match}}$ and $V_{\mathrm{unmatch}}$) satisfies $J_\cE\pm J_\cS = J_\cE\ge 0$ and the seed kernel equation automatically on $V_{\mathrm{unmatch}}$. On $V_{\mathrm{match}}$, however, we retain nonzero off-diagonal blocks $(J_\cS)_{11,22}=(J_\cS)_{22,11}^T$ between the two matched branches. Because $T_{A'B'}$ transposes \emph{both} input flags simultaneously, it preserves $V_{\mathrm{match}}$ and maps each matched block according to
+\begin{equation}\label{eq:flag-transpose}
+  \bigl(J_\cS^{T_{A'B'}}\bigr)_{mm,m'm'} = \bigl[(J_\cS)_{m'm',mm}\bigr]^{T_{A'B'}^{\mathrm{bos}}},
+\end{equation}
+where $T_{A'B'}^{\mathrm{bos}}$ transposes the bosonic inputs. Thus, although the prepared state $\rho$ is simply a convex mixture of a nearly symmetrizing branch ($x_1=1/1000$) and an NPT-carrying branch ($x_2=673/675$), the witness $J_\cS$ retains quantum coherence between the two branches, balancing positivity across both:
+\begin{proofdiagram}
+  \qutritflagdiagram
+\end{proofdiagram}
+
+Why does the $p=54$ certificate (on a $3080$-dimensional auxiliary space) remain tractable to verify exactly? Contracting $p-k$ matched boson--antiboson pairs leaves $k$ uncontracted particles on each side, decomposing the auxiliary input space into $p+1$ distinct, multiplicity-free $SU(3)$ multiplets,
+\begin{equation}\label{eq:su3-uk}
+  \Sym^p(\C^3)\otimes\overline{\Sym^p(\C^3)} = \bigoplus_{k=0}^p U_k,
+\end{equation}
+separated by the single-pair contraction operator $C^\dagger C$ (\hyperref[app:constructions]{Appendix~B}). Coupling each $U_k$ with the two physical output qutrits $\C^3\otimes\C^3$ shifts each multiplet by at most two steps, giving $3p+1$ irreducible $SU(3)$ sectors of multiplicity at most $4$; tensoring with the two matched flag branches doubles the block order to at most $8$:
+\begin{proofdiagram}
+  \suthreeblockdiagram
+\end{proofdiagram}
+By Schur's lemma,~\eqref{eq:general-cert} decouples completely into $3p+1$ matrices of size at most $8\times 8$. Exact rational verification succeeds at $p=54$ ($163$ blocks, yielding $\rho_3$ with $\beta=8/15001$ in~\eqref{eq:rho34}) and at $p=44$ ($133$ blocks, $\beta=8/120001$; Table~\ref{tab:states}).
+
+\smallskip\noindent\textit{Discussion.---}These constructions settle the existence of NPT bound-entangled Werner states in every local dimension $d\ge 3$ (which, via Refs.~\cite{Eggeling2001,Shor2001,Kraus2002}, also extends non-additivity and non-convexity of distillable entanglement down to $d=3$). On the other hand, $\rho_3$ sits at $\beta=8/15001\approx 5.33\times 10^{-4}$, far below the $1$-copy distillability boundary $\beta=1/2$ ($\rho_{1/2}=(2\openone-\Pi_3)/15$, $f=-1/5$). Thus, while D\"ur, Cirac, Lewenstein, and Bru\ss~\cite{Dur2000} proved $N$-undistillability only on shrinking intervals $\beta\le 4^{-N}\to 0$ and we establish fixed $N$-independent intervals in every $d\ge 3$, their full-range endpoint conjecture—that $\rho_\beta$ is bound entangled for all $0<\beta\le\frac{d}{2}-1$—remains open.
+
+\smallskip\noindent\textit{AI-use declaration.---}TeXRA~\cite{TeXRA2025} and AI agents (OpenAI Codex, Claude, and Gemini/Antigravity) assisted with witness searches, symbolic reductions, exact verification scripts, Lean~4 formalization, and drafting. Results currently rely on standalone exact rational/integer verifiers and the Lean~4 kernel; full human verification of the text, appendices, and code is still in progress.
+
+\bibliography{npt_refs}
+
+\appendix
+\newpage
+
+\noindent\textit{Overview of the Appendices.---}The two appendices below provide self-contained proofs of all analytical results together with reproducibility details for every exact certificate. \hyperref[app:general]{Appendix~A} proves the general Bell-overlap bound~\eqref{eq:hetero-cap} for unrestricted auxiliary spaces, derives the higher-dimensional Werner interval~\eqref{eq:beta-interval}, and constructs an explicit open ball of non-Werner NPT bound-entangled states via LOCC mixing. \hyperref[app:constructions]{Appendix~B} supplies the explicit channel calculations and verification reductions: the symmetric-power swap matrix~\eqref{eq:swap}, the Bargmann--Fock harmonic reduction for $d=4$, the fermionic $d=6$ preparation, the one-sided $U(3)$ reduction, $3\to 3$ analytic obstruction, and $SU(3)$ Casimir splitting for $d=3$, and the reproducibility map (Table~\ref{tab:repro}) linking each certificate to its exact verifier and Lean~4 module.
+
+\section*{Appendix A: Proof of the general Bell-overlap bound}
+\phantomsection\label{app:general}
+
+\emph{1. General Bell-overlap bound~\eqref{eq:hetero-cap}.} The derivation follows five elementary steps:
+\begin{proofdiagram}
+  \proofchaindiagram
+\end{proofdiagram}
+
+For each $k=1,\dots,N$, write $J_{\pm,k}=\frac{1}{2}(J_{\cE^{(k)}}\pm J_{\cS^{(k)}})\ge 0$ and set $\cE_{\mathrm{tot}}=\bigotimes_{k=1}^N\cE^{(k)}$, $\cS_{\mathrm{tot}}=\bigotimes_{k=1}^N\cS^{(k)}$, $\ket{\psi_{\mathrm{tot}}}=\bigotimes_{k=1}^N\ket{\psi^{(k)}}$, and $\cK=\cE_{\mathrm{tot}}-\cS_{\mathrm{tot}}$. Expanding $\bigotimes_k(J_{+,k}+J_{-,k})-\bigotimes_k(J_{+,k}-J_{-,k})$ over sign strings $\eta\in\{+,-\}^N$ with $m(\eta)$ minus signs gives
+\begin{equation}\label{eq:hetero-odd}
+  \bigotimes_{k=1}^N J_{\cE^{(k)}} - \bigotimes_{k=1}^N J_{\cS^{(k)}}
+  = 2\sum_{m(\eta)\text{ odd}} \bigotimes_{k=1}^N J_{\eta_k,k} \ge 0,
+\end{equation}
+so $\cK$ is CP. By the Choi identity $J_\Lambda(\ket{\psi^\ast}\otimes\openone)=\sum_a\ket{a}\otimes\Lambda(\ketbra{a}{\psi})$ and the kernel condition~\eqref{eq:general-cert}, $(\cE^{(k)}-\cS^{(k)})(\ketbra{\psi^{(k)}}{\psi^{(k)}})=0$ for every $k$, hence $\cK(\ketbra{\psi_{\mathrm{tot}}}{\psi_{\mathrm{tot}}})=0$. Every Kraus operator of $\cK$ therefore annihilates $\ket{\psi_{\mathrm{tot}}}$, so $\cE_{\mathrm{tot}}$ and $\cS_{\mathrm{tot}}$ agree on $\ketbra{z}{\psi_{\mathrm{tot}}}$ and $\ketbra{\psi_{\mathrm{tot}}}{z}$ for all $\ket{z}$.
+
+Applying the CP map $\cS_{\mathrm{tot}}\circ T$ to the transpose of
+\[
+  \begin{pmatrix}\ketbra{\psi_{\mathrm{tot}}}{\psi_{\mathrm{tot}}} & \ketbra{\psi_{\mathrm{tot}}}{z} \\ \ketbra{z}{\psi_{\mathrm{tot}}} & \ketbra{z}{z}\end{pmatrix} \ge 0,
+\]
+replacing $\cS_{\mathrm{tot}}$ by $\cE_{\mathrm{tot}}$ in the first three blocks, and adding $\operatorname{diag}(0,\cK(\ketbra{z}{z}))\ge 0$ gives
+\begin{equation}\label{eq:pre-omega}
+  \begin{pmatrix}\cE_{\mathrm{tot}}(\ketbra{\psi_{\mathrm{tot}}}{\psi_{\mathrm{tot}}}) & \cE_{\mathrm{tot}}(\ketbra{z}{\psi_{\mathrm{tot}}}) \\ \cE_{\mathrm{tot}}(\ketbra{\psi_{\mathrm{tot}}}{z}) & \cE_{\mathrm{tot}}(\ketbra{z}{z})\end{pmatrix} \ge 0.
+\end{equation}
+Setting $\ket{z}=\ket{v}$ with $\ket{v}+\ket{w}=\ket{\psi_{\mathrm{tot}}}$ and conjugating by $\begin{psmallmatrix}\openone&-\openone\\ 0&\openone\end{psmallmatrix}$ yields
+\begin{equation}\label{eq:omega}
+  \Omega_{v,w} = \begin{pmatrix}R_{ww} & R_{vw} \\ R_{wv} & R_{vv}\end{pmatrix} \ge 0,
+  \qquad
+  R_{xy} = \cE_{\mathrm{tot}}(\ketbra{x}{y}).
+\end{equation}
+
+Now take arbitrary vectors $\ket{a_0},\ket{a_1}\in\bigotimes_k\cH_{A_k}$ and $\ket{b_0},\ket{b_1}\in\bigotimes_k\cH_{B_k}$, and define
+\begin{align}
+  p_{ij} &= \bra{a_i,b_j}R_{\psi_{\mathrm{tot}}\psi_{\mathrm{tot}}}\ket{a_i,b_j}, \nonumber\\
+  \kappa &= \bigl\lvert\bra{a_0,b_0}R_{\psi_{\mathrm{tot}}\psi_{\mathrm{tot}}}\ket{a_1,b_1}\bigr\rvert, \nonumber\\
+  F_i &= \cE_{A,\mathrm{tot}}^\dagger(\ketbra{a_i}{a_i}), \qquad
+  G_j = \cE_{B,\mathrm{tot}}^\dagger(\ketbra{b_j}{b_j}).
+\end{align}
+Let $H=F_0+F_1$, $P_H$ be the orthogonal projection onto $\supp(H)$, and $L=H^{-1/2}P_H+(\openone-P_H)$ (positive and invertible). Then $F_i'=LF_iL$ satisfy $F_0'+F_1'=P_H$ and commute. Letting $P_0$ be the nonnegative spectral projection of $F_0'-F_1'$, we split the seed as
+\begin{equation}
+  \ket{v} = (LP_0L^{-1}\otimes\openone)\ket{\psi_{\mathrm{tot}}}, \qquad
+  \ket{w} = \ket{\psi_{\mathrm{tot}}} - \ket{v}.
+\end{equation}
+By the orthogonality $(\openone-P_0)F_i'P_0=0$, the numbers $a_{ij}=\bra{a_i,b_j}R_{vv}\ket{a_i,b_j}\ge 0$ and $b_{ij}=\bra{a_i,b_j}R_{ww}\ket{a_i,b_j}\ge 0$ obey
+\begin{equation}
+  p_{ij} = a_{ij} + b_{ij}, \qquad
+  a_{0j} \ge a_{1j}, \qquad
+  b_{0j} \le b_{1j}.
+\end{equation}
+Compressing the four positive block matrices from $R_{vv}$, $R_{ww}$, complete positivity of $\cE_{\mathrm{tot}}$, and $\Omega_{v,w}$ onto $(\ket{a_0,b_0},\ket{a_1,b_1})$ yields
+\begin{align}\label{eq:four-app}
+  \kappa &\le \sqrt{a_{00}a_{11}}+\sqrt{b_{00}b_{11}}+2\sqrt{b_{00}a_{11}} \nonumber\\
+         &\le \sqrt{p_{00}p_{01}}+\sqrt{p_{10}p_{11}}+2\sqrt{p_{01}p_{10}}.
+\end{align}
+
+Positivity of $R_{\psi_{\mathrm{tot}}\psi_{\mathrm{tot}}}$ also gives $\kappa\le\sqrt{p_{00}p_{11}}$. Rescaling $(\ket{a_0},\ket{a_1})\mapsto(\lambda\ket{a_0},\lambda^{-1}\ket{a_1})$ ($\lambda>0$) multiplies the first two terms of~\eqref{eq:four-app} by $\lambda^2$ and $\lambda^{-2}$, forcing $\kappa=0$ whenever any $p_{ij}=0$. When all $p_{ij}>0$, set $g=(p_{00}p_{01}p_{10}p_{11})^{1/4}$ and $h=\sqrt{p_{01}p_{10}}$. If $h>g$, then $\kappa\le\sqrt{p_{00}p_{11}}=g^2/h<g$. If $h\le g$, balancing the first two terms and applying~\eqref{eq:four-app} to $t$-fold tensor powers $\ket{a_i}^{\otimes t},\ket{b_j}^{\otimes t}$ on $\rho_{\mathrm{tot}}^{\otimes t}$ gives $\kappa^t\le 2g^t+2h^t\le 4g^t$ for all $t\ge 1$, hence $\kappa\le g$. By degree-$4$ homogeneity, the normalized state $\rho_{\mathrm{tot}}$ obeys
+\begin{equation}\label{eq:four-corner}
+  \kappa^4 \le p_{00}\,p_{01}\,p_{10}\,p_{11}.
+\end{equation}
+
+Finally, for any separable operation $\Lambda(X)=\sum_\alpha(A_\alpha\otimes B_\alpha)X(A_\alpha\otimes B_\alpha)^\dagger$ into $\C^2\otimes\C^2$ and any maximally entangled state $\Phi=(U\otimes V)P_2(U\otimes V)^\dagger$, absorb $U^\dagger\otimes V^\dagger$ into $(A_\alpha\otimes B_\alpha)$. On each branch $\tau_\alpha=(A_\alpha\otimes B_\alpha)\rho_{\mathrm{tot}}(A_\alpha\otimes B_\alpha)^\dagger$, putting $\ket{a_i}=A_\alpha^\dagger\ket{i+1}$, $\ket{b_j}=B_\alpha^\dagger\ket{j+1}$ ($i,j\in\{0,1\}$), $\sigma_\alpha=p_{00}+p_{11}$, and $\delta_\alpha=p_{01}+p_{10}$ turns~\eqref{eq:four-corner} into $\kappa\le\frac{1}{2}\sqrt{\sigma_\alpha\delta_\alpha}$, so
+\begin{align*}
+  \tr(P_2\tau_\alpha) &\le \frac{1}{2}\bigl(\sigma_\alpha+\sqrt{\sigma_\alpha\delta_\alpha}\bigr) \\
+  &\le \frac{1+\sqrt{2}}{4}(\sigma_\alpha+\delta_\alpha) = \frac{1+\sqrt{2}}{4}\tr(\tau_\alpha).
+\end{align*}
+Summing over $\alpha$ establishes~\eqref{eq:hetero-cap}, which by continuity extends to $\overline{\mathrm{LOCC}}\subseteq\overline{\mathrm{SEP}}$.
+
+\emph{2. Higher-dimensional Werner interval~\eqref{eq:beta-interval} and non-Werner balls.} Given a certified state $\rho$ on $\C^d\otimes\C^d$ with $\tr(\Pi_d\rho)=-1/K<0$, any isometric embedding $V:\C^d\to\C^{d'}$ ($d'\ge d$) obeys
+\[
+  (V^\dagger\otimes V^\dagger)\Pi_{d'}(V\otimes V) = \Pi_d,
+\]
+conserving $\tr(\Pi_{d'}\rho_{\mathrm{emb}})=-1/K$. On finite-dimensional $\cB(\C^{d'}\otimes\C^{d'})$, Carath\'eodory's theorem places the Haar twirl $\cD$~\cite{Werner1989,Dur2000,Vollbrecht2001} in the convex hull of the compact local-unitary orbit, so $\cD$ is a finite separable channel preserving both~\eqref{eq:hetero-cap} and $\tr(\Pi_{d'}\rho)=-1/K$. Solving $-d'\beta/((d')^2-1-\beta)=-1/K$ yields
+\[
+  \beta = \frac{(d')^2-1}{d'K+1},
+  \qquad
+  \lambda_{\min}\bigl(\rho_\beta^{T_A}\bigr) = -\frac{1}{K d'},
+\]
+and convex mixtures with $\openone/(d')^2$ cover the full interval~\eqref{eq:beta-interval}.
+
+An open ball of non-Werner NPT bound-entangled states follows without perturbing the Choi witness. For any $0<s<d/(d+K)$, the mixture $\rho_\star=(1-s)\rho+s\,\openone/d^2$ still has negative swap expectation $\tr(\Pi_d\rho_\star)=[s(d+K)-d]/(dK)<0$. Let $\delta\rho$ be any traceless Hermitian operator obeying
+\[
+  \|\delta\rho\|_2 < \min\!\left(\frac{s}{d\sqrt{d^2-1}},\;\frac{\lvert\tr(\Pi_d\rho_\star)\rvert}{d}\right).
+\]
+Then $\sigma=\openone/d^2+\frac{1}{s}\delta\rho$ has unit trace and purity $\tr(\sigma^2)\le(d^2-1)^{-1}$, so $\sigma$ is separable~\cite{Gurvits2002}. Consequently, $\rho_\star+\delta\rho=(1-s)\rho+s\sigma$ is prepared from $\rho$ by the single LOCC mixing channel $\mathcal{N}_\sigma(X)=(1-s)X+s\tr(X)\sigma$ and therefore inherits~\eqref{eq:hetero-cap} for every $N$. Meanwhile, Cauchy--Schwarz gives $\lvert\tr(\Pi_d\delta\rho)\rvert\le\|\Pi_d\|_2\|\delta\rho\|_2=d\|\delta\rho\|_2<\lvert\tr(\Pi_d\rho_\star)\rvert$, so $\tr[\Pi_d(\rho_\star+\delta\rho)]<0$ and $\rho_\star+\delta\rho$ remains strictly NPT.
+
+\section*{Appendix B: Covariant channels, Bargmann--Fock reduction, \texorpdfstring{$d=3$}{d=3} proofs, and reproducibility}
+\phantomsection\label{app:constructions}
+
+\emph{1. Symmetric-power swap matrix~\eqref{eq:swap} ($d\ge 2,p\ge 1$).} By $U(d)$-covariance, irreducibility of $\Sym^p(\C^d)$, and $\tr(J_{\cE_A^{(i)}})=\tr(J_{\cE_B^{(j)}})=r$, the output partial traces equal $\openone_{\cH_{A'}}$ and $\openone_{\cH_{B'}}$, so all four extremal maps~\eqref{eq:sym-maps} are trace-preserving. For $(\cE_A^{(1)},\cE_B^{(0)})$, Alice symmetrizes her output with her $p$ input bosons while Bob extracts one boson from his $p$-boson register, confining both outputs to $\Sym^2(\C^d)$ and giving matrix entry $(2,1)=1$.
+
+Moreover, weighting the complementary projections by their rank fractions reproduces the completely depolarizing channel $\Phi_{\mathrm{dep}}(X)=\tr(X)\openone/d$ (Choi operator $\frac{1}{d}\openone$):
+\begin{align}
+  \frac{p(d-1)}{d(p+1)}\,\cE_A^{(0)} + \frac{d+p}{d(p+1)}\,\cE_A^{(1)} &= \Phi_{\mathrm{dep}}, \nonumber\\
+  \frac{p}{d(d+p-1)}\,\cE_B^{(0)} + \frac{(d-1)(d+p)}{d(d+p-1)}\,\cE_B^{(1)} &= \Phi_{\mathrm{dep}}.
+\end{align}
+Since $\Phi_{\mathrm{dep}}$ yields swap expectation $1/d$ on any partner channel, the first identity fixes entry $(1,1)=-1/p$ and the second fixes the right column $(1/(d-1),\,1/(d+p))^T$ of~\eqref{eq:swap}.
+
+\emph{2. Bargmann--Fock harmonic reduction for $d=4$ ($p=7$).} Taking $(x,y)=(73/74,\,384433/531760)$ prepares $\rho_4$ on the $230\,400$-dimensional Choi space. Represent the four $\C^4$-mode registers (Alice input, conjugated Bob input, Alice output, Bob output) by bosonic Bargmann--Fock variables $z_{k,h}$ ($k\in\{0,1,2,3\}$, $h\in\{1,\dots,4\}$), where multiplication by $z_{k,h}$ acts as $a_{k,h}^\dagger$ and $\partial_{z_{k,h}}$ acts as $a_{k,h}$ under $\langle z^\mu,z^\nu\rangle_{\mathrm{F}}=\delta_{\mu\nu}\prod_{k,h}\mu_{k,h}!$. Orthonormal occupation states are $e_\alpha(z_0)=z_0^\alpha/\sqrt{\alpha!}$ ($|\alpha|=7$).
+
+For $t\in\{0,2,3\}$, entangled-pair creation $q_t=\sum_{h=1}^4 z_{1,h}z_{t,h}$ is adjoint to pair annihilation $\Delta_{1,t}=\sum_{h=1}^4\partial_{z_{1,h}}\partial_{z_{t,h}}$:
+\[
+  \langle q_t f,\,g\rangle_{\mathrm{F}} = \langle f,\,\Delta_{1,t}g\rangle_{\mathrm{F}}.
+\]
+Hence the pair-free (harmonic) subspace $\cH_{\mathrm{harm}}=\bigcap_{t\ne 1}\ker\Delta_{1,t}$ is orthogonal to the pair-insertion ideal $\cI_{\mathrm{tr}}=\sum_{t\ne 1}q_t\Q[z]$, with $\cH_{\mathrm{harm}}\cap\cI_{\mathrm{tr}}=\{0\}$. The linear projection $\Pi_{\mathrm{harm}}$ fixing $\cH_{\mathrm{harm}}$ and killing $\cI_{\mathrm{tr}}$ transfers positivity from each tagged layer Gram matrix $K_k$ ($k=0,\dots,7$ pairs; orders $72,72,57,43,31,21,13,7$) to its harmonic lift $H_k$ via
+\[
+  (f_u\otimes f_v)(H_k) = \bigl((f_u\circ\Pi_{\mathrm{harm}})\otimes(f_v\circ\Pi_{\mathrm{harm}})\bigr)(K_k)
+\]
+whenever $H_k$ and $H_k^T$ are right-annihilated by $\Delta_{1,t}$ and $K_k-H_k\in\Q[z]\otimes\cI_{\mathrm{tr}}$. Finally, because $q_0^7/7!=\sum_{|\alpha|=7}e_\alpha(z_0)e_\alpha(z_1)$, contracting any degree-$(7,7,1,1)$ polynomial $g$ with $\ket{\Phi_{120}}\otimes\ket{i,j}$ obeys
+\begin{align*}
+  \sqrt{120}\,(\bra{\Phi_{120}}\otimes\bra{i,j})\ket{g}
+  &= \frac{1}{7!}\langle q_0^7 z_{2,i}z_{3,j},\,g\rangle_{\mathrm{F}} \\
+  &= \frac{1}{7!}\langle z_{2,i}z_{3,j},\,\Delta_{1,0}^7 g\rangle_{\mathrm{F}},
+\end{align*}
+so $(\mathrm{id}\otimes\Delta_{1,0}^7)P_{J_\cE-J_\cS}=0$ establishes $(J_{\cE}-J_\cS)(\ket{\Phi_{120}}\otimes\openone_{16})=0$:
+\begin{proofdiagram}
+  \bargmannfockdiagram
+\end{proofdiagram}
+
+\emph{3. Fermionic $d=6$ preparation.} On $\bigwedge^3(\C^6)$, exterior multiplication $E(e_S\otimes e_i)=e_S\wedge e_i$ satisfies $EE^\dagger=4\openone_{\wedge^4}$ and defines the rank-$15$ orthogonal projection $P_{\wedge^4}=\frac{1}{4}E^\dagger E$. Under the Hodge isomorphism on $\bigwedge^3(\C^6)$, $(4/3)P_{\wedge^4}$ is the Choi operator of the trace-preserving channel $\Phi_{\mathrm{ret}}$ retaining one of three fermions, while $\frac{1}{6}\openone$ gives $\Phi_{\mathrm{dep}}$. Thus
+\[
+  J_{(1-t)\Phi_{\mathrm{dep}}+t\Phi_{\mathrm{ret}}}
+  \propto \openone + \frac{8t}{1-t}\,P_{\wedge^4},
+\]
+which equals $\openone+5P_{\wedge^4}$ at $t=5/13$.
+Acting identically on both halves of the six-fermion determinant yields $A_6/15$ when both parties apply $\Phi_{\mathrm{ret}}$ (weight $t^2$) and $\openone/36$ otherwise (weight $1-t^2$), giving~\eqref{eq:rho6-fermi}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Certificate (\texttt{data/certificates/}) & Exact verifier (\texttt{scripts/}) & Lean~4 (\texttt{NPTEnt/}) \\
+\midrule
+$d=3$ ($p=54,44$) & \texttt{qutrit\_flags\{,\_44\}.json} & \texttt{check\_qutrit\_flags.py} & \texttt{LowerWerner.lean} (NPT; Choi open) \\
+$d=3$ obstructions & \texttt{qutrit\_symmetric\_duals.json}, & \texttt{check\_qutrit\_symmetric\_*.py}, & --- \\
+($1\le p\le 32$, $\C^3\!\otimes\!\C^3$) & \texttt{qutrit\_multiplicity\_duals.json} & \texttt{check\_qutrit\_multiplicity.py} & \\
+$d=4$ ($p=7$, $d\ge 4$) & \texttt{symmetric\_four.json} & \texttt{check\_symmetric\_power.py} & \texttt{FourChoi\{,/Dimensions\}.lean} \\
+$d=5$ ($p=2$) & \texttt{symmetric\_five.json} & \texttt{check\_symmetric\_\{power,weight\_blocks\}.py} & \texttt{SymmetricPowerDistillability.lean} \\
+$d=6$ ($\bigwedge^3(\C^6)$) & \texttt{exterior\_six.json} & \texttt{check\_exterior\_six.py} & \texttt{ExteriorSixEndpoint.lean} (bridge) \\
+$d=8$ (Ref.~\cite{Faisal2026}) & \texttt{reduced\_blocks\_*.json} & \texttt{check\_certificate.py} & \texttt{Main.lean} (end-to-end) \\
+\bottomrule
+\end{tabular}
+\caption{Reproducibility map for every certificate and obstruction in this note. Numerical SDP is used solely to propose witnesses; every verifier checks positivity and kernel identities in exact integer or rational arithmetic with zero floating-point error.}
+\label{tab:repro}
+\end{table*}
+
+\emph{4. One-sided reduction, $3\to 3$ obstruction, and $SU(3)$ Casimir splitting.} Fix a $U(3)$-covariant channel $\cE_A:\cB(\cH_{A'})\to\cB(\C^3)$ (input representation $\bar R$), and suppose \emph{any} $\cH_{B'}$, $\cH_B$, CP map $\cE_B$, pure seed $\ket{v}\in\cH_{A'}\otimes\cH_{B'}$, and $J_\cS$ satisfy~\eqref{eq:general-cert} with an NPT output $\rho$. (For reducible $\cH_{A'}$ such as $\C^3\otimes\C^3=\Sym^2(\C^3)\oplus\bigwedge^2(\C^3)$, first absorb the invertible $U(3)$-invariant operator $[\tr_A(J_{\cE_A})]^{1/2}$ into $\ket{v}$ so $\cE_A$ is trace-preserving; zero-weight summands reduce to smaller irreps.) Three local steps on Bob's side—holding $\cE_A$ fixed—reduce this to a $U(3)$-invariant Werner certificate on $\ket{\Phi_r}$:
+\begin{proofdiagram}
+  \onesidedreductiondiagram
+\end{proofdiagram}
+Specifically, write $\ket{v}=(\openone_{\cH_{A'}}\otimes S)\ket{\Phi_r}$ and absorb $S$ into $\tilde\cE_B(X)=\cE_B(SXS^\dagger)$ (via congruence $\openone_{\cH_{A'}}\otimes S^\ast\otimes\openone_{\mathrm{out}}$ on $J_\cE,J_\cS$); choose $\ket{\phi}=(\openone_3\otimes K^\dagger)\ket{\Phi_3}$ with $\bra{\phi}\rho^{T_B}\ket{\phi}<0$ and filter Bob's output by $K^\ast$, yielding a two-qutrit state with $\tr(\Pi_3\hat\rho)=3\bra{\phi}\rho^{T_B}\ket{\phi}<0$; finally, Haar-average $M_U(X)=U\hat\cE_B(R(U)^\dagger XR(U))U^\dagger$ and the transported $J_{\cS,U}$ over $U\in U(3)$ (and complex conjugation).
+
+For $p=1$ in~\eqref{eq:square} at $d=3$, CP requires $a\ge|b|$ and $c+3e\ge 0$, which forces a PPT output unless $b,e>0$. Rescaling gives
+\begin{equation*}
+  \cE_A(X) = \tr(X)\openone - xX^T, \qquad
+  \cE_B(X) = y\tr(X)\openone + X,
+\end{equation*}
+with $0<x\le 1$, $y\ge 0$, and output $\cE(\ketbra{\psi}{\psi})=\gamma\openone-x\Pi_3$ ($\ket{\psi}=\sqrt{3}\ket{\Phi_3}$, $\gamma=1+(3-x)y$), which is NPT iff $x_0=(1+3y)/(3+y)<x\le 1$. Evaluating~\eqref{eq:pre-omega} at $N=1$ and $\ket{z}=\ket{1,2}$ gives $\cE(\ketbra{z}{z})=(\openone-x\ketbra{1}{1})\otimes(y\openone+\ketbra{2}{2})$ and $\cE(\ketbra{\psi}{z})\ket{2,2}=\ket{2,1}-x(1+y)\ket{1,2}$. Compressing onto $\ket{2,2}$ in the upper block and $(\ket{2,1},\ket{1,2})$ in the lower block requires
+\[
+  M = \begin{pmatrix}\gamma-x & 1 & -x(1+y) \\ 1 & y & 0 \\ -x(1+y) & 0 & (1-x)(1+y)\end{pmatrix} \ge 0.
+\]
+The leading $2\times 2$ minor excludes $y=0$. For $y>0$, $\det M=(1+y)\,g(x,y)$ where $g(x,y)=(3-4x)y^2+(1-2x)y+x-1$ is affine in $x$ and negative at both endpoints:
+\begin{align*}
+  g(1,y) &= -y(1+y) < 0, \\
+  (3+y)g(x_0,y) &= -\frac{4}{3} - \frac{1}{3}(3y-1)^2(3y+2) \le -\frac{4}{3},
+\end{align*}
+hence $\det M<0$ throughout $(x_0,1]$.
+
+For the $d=3$ qubit-flag splitting~\eqref{eq:su3-uk}, let $E_{ab}=\ketbra{a}{b}$ ($a,b\in\{1,2,3\}$) with dual action $\bar E_{ab}=-E_{ba}$ and quadratic Casimir $C_2=\sum_{a,b}E_{ab}E_{ba}$. On $\C^3\otimes\bar\C^3$, $\sum_{a,b}E_{ab}^{(1)}\otimes\bar E_{ba}^{(2)}=-c_0^\dagger c_0$ for single-particle contraction $c_0(\ket{a}\otimes\ket{\bar b})=\delta_{ab}$. Summing over all $p^2$ symmetric slot pairs on $\Sym^p(\C^3)\otimes\overline{\Sym^p(\C^3)}$ gives, for $C=p C_0$ (with $C_0^\dagger$ projecting back onto $\Sym^p\otimes\overline{\Sym^p}$),
+\begin{align}
+  C^\dagger C &= \tfrac{1}{2}\bigl(C_2^{(1)} + C_2^{(2)} - C_2^{\mathrm{tot}}\bigr), \nonumber\\
+  C^\dagger C\big|_{U_k} &= (p-k)(p+k+2),
+\end{align}
+using $C_2(\lambda)=\sum_{i=1}^3\lambda_i(\lambda_i+4-2i)$ so that $C_2(p,0,0)=C_2(0,0,-p)=p(p+2)$ and $C_2(k,0,-k)=2k(k+2)$. The distinct eigenvalues $(p-k)(p+k+2)$ separate all $U_k$ across the $3p+1$ dominant highest weights of $\Sym^p\otimes\overline{\Sym^p}\otimes\C^3\otimes\C^3$ (total Weyl dimension $9r^2$, matched block order $\le 8$).
+
+\emph{5. Reproducibility, exact verification, and Lean~4 formalization.} Table~\ref{tab:repro} maps every claim to its exact certificate file, standalone exact verifier, and Lean~4 module in the companion repository~\href{https://github.com/LionSR/NPTEnt}{\texttt{github.com/LionSR/NPTEnt}} (project site~\href{https://sirui-lu.com/NPTEnt/}{\texttt{sirui-lu.com/NPTEnt}}). For $d=3$ ($p=54$), Alice's weights are $(x_1,x_2)=(1/1000,\,673/675)$ and Bob's are $(b_{10},b_{11};\,b_{20},b_{21})\approx(2.93\times 10^{-4},\,0.1792;\,0.8030,\,0.0175)$ (exact rationals in \texttt{qutrit\_flags.json}; $163$ matched blocks of order $\le 8$, checked for kernel annihilation and positivity of $J_\cE\pm J_\cS$ and $J_\cS^{T_{A'B'}}$). For $d=5$, $(x,y)=(80/87,\,25/64)$ is verified on $9$ highest-weight blocks and $14$ full-weight representatives; for $d=6$, $11$ orbit blocks (order $\le 172$) pass fraction-free integer elimination (direct exact certificates were also verified at $d=9$); and the $d=3$ obstructions use exact Bernstein bounds ($1\le p\le 5$), rational duals ($6\le p\le 32$), and $13$-box duals ($\C^3\otimes\C^3$). In Lean~4, the general bound~\eqref{eq:hetero-cap}, its equivalence to $E_D^{\overline{\mathrm{SEP}}}=0$, the full $d=8$ and $d=4$ finite-copy proofs, the bare coordinate embeddings of $\rho_4$ into all $d\ge 4$, and the NPT witness for $\rho_3$ compile with zero unfinished steps and standard axioms only. At $d=4$, decomposing the $230\,400$-dimensional Choi matrix into $24$ harmonic Gram blocks of order $\le 72$ keeps single-process Lean~4 verification to $1.48~\mathrm{GiB}$ peak physical memory ($3.84~\mathrm{GiB}$ peak RSS, vs.\ ${\sim}11~\mathrm{GiB}$ for $d=8$; standalone build \texttt{sh scripts/build\_four\_choi.sh}); translating the $d=3$ Choi proof into Lean~4 remains future work.
+
+\end{document}

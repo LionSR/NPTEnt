@@ -10,6 +10,15 @@ docs/paper-gaps/*.log
 docs/paper-gaps/*.out
 docs/paper-gaps/*.fls
 docs/paper-gaps/*.fdb_latexmk
+note/*.pdf
+note/*.aux
+note/*.bbl
+note/*.blg
+note/*.log
+note/*.out
+note/*.fls
+note/*.fdb_latexmk
+note/*Notes.bib
 _site/
 
 .texra/
