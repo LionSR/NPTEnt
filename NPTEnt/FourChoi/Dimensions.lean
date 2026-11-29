@@ -4,23 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import NPTEnt.FourChoi
-import QICLean.Channel.Entanglement.SeparableOperationPreservation
-import QICLean.Channel.Entanglement.SeparableOperationTensor
+import QICLean.Channel.Entanglement.DistillationWitness
 
 /-!
 # NPT states in every local dimension at least four
 
 Embed both local spaces of the four-dimensional Werner state by the same coordinate isometry.
-Local compression recovers the original state, so the embedded state is NPT. Every operation on
-copies of the embedded state composes with the isometry on each copy and inherits the same
-Bell-overlap bound.
+Local compression recovers the original state, so the embedded state is NPT. Since a single-copy
+separable operation preserves finite-copy undistillability, the embedded state is also
+finite-copy undistillable.
 -/
 
 open Matrix QuantumInfo
 open scoped Matrix Kronecker ComplexOrder
 
 namespace NPTEnt.FourChoi
-open SymmetricPowerOccupation
 
 private def inclusion {d : ℕ} (h : 4 ≤ d) : Matrix (Fin d) (Fin 4) ℂ :=
   fun i j ↦ if i = j.castLE h then 1 else 0
@@ -60,13 +58,6 @@ theorem embeddedFour_npt_undistillable {d : ℕ} (h : 4 ≤ d) :
         _ = (Kᴴ * K) * LowerWerner.four * (Kᴴ * K) := by simp only [Matrix.mul_assoc]
         _ = _ := by rw [hK, one_mul, mul_one]
     exact LowerWerner.four_npt (hrec ▸ T.map_isPPT hppt)
-  · apply isFiniteCopyUndistillable_of_uniform_bellOverlap_cap hpos
-      (c := (1 + Real.sqrt 2) / 4)
-    · nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg (2 : ℝ)]
-    · intro n _ op
-      have hcap := bellOverlap_le_of_choi four four_local_cp (by positivity)
-        four_preparation witness choi_conditions n (op.comp (S.tensorCopies n))
-      rw [SeparableOperation.map_comp, SeparableOperation.map_tensorCopies_bipartiteCopies] at hcap
-      exact hcap
+  · exact S.isFiniteCopyUndistillable_map LowerWerner.four_density.1 four_undistillable
 
 end NPTEnt.FourChoi

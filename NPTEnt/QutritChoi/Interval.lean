@@ -5,15 +5,14 @@ Authors: The NPTEnt contributors
 -/
 import NPTEnt.LowerWerner
 import QICLean.Channel.Entanglement.DistillationWitness
-import QICLean.Channel.Entanglement.SeparableOperationPreservation
-import QICLean.Channel.Entanglement.SeparableOperationTensor
 
 /-!
 # Local mixing on the qutrit Werner line
 
 Replacing the two systems by independent maximally mixed qutrits moves the
-swap expectation linearly towards one third. A product-Kraus operation on
-copies of the mixture composes with this replacement on each copy.
+swap expectation linearly towards one third. Applying `SeparableOperation.depolarizing`
+and `SeparableOperation.isFiniteCopyUndistillable_map` transfers all-copy
+undistillability across the negative-swap interval.
 -/
 
 open Matrix QuantumInfo
@@ -25,46 +24,6 @@ noncomputable section
 
 private abbrev V := Fin 3
 private abbrev Pair := V × V
-
-private def noise (t : ℝ) : SeparableOperation V V V V where
-  Index := Unit ⊕ (Pair × Pair)
-  left
-    | .inl _ => (Real.sqrt t : ℂ) • 1
-    | .inr (u,v) => (Real.sqrt ((1-t)/9) : ℂ) • single u.1 v.1 1
-  right
-    | .inl _ => 1
-    | .inr (u,v) => single u.2 v.2 1
-
-private theorem scaled_branch (t : ℝ) (ht : 0 ≤ t) (A B : Matrix V V ℂ)
-    (X : Matrix Pair Pair ℂ) :
-    (((Real.sqrt t : ℂ) • A) ⊗ₖ B) * X * (((Real.sqrt t : ℂ) • A) ⊗ₖ B)ᴴ =
-      (t : ℂ) • ((A ⊗ₖ B) * X * (A ⊗ₖ B)ᴴ) := by
-  rw [smul_kronecker, Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.smul_mul,
-    Matrix.mul_smul, smul_smul]
-  congr 1
-  simp [← Complex.ofReal_mul,Real.mul_self_sqrt ht]
-
-private theorem replacement (X : Matrix Pair Pair ℂ) :
-    (∑ z : Pair × Pair, single z.1 z.2 (1 : ℂ) * X * (single z.1 z.2 1)ᴴ) =
-      X.trace • 1 := by
-  apply Matrix.ext
-  intro a b
-  rw [Matrix.sum_apply,Fintype.sum_prod_type]
-  rw [Finset.sum_comm]
-  by_cases h : a = b
-  · simp [h,Matrix.single_apply,Matrix.trace,Matrix.diag]
-  · have hn (u : Pair) : ¬(u = a ∧ u = b) := fun e ↦ h (e.1.symm.trans e.2)
-    simp [h,hn]
-
-private theorem noise_apply (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) (X : Matrix Pair Pair ℂ) :
-    (noise t).map X = (t : ℂ) • X + (((1-t)/9 : ℝ) : ℂ) • (X.trace • 1) := by
-  rw [SeparableOperation.map_apply]
-  let K (i : Unit ⊕ (Pair × Pair)) : Matrix Pair Pair ℂ := (noise t).left i ⊗ₖ (noise t).right i
-  change (∑ i : Unit ⊕ (Pair × Pair), K i * X * (K i)ᴴ) = _
-  rw [Fintype.sum_sum_type]
-  simp only [K,noise,scaled_branch t h0,scaled_branch ((1-t)/9) (by positivity : 0 ≤ (1-t)/9),
-    one_kronecker_one,Matrix.conjTranspose_one,one_mul,mul_one,Finset.univ_unique,
-    Finset.sum_singleton,Matrix.single_kronecker_single,← Finset.smul_sum,replacement]
 
 private theorem affine_mix (t f₀ : ℝ) :
     qutrit (t*f₀ + (1-t)/3) = (t : ℂ) • qutrit f₀ +
@@ -85,8 +44,10 @@ theorem exists_operation_of_swap_interval {f₀ f : ℝ} (h₀ : f₀ < 1/3)
   have htf : t*f₀ + (1-t)/3 = f := by
     have he : t * (1/3-f₀) = 1/3-f := div_mul_cancel₀ _ hd.ne'
     linarith only [he]
-  refine ⟨noise t, ?_⟩
-  rw [noise_apply _ ht hu,qutrit_trace,one_smul,← affine_mix,htf]
+  refine ⟨SeparableOperation.depolarizing V V t, ?_⟩
+  rw [SeparableOperation.depolarizing_map t ht hu, qutrit_trace, one_smul]
+  have hcard : (Fintype.card V : ℝ) * Fintype.card V = 9 := by norm_num
+  rw [hcard, ← affine_mix, htf]
 
 /-- A one-copy separable replacement on each tensor factor transfers
 all-copy undistillability from any lower Werner endpoint. -/
@@ -96,18 +57,8 @@ theorem qutrit_interval_of_lower_endpoint {f₀ f : ℝ}
     (qutrit f).PosSemidef ∧ (qutrit f).trace = 1 ∧ ¬ Matrix.IsPPT (qutrit f) ∧
       IsFiniteCopyUndistillable (qutrit f) := by
   obtain ⟨S,hS⟩ := exists_operation_of_swap_interval (by linarith) hf (by linarith)
-  have hp : (qutrit f).PosSemidef := hS ▸ S.map_posSemidef hp₀
-  refine ⟨hp,qutrit_trace f,qutrit_npt hneg,?_⟩
-  intro n
-  rw [isNUndistillable_iff_not_isNDistillable]
-  intro hn
-  have hn0 := hn.1
-  obtain ⟨T,hT⟩ :=
-    (isNDistillable_iff_exists_separableOperation_trace_omegaProjPT_neg hn0 hp.isHermitian).mp hn
-  apply (isNUndistillable_iff_not_isNDistillable n (qutrit f₀)).mp (h n)
-  apply (isNDistillable_iff_exists_separableOperation_trace_omegaProjPT_neg hn0 hp₀.isHermitian).mpr
-  refine ⟨T.comp (S.tensorCopies n),?_⟩
-  rwa [SeparableOperation.map_comp,SeparableOperation.map_tensorCopies_bipartiteCopies,hS]
+  exact ⟨hS ▸ S.map_posSemidef hp₀, qutrit_trace f, qutrit_npt hneg,
+    hS ▸ S.isFiniteCopyUndistillable_map hp₀ h⟩
 
 /-- Separable local replacement from the earlier degree-54 endpoint. -/
 theorem exists_operation_of_swap {f : ℝ} (hf : -(1/2000) ≤ f) (h₁ : f ≤ 1/3) :

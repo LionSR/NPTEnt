@@ -108,13 +108,22 @@ theorem four_eigen : partialTransposeRight four *ᵥ diagonal 4 =
 theorem five_eigen : partialTransposeRight five *ᵥ diagonal 5 =
     (- (4640 : ℂ)⁻¹) • diagonal 5 := by norm_num [five, eigen_form]
 
-/-- The qutrit state is NPT. -/
-theorem three_npt : ¬ Matrix.IsPPT three := by
+private theorem npt_of_eigen_neg {d : ℕ} (hd : 0 < d) {ρ : Matrix (Space d) (Space d) ℂ}
+    {lam : ℝ} (hlam : lam < 0)
+    (he : partialTransposeRight ρ *ᵥ diagonal d = (lam : ℂ) • diagonal d) :
+    ¬ Matrix.IsPPT ρ := by
   rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
   intro h
-  have e := h.dotProduct_mulVec_nonneg (diagonal 3)
-  rw [three_eigen, dotProduct_smul, dot_diagonal] at e
-  norm_num [smul_eq_mul, Complex.le_def] at e
+  have h0 := h.dotProduct_mulVec_nonneg (diagonal d)
+  rw [he, dotProduct_smul, dot_diagonal] at h0
+  have hre : 0 ≤ lam * (d : ℝ) := by
+    simpa [smul_eq_mul, Complex.le_def] using h0
+  have hd' : (0 : ℝ) < d := Nat.cast_pos.mpr hd
+  nlinarith
+
+/-- The qutrit state is NPT. -/
+theorem three_npt : ¬ Matrix.IsPPT three :=
+  npt_of_eigen_neg (by decide) (lam := -(15000 : ℝ)⁻¹) (by norm_num) (by simpa using three_eigen)
 
 /-- Positivity and normalization at swap expectation `-1/2000`. -/
 theorem threeEndpoint_density : threeEndpoint.PosSemidef ∧ threeEndpoint.trace = 1 :=
@@ -124,12 +133,9 @@ theorem threeEndpoint_density : threeEndpoint.PosSemidef ∧ threeEndpoint.trace
 theorem threeEndpoint_eigen : partialTransposeRight threeEndpoint *ᵥ diagonal 3 =
     (-(6000 : ℂ)⁻¹) • diagonal 3 := by norm_num [threeEndpoint, eigen_form]
 
-theorem threeEndpoint_npt : ¬ Matrix.IsPPT threeEndpoint := by
-  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
-  intro h
-  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
-  rw [threeEndpoint_eigen, dotProduct_smul, dot_diagonal] at he
-  norm_num [smul_eq_mul, Complex.le_def] at he
+theorem threeEndpoint_npt : ¬ Matrix.IsPPT threeEndpoint :=
+  npt_of_eigen_neg (by decide) (lam := -(6000 : ℝ)⁻¹) (by norm_num)
+    (by simpa using threeEndpoint_eigen)
 
 /-- Positivity and normalization at swap expectation `-1/1850`. -/
 theorem qutrit1850_density : qutrit1850.PosSemidef ∧ qutrit1850.trace = 1 :=
@@ -139,28 +145,17 @@ theorem qutrit1850_density : qutrit1850.PosSemidef ∧ qutrit1850.trace = 1 :=
 theorem qutrit1850_eigen : partialTransposeRight qutrit1850 *ᵥ diagonal 3 =
     (-(5550 : ℂ)⁻¹) • diagonal 3 := by norm_num [qutrit1850, eigen_form]
 
-theorem qutrit1850_npt : ¬ Matrix.IsPPT qutrit1850 := by
-  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
-  intro h
-  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
-  rw [qutrit1850_eigen, dotProduct_smul, dot_diagonal] at he
-  norm_num [smul_eq_mul, Complex.le_def] at he
+theorem qutrit1850_npt : ¬ Matrix.IsPPT qutrit1850 :=
+  npt_of_eigen_neg (by decide) (lam := -(5550 : ℝ)⁻¹) (by norm_num)
+    (by simpa using qutrit1850_eigen)
 
 /-- The four-dimensional state is NPT. -/
-theorem four_npt : ¬ Matrix.IsPPT four := by
-  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
-  intro h
-  have e := h.dotProduct_mulVec_nonneg (diagonal 4)
-  rw [four_eigen, dotProduct_smul, dot_diagonal] at e
-  norm_num [smul_eq_mul, Complex.le_def] at e
+theorem four_npt : ¬ Matrix.IsPPT four :=
+  npt_of_eigen_neg (by decide) (lam := -(5984 : ℝ)⁻¹) (by norm_num) (by simpa using four_eigen)
 
 /-- The five-dimensional state is NPT. -/
-theorem five_npt : ¬ Matrix.IsPPT five := by
-  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
-  intro h
-  have e := h.dotProduct_mulVec_nonneg (diagonal 5)
-  rw [five_eigen, dotProduct_smul, dot_diagonal] at e
-  norm_num [smul_eq_mul, Complex.le_def] at e
+theorem five_npt : ¬ Matrix.IsPPT five :=
+  npt_of_eigen_neg (by decide) (lam := -(4640 : ℝ)⁻¹) (by norm_num) (by simpa using five_eigen)
 
 /-- The qutrit Werner line, parameterized by swap expectation. -/
 noncomputable def qutrit (f : ℝ) : Matrix (Space 3) (Space 3) ℂ :=
@@ -200,12 +195,7 @@ theorem qutrit_eigen (f : ℝ) : partialTransposeRight (qutrit f) *ᵥ diagonal 
     MulOpposite.unop_op, Nat.cast_ofNat]
   ring
 
-theorem qutrit_npt {f : ℝ} (hf : f < 0) : ¬ Matrix.IsPPT (qutrit f) := by
-  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
-  intro h
-  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
-  rw [qutrit_eigen, dotProduct_smul, dot_diagonal] at he
-  norm_num [smul_eq_mul, Complex.le_def] at he
-  linarith
+theorem qutrit_npt {f : ℝ} (hf : f < 0) : ¬ Matrix.IsPPT (qutrit f) :=
+  npt_of_eigen_neg (by decide) (lam := f / 3) (by linarith) (by simpa using qutrit_eigen f)
 
 end NPTEnt.LowerWerner

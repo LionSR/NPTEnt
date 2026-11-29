@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import NPTEnt.LowerWerner
-import QICLean.Channel.Entanglement.ChoiCertificate
+import QICLean.Channel.Entanglement.BipartiteChoi
 
 /-!
 # Choi evaluation in a symmetric occupation basis
@@ -257,16 +257,9 @@ noncomputable def rightMap (m : Model r d) :=
 
 /-- The rectangular Choi operator factors into the two local maps. -/
 theorem joint_kronecker (m : Model r d) (X Y : Matrix (Fin r) (Fin r) ℂ) :
-    joint m (X ⊗ₖ Y) = leftMap m X ⊗ₖ rightMap m Y := by
-  ext ⟨a,b⟩ ⟨c,e⟩
-  simp only [joint, leftMap, rightMap, Matrix.operatorSchmidtMap_entry, Matrix.kroneckerMap_apply,
-    Matrix.map_apply, rectangular, Fintype.sum_prod_type]
-  simp_rw [Finset.sum_mul]
-  simp_rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x _ ↦ ?_
-  rw [Finset.sum_comm]
-  repeat' (apply Finset.sum_congr rfl; intro _ _)
-  ring
+    joint m (X ⊗ₖ Y) = leftMap m X ⊗ₖ rightMap m Y :=
+  QuantumInfo.operatorSchmidtMap_bipartiteTensor
+    ((leftChoi m).map (Int.cast : ℤ → ℂ)) ((rightChoi m).map (Int.cast : ℤ → ℂ)) X Y
 
 private theorem output_werner (m : Model r d) (a b t : ℤ)
     (h : ∀ i, agrees m a b t i = true) :

@@ -26,19 +26,6 @@ namespace NPTEnt.QutritChoi
 open FlagChoi Jet LowerWerner
 noncomputable section
 
-private theorem joint_kronecker {A : Type} [Fintype A]
-    (P R : Matrix (A × Color) (A × Color) ℂ) (X Y : Matrix A A ℂ) :
-    operatorSchmidtMap (bipartiteTensor P R) (X ⊗ₖ Y) =
-      operatorSchmidtMap P X ⊗ₖ operatorSchmidtMap R Y := by
-  ext ⟨a,b⟩ ⟨c,d⟩
-  simp only [operatorSchmidtMap_entry,kroneckerMap_apply,bipartiteTensor_apply,Fintype.sum_prod_type]
-  simp_rw [Finset.sum_mul]
-  simp_rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [Finset.sum_comm]
-  repeat' (apply Finset.sum_congr rfl; intro _ _)
-  ring
-
 theorem choi_conditions (w : Node →₀ ℚ) (hw : FiniteSeed w) :
     ChoiWitness (joint (xNode w) (yNode w)) (FlagChoi.witness (xNode w) (yNode w)) (seed (weight w)) := by
   have hD := @physical_positive .difference
@@ -81,7 +68,8 @@ theorem qutrit1850_undistillable : IsFiniteCopyUndistillable qutrit1850 := by
   have hQ : ChoiWitness (rectangularChoi C) (FlagChoi.witness x y) (seed (weight w)) := by
     rw [show rectangularChoi C = joint x y from rectangularChoi_leftInverse_operatorSchmidtMap _]
     exact choi_conditions w hw
-  exact finiteCopyUndistillable_of_choiWitness hL hM (joint_kronecker (leftChoi x) (rightChoi y)) hc hρ hQ qutrit1850_density.1
+  exact finiteCopyUndistillable_of_choiWitness hL hM
+    (operatorSchmidtMap_bipartiteTensor (leftChoi x) (rightChoi y)) hc hρ hQ qutrit1850_density.1
 
 /-- The whole negative-swap interval consists of normalized NPT qutrit states,
 each undistillable at every finite copy number. -/
