@@ -1,6 +1,6 @@
 import NPTEnt.Main
 import NPTEnt.TraceNormCoherence
-import NPTEnt.FourChoi.Dimensions
+import NPTEnt.NPTDimensions
 import NPTEnt.Certificate.QutritAKLT
 import NPTEnt.QutritWerner
 import NPTEnt.SymmetricPowerDistillability

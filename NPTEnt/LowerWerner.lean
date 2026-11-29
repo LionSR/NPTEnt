@@ -9,9 +9,9 @@ import QICLean.Channel.Entanglement.Separable
 /-!
 # Werner states from the symmetric-power certificates
 
-The three-, four- and five-dimensional states have negative partial-transpose
-eigenvalues `-1/15000`, `-1/5984` and `-1/4640`. In each case the eigenvector
-lies on the maximally entangled line.
+For each state the maximally entangled line gives a negative eigenvalue of
+the partial transpose. At qutrit swap expectation `-1/1850` the eigenvalue is
+`-1/5550`. The four- and five-dimensional examples give `-1/5984` and `-1/4640`.
 -/
 
 open scoped Matrix ComplexOrder
@@ -25,6 +25,12 @@ private noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ 
 
 /-- The qutrit Werner state with swap expectation `-1/5000`. -/
 noncomputable def three := form 3 15001 5003 120000
+
+/-- The qutrit endpoint with swap expectation `-1/2000`. -/
+noncomputable def threeEndpoint := form 3 6001 2003 48000
+
+/-- The qutrit Werner state with swap expectation `-1/1850`. -/
+noncomputable def qutrit1850 := form 3 5551 1853 44400
 
 /-- The four-dimensional Werner state prepared with the seventh symmetric power. -/
 noncomputable def four := form 4 399 100 5984
@@ -110,6 +116,36 @@ theorem three_npt : ¬ Matrix.IsPPT three := by
   rw [three_eigen, dotProduct_smul, dot_diagonal] at e
   norm_num [smul_eq_mul, Complex.le_def] at e
 
+/-- Positivity and normalization at swap expectation `-1/2000`. -/
+theorem threeEndpoint_density : threeEndpoint.PosSemidef ∧ threeEndpoint.trace = 1 :=
+  ⟨form_pos _ _ _ _ (by decide), by norm_num [threeEndpoint, trace_form]⟩
+
+/-- At swap expectation `-1/2000`, the entangled line has eigenvalue `-1/6000`. -/
+theorem threeEndpoint_eigen : partialTransposeRight threeEndpoint *ᵥ diagonal 3 =
+    (-(6000 : ℂ)⁻¹) • diagonal 3 := by norm_num [threeEndpoint, eigen_form]
+
+theorem threeEndpoint_npt : ¬ Matrix.IsPPT threeEndpoint := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [threeEndpoint_eigen, dotProduct_smul, dot_diagonal] at he
+  norm_num [smul_eq_mul, Complex.le_def] at he
+
+/-- Positivity and normalization at swap expectation `-1/1850`. -/
+theorem qutrit1850_density : qutrit1850.PosSemidef ∧ qutrit1850.trace = 1 :=
+  ⟨form_pos _ _ _ _ (by decide), by norm_num [qutrit1850, trace_form]⟩
+
+/-- The maximally entangled line has eigenvalue `-1/5550` after partial transpose. -/
+theorem qutrit1850_eigen : partialTransposeRight qutrit1850 *ᵥ diagonal 3 =
+    (-(5550 : ℂ)⁻¹) • diagonal 3 := by norm_num [qutrit1850, eigen_form]
+
+theorem qutrit1850_npt : ¬ Matrix.IsPPT qutrit1850 := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [qutrit1850_eigen, dotProduct_smul, dot_diagonal] at he
+  norm_num [smul_eq_mul, Complex.le_def] at he
+
 /-- The four-dimensional state is NPT. -/
 theorem four_npt : ¬ Matrix.IsPPT four := by
   rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
@@ -125,5 +161,51 @@ theorem five_npt : ¬ Matrix.IsPPT five := by
   have e := h.dotProduct_mulVec_nonneg (diagonal 5)
   rw [five_eigen, dotProduct_smul, dot_diagonal] at e
   norm_num [smul_eq_mul, Complex.le_def] at e
+
+/-- The qutrit Werner line, parameterized by swap expectation. -/
+noncomputable def qutrit (f : ℝ) : Matrix (Space 3) (Space 3) ℂ :=
+  ((3 - (f : ℂ)) / 24) • 1 + ((3 * (f : ℂ) - 1) / 24) • swapMatrix 3
+
+theorem qutrit_endpoint : qutrit (-(1/2000)) = threeEndpoint := by
+  simp only [qutrit, threeEndpoint, form, smul_sub, smul_smul, Complex.ofReal_neg,
+    Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+  module
+
+theorem qutrit_eq_1850 : qutrit (-(1/1850)) = qutrit1850 := by
+  simp only [qutrit, qutrit1850, form, smul_sub, smul_smul, Complex.ofReal_neg,
+    Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+  module
+
+theorem qutrit_trace (f : ℝ) : (qutrit f).trace = 1 := by
+  simp [qutrit, trace_swap, Matrix.trace_add, Matrix.trace_smul, Fintype.card_prod, smul_eq_mul]
+  ring
+
+/-- The real parameter on the qutrit Werner line is the expectation of the swap. -/
+theorem qutrit_swap_expectation (f : ℝ) : (swapMatrix 3 * qutrit f).trace = (f : ℂ) := by
+  simp [qutrit, mul_add, swapMatrix_mul_self, trace_swap,
+    Matrix.trace_add, Matrix.trace_smul, Fintype.card_prod, smul_eq_mul]
+  ring
+
+theorem qutrit_eigen (f : ℝ) : partialTransposeRight (qutrit f) *ᵥ diagonal 3 =
+    ((f : ℂ)/3) • diagonal 3 := by
+  have hone : partialTransposeRight (1 : Matrix (Space 3) (Space 3) ℂ) = 1 := by
+    rw [partialTransposeRight_eq_transpose_partialTransposeLeft, partialTransposeLeft_one,
+      Matrix.transpose_one]
+  change (((3-(f:ℂ))/24) • partialTransposeRight (1 : Matrix (Space 3) (Space 3) ℂ) +
+    ((3*(f:ℂ)-1)/24) • partialTransposeRight (swapMatrix 3)) *ᵥ _ = _
+  rw [hone, pt_swap, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec,
+    Matrix.one_mulVec, Matrix.vecMulVec_mulVec, dot_diagonal]
+  ext i
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, MulOpposite.smul_eq_mul_unop,
+    MulOpposite.unop_op, Nat.cast_ofNat]
+  ring
+
+theorem qutrit_npt {f : ℝ} (hf : f < 0) : ¬ Matrix.IsPPT (qutrit f) := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [qutrit_eigen, dotProduct_smul, dot_diagonal] at he
+  norm_num [smul_eq_mul, Complex.le_def] at he
+  linarith
 
 end NPTEnt.LowerWerner
