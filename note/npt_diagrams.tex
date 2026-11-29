@@ -1,0 +1,408 @@
+% npt_diagrams.tex -- Edward Tufte-style TikZ diagrams for NPTEnt working note
+%
+% STRICT SEMANTIC COLOR CONTRACT (one meaning per color across EVERY diagram):
+%   mpoblue   (#5F7E99): local / separable channels and operations
+%                        (E_A, E_B, extremal projectors, rank-2 filters, LOCC, Lambda)
+%   mpored    (#A8625B): NPT / antisymmetric negativity
+%                        (rho^{T_A} not>= 0, tr(Pi rho)=-1/p<0, A_6/15, NPT tag)
+%   tncert    (#4F7F74): single-copy Choi witness J_S and certified undistillability
+%                        (J_S, V_match blocks, seed kernel Delta^7, cap (1+sqrt2)/4,
+%                         certified bound-entangled intervals & states rho_3..rho_6)
+%   tnexclude (#B08A4A): distillability
+%                        (1-distillable region beta>d/2-1, distillation target F->1)
+%   grays              : neutral physical structure (states, seeds, wires, particles,
+%                        PPT/separable/mixed/symmetric outcomes, open gap, zero blocks)
+
+\definecolor{mpored}{HTML}{A8625B}
+\definecolor{mpoblue}{HTML}{5F7E99}
+\definecolor{tncert}{HTML}{4F7F74}
+\definecolor{tnexclude}{HTML}{B08A4A}
+
+\tikzset{
+  npt flow/.style={-{Latex[length=1.25mm,width=0.95mm]},line width=.45pt,black!60},
+  npt red flow/.style={-{Latex[length=1.25mm,width=0.95mm]},line width=.5pt,mpored},
+  npt excl flow/.style={-{Latex[length=1.25mm,width=0.95mm]},line width=.5pt,tnexclude!90!black},
+  % Minimal 0.4pt frames reserved strictly for quantum channels / operations
+  npt ch/.style={draw=mpoblue!85!black,fill=mpoblue!9,rounded corners=1pt,line width=.4pt,
+    font=\scriptsize,align=center,inner xsep=3pt,inner ysep=2pt},
+  npt wire/.style={line width=.45pt,black!65},
+  npt auxwire/.style={line width=.9pt,black!72},
+  npt brace/.style={decorate,decoration={brace,amplitude=2.8pt},line width=.38pt,black!55},
+  npt mbrace/.style={decorate,decoration={brace,amplitude=2.8pt,mirror},line width=.38pt,black!55},
+}
+
+% Column-wide inline diagram block (respects indentation inside enumerate).
+\makeatletter
+\newenvironment{proofdiagram}
+  {\par\smallskip\noindent\begin{minipage}{\dimexpr\columnwidth-\@totalleftmargin\relax}\centering}
+  {\end{minipage}\par\smallskip\@endpetrue}
+\makeatother
+
+% -------------------------------------------------------------------------
+% FIG. 1: Tufte-clean update of DCLB (2000) Fig. 1 Werner beta axis
+% -------------------------------------------------------------------------
+\newcommand{\wernerphasediagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Direct data segments along the beta axis
+  \draw[black!25,line width=2.4pt] (0.20,0) -- (2.82,0);
+  \draw[tncert,line width=2.8pt] (2.82,0) -- (4.12,0);
+  \draw[black!35,densely dotted,line width=0.95pt] (4.12,0) -- (5.78,0);
+  \draw[tnexclude!80,line width=2.4pt] (5.78,0) -- (7.55,0);
+  % Subtle hairline tick marking DCLB shrinking 4^{-N} near 0^+
+  \draw[black!65,line width=1.2pt] (2.92,-0.09) -- (2.92,0.09);
+  % Minimal hair-ticks
+  \foreach \x in {0.20,2.82,4.12,5.78,7.55}{
+    \draw[black!75,line width=.45pt] (\x,-0.12) -- (\x,0.12);}
+  \node[anchor=west,font=\footnotesize] at (7.64,0) {$\beta$};
+  % Direct tick labels above
+  \node[anchor=south] at (0.20,0.14) {$-(d{+}1)$};
+  \node[anchor=south] at (2.82,0.14) {$0$};
+  \node[anchor=south,text=tncert!90!black] at (4.12,0.14) {$\beta_d$};
+  \node[anchor=south] at (5.78,0.14) {$\tfrac{d}{2}{-}1$};
+  \node[anchor=south] at (7.55,0.14) {$d{-}1$};
+  % Subtle top range brackets (homage to DCLB Fig. 1)
+  \draw[npt brace] (0.20,0.58) -- (2.78,0.58)
+    node[midway,above=3.5pt,font=\footnotesize,text=black!75] {$\rho_\beta^{T_A}\ge 0$};
+  \draw[npt brace,draw=mpored!80] (2.86,0.58) -- (7.55,0.58)
+    node[midway,above=3.5pt,font=\footnotesize,text=mpored!90!black] {$\rho_\beta^{T_A}\not\ge 0$ (NPT)};
+  % Direct borderless labels below each regime
+  \node[anchor=north,text=black!65] at (1.51,-0.18) {separable (PPT)};
+  \node[anchor=north,font=\scriptsize\itshape,text=black!50] at (4.95,-0.18) {open};
+  \node[anchor=north,text=tnexclude!85!black] at (6.67,-0.18) {$1$-distillable};
+  % Minimal leader to certified interval (borderless typography)
+  \draw[tncert!85!black,line width=.45pt] (3.47,-0.11) -- (3.47,-0.56);
+  \node[anchor=north,align=center,text=tncert!90!black] at (3.47,-0.56)
+    {\textbf{NPT bound entangled}, all $d\ge 3$ (this work)};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 2: Ancilla-assisted preparation + single-copy Choi witness
+% -------------------------------------------------------------------------
+\newcommand{\auxprepdiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Left: neutral state wires (thick=unrestricted auxiliary, thin=physical C^d);
+  % ONLY local channels E_A, E_B carry mpoblue.
+  \draw[npt auxwire] (0.92,0.48) .. controls (0.28,0.48) and (0.28,-0.48) .. (0.92,-0.48);
+  \node[anchor=east,font=\scriptsize] at (0.36,0) {$\ket{\psi}$};
+  \draw[npt auxwire] (0.92,0.48) -- (2.06,0.48)
+    node[midway,above=1pt,text=black!75] {$\cH_{A'}$};
+  \draw[npt auxwire] (0.92,-0.48) -- (2.06,-0.48)
+    node[midway,below=1pt,text=black!75] {$\cH_{B'}$};
+  \node[font=\tiny\itshape,text=black!55] at (1.49,0) {arbitrary dim.};
+  % Local CP channels (mpoblue)
+  \node[npt ch,minimum width=0.68cm,minimum height=0.42cm] (EA) at (2.40,0.48) {$\cE_A$};
+  \node[npt ch,minimum width=0.68cm,minimum height=0.42cm] (EB) at (2.40,-0.48) {$\cE_B$};
+  % Physical output wires -> rho
+  \draw[npt wire] (EA.east) -- (3.32,0.48) node[midway,above=1pt] {$\C^d$};
+  \draw[npt wire] (EB.east) -- (3.32,-0.48) node[midway,below=1pt] {$\C^d$};
+  \draw[npt brace] (3.40,0.56) -- (3.40,-0.56) node[midway,right=3pt,font=\footnotesize] {$\rho$};
+  % Right: single-copy witness J_S and certified cap (tncert throughout)
+  \draw[tncert,line width=1.1pt] (4.38,-0.74) -- (4.38,0.68);
+  \node[anchor=west,align=left,inner sep=0pt] at (4.54,-0.03) {%
+    {\color{tncert!90!black}\textbf{witness $J_\cS$}} on $(A'B',AB)$\\[2pt]
+    $-J_\cE \le J_\cS \le J_\cE,\;\; J_\cS^{T_{A'B'}}\!\ge 0$\\[1.5pt]
+    $(J_\cE-J_\cS)(\ket{\psi^\ast}\!\otimes\!\openone)=0$\\[2.5pt]
+    {\color{tncert!90!black}$\Longrightarrow\; F(\Phi)\le\frac{1+\sqrt{2}}{4}\ \forall N$}};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 3: m x K-copy filter + 2-qubit LOCC recurrence contradiction
+% -------------------------------------------------------------------------
+\newcommand{\distillcontradictiondiagram}{%
+\begin{tikzpicture}[x=0.90cm,y=0.96cm,font=\scriptsize]
+  % Left: neutral input states rho^{\otimes K}
+  \node[inner sep=1.5pt] (R1) at (1.02,0.52) {$\rho^{\otimes K}$};
+  \node at (1.02,0.02) {$\vdots$};
+  \node[inner sep=1.5pt] (Rm) at (1.02,-0.50) {$\rho^{\otimes K}$};
+  \draw[npt mbrace] (0.58,0.68) -- (0.58,-0.66)
+    node[midway,left=2pt,font=\scriptsize,text=black!65] {$m$};
+  % Separable operations (ALL mpoblue: filters, 2-qubit LOCC, and composite Lambda)
+  \node[npt ch,minimum height=0.42cm] (F1) at (2.28,0.52) {rank-$2$};
+  \node at (2.28,0.02) {$\vdots$};
+  \node[npt ch,minimum height=0.42cm] (Fm) at (2.28,-0.50) {rank-$2$};
+  \draw[npt flow] (R1.east) -- (F1.west);
+  \draw[npt flow] (Rm.east) -- (Fm.west);
+  \node[npt ch,minimum height=1.42cm] (Rec) at (4.18,0.01)
+    {2-qubit\\LOCC\\{\tiny\cite{Bennett1996,Horodecki1997}}};
+  \draw[npt flow] (F1.east) -- (Rec.west |- F1.east) node[midway,above=1pt] {$\tau$};
+  \draw[npt flow] (Fm.east) -- (Rec.west |- Fm.east) node[midway,below=1pt] {$\tau$};
+  \node at (3.22,0.02) {$\vdots$};
+  % Composite separable operation Lambda enclosure (mpoblue = operation!)
+  \draw[mpoblue!85!black,densely dashed,rounded corners=2pt,line width=.5pt]
+    (1.66,-0.88) rectangle (4.94,0.92);
+  \node[anchor=south,text=mpoblue!90!black,font=\scriptsize,inner sep=1.5pt]
+    at (3.30,0.94) {single $mK$-copy separable $\Lambda$};
+  % Output: distillability (tnexclude) contradicts certified cap (tncert)
+  \draw[npt excl flow] (Rec.east) -- (5.42,0.01);
+  \node[anchor=west,align=left,inner sep=0pt] at (5.54,0.01) {%
+    {\color{tnexclude!90!black}$F(\Phi)\to 1$}\\[1.5pt]
+    {\color{black!70}$\not\le$}\,{\color{tncert!90!black}$\frac{1+\sqrt{2}}{4}$}\\
+    {\color{black!55}\tiny contradicts~\eqref{eq:hetero-cap}}};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 4: Bosonic Sym^p(C^d) channel construction (d=4,5)
+% -------------------------------------------------------------------------
+\newcommand{\bosonicdiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Neutral entangled p-boson seed and bare particle registers
+  \draw[npt auxwire] (0.58,0.68) .. controls (0.08,0.68) and (0.08,-0.68) .. (0.58,-0.68);
+  \node[anchor=east,inner sep=1.5pt] at (0.16,0) {$\ket{\Phi_r}$};
+  \draw[black!35,line width=.4pt] (0.58,0.68) -- (1.32,0.68);
+  \foreach \x in {0.66,0.86,1.24}{\fill[black!75] (\x,0.68) circle (0.046);}
+  \node[font=\tiny] at (1.05,0.68) {$\cdots$};
+  \node[above=2pt,font=\scriptsize] at (0.95,0.72) {$\Sym^p(\C^d)$};
+  \draw[black!35,line width=.4pt] (0.58,-0.68) -- (1.32,-0.68);
+  \foreach \x in {0.66,0.86,1.24}{\draw[black!75,fill=white,line width=.5pt] (\x,-0.68) circle (0.046);}
+  \node[font=\tiny] at (1.05,-0.68) {$\cdots$};
+  \node[below=2pt,font=\scriptsize] at (0.95,-0.72) {$\overline{\Sym^p(\C^d)}$};
+  % All four extremal channel projectors uniformly styled as channels (mpoblue)
+  \node[npt ch,minimum width=1.82cm] (A1) at (3.24,1.04)
+    {$P_{\mathrm{sym}}$ ($\to\!\Sym^{p+1}$)};
+  \node[npt ch,minimum width=1.82cm] (A0) at (3.24,0.34)
+    {$\openone{-}P_{\mathrm{sym}}$ (orth.)};
+  \node[npt ch,minimum width=1.82cm] (B0) at (3.24,-0.34)
+    {$P_{\mathrm{con}}$ (drop $1$)};
+  \node[npt ch,minimum width=1.82cm] (B1) at (3.24,-1.04)
+    {$\openone{-}P_{\mathrm{con}}$ (orth.)};
+  % Neutral branching wires with weights
+  \draw[npt flow] (1.32,0.68) -- (1.64,0.68) |- (A1.west)
+    node[pos=0.73,above=1pt,font=\tiny,text=black!65] {$1{-}x$};
+  \draw[npt flow] (1.64,0.68) |- (A0.west)
+    node[pos=0.73,below=1pt,font=\tiny,text=black!65] {$x$};
+  \draw[npt flow] (1.32,-0.68) -- (1.64,-0.68) |- (B0.west)
+    node[pos=0.73,above=1pt,font=\tiny,text=black!65] {$y$};
+  \draw[npt flow] (1.64,-0.68) |- (B1.west)
+    node[pos=0.73,below=1pt,font=\tiny,text=black!65] {$1{-}y$};
+  % Right: symmetric outcome (neutral gray) vs. NPT outcome (mpored); certified states (tncert)
+  \draw[npt flow] (A1.east) -- (4.58,1.04) -- (4.58,0.80) -- (4.94,0.80);
+  \node[anchor=west,align=left,text=black!70,inner sep=0pt] at (5.02,0.80)
+    {$(1{-}x)y\colon\ \tr(\Pi_d\rho)=+1$\\[-1pt]{\tiny symmetric}};
+  \draw[npt red flow] (A0.east) -- (4.58,0.34) -- (4.58,0.06) -- (4.94,0.06);
+  \draw[npt red flow] (B0.east) -- (4.58,-0.34) -- (4.58,-0.12) -- (4.94,-0.12);
+  \node[anchor=west,align=left,text=mpored!90!black,inner sep=0pt] at (5.02,-0.03)
+    {$x\,y\colon\ \tr(\Pi_d\rho)=-\tfrac{1}{p}<0$\\[-1pt]{\tiny antisymmetric (NPT)}};
+  \node[anchor=west,text=tncert!90!black,font=\scriptsize,inner sep=0pt] at (5.02,-0.92)
+    {$d{=}5\,(p{=}2),\; d{=}4\,(p{=}7)$};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 5: Fermionic d=6 Slater determinant + identical channels
+% -------------------------------------------------------------------------
+\newcommand{\fermionicdiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Neutral 6-fermion Slater determinant and fermion wires
+  \draw[black!72,line width=.9pt] (0.98,-0.66) -- (0.98,0.66);
+  \node[anchor=east,align=right,inner sep=2.5pt,text=black!75] at (0.95,0)
+    {Slater\\det.\\$\bigwedge^6(\C^6)$};
+  \foreach \y in {0.58,0.44,0.30}{
+    \fill[black!72] (0.98,\y) circle (0.040);
+    \draw[npt wire] (0.98,\y) -- (2.28,\y);}
+  \foreach \y in {-0.30,-0.44,-0.58}{
+    \fill[black!72] (0.98,\y) circle (0.040);
+    \draw[npt wire] (0.98,\y) -- (2.28,\y);}
+  \node[font=\tiny,text=black!60] at (1.62,0.75) {$\bigwedge^3(\C^6)$};
+  \node[font=\tiny,text=black!60] at (1.62,-0.75) {$\bigwedge^3(\C^6)$};
+  % Identical local channels (mpoblue)
+  \node[npt ch,minimum width=1.82cm,minimum height=0.56cm] (CA) at (3.20,0.44)
+    {$\cE_A$: keep $1$ ($t$)\\[-1pt]{\tiny else $\openone/6$ ($1{-}t$)}};
+  \node[npt ch,minimum width=1.82cm,minimum height=0.56cm] (CB) at (3.20,-0.44)
+    {$\cE_B=\cE_A$\\[-1pt]{\tiny identical channel}};
+  % 2 traced-out stubs + 1 kept fermion wire (neutral wires)
+  \foreach \y in {0.58,0.30}{
+    \draw[black!45,line width=.4pt] (CA.east |- 0,\y) -- (4.36,\y);
+    \draw[black!55,line width=.55pt] (4.36,{\y-0.05}) -- (4.36,{\y+0.05});}
+  \draw[npt flow] (CA.east) -- (5.08,0.44) node[midway,above=1pt,text=black!75] {$\C^6$};
+  \foreach \y in {-0.30,-0.58}{
+    \draw[black!45,line width=.4pt] (CB.east |- 0,\y) -- (4.36,\y);
+    \draw[black!55,line width=.55pt] (4.36,{\y-0.05}) -- (4.36,{\y+0.05});}
+  \draw[npt flow] (CB.east) -- (5.08,-0.44) node[midway,below=1pt,text=black!75] {$\C^6$};
+  % Right: antisymmetric NPT term (mpored), mixed term (gray), certified state (tncert)
+  \draw[npt brace] (5.16,0.58) -- (5.16,-0.58);
+  \node[anchor=west,align=left,inner sep=0pt] at (5.34,0) {%
+    {\color{mpored!90!black}$t^2\colon A_6/15$} {\tiny (both keep)}\\[2.5pt]
+    {\color{black!60}$1{-}t^2\colon \openone/36$}\\[3pt]
+    {\color{tncert!90!black}$\rho_6$ ($t{=}\tfrac{5}{13},\,\beta{=}\tfrac{1}{29}$)}};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 6: d=3 two-branch qubit-flag coherence + 4x4 flag blocks of J_S
+% -------------------------------------------------------------------------
+\newcommand{\qutritflagdiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Left: neutral input branches, mpoblue local channels, tncert witness coherence & rho_3
+  \node[inner sep=1.5pt,text=black!80] (B1) at (1.18,0.52) {$\ket{\Phi_r}\ket{1,1}$};
+  \node[inner sep=1.5pt,text=black!80] (B2) at (1.18,-0.52) {$\ket{\Phi_r}\ket{2,2}$};
+  % Witness coherence arc between matched branches (tncert = witness J_S!)
+  \draw[{Latex[length=1.15mm]}-{Latex[length=1.15mm]},tncert,densely dashed,line width=.65pt]
+    (0.56,0.44) .. controls (0.10,0.20) and (0.10,-0.20) .. (0.56,-0.44);
+  \node[font=\tiny,text=tncert!90!black,align=center] at (1.18,0)
+    {$(J_\cS)_{11,22}\neq 0$};
+  % Both diagonal branch channels styled uniformly as local channels (mpoblue)
+  \node[npt ch,minimum width=1.18cm] (C1) at (2.74,0.52) {$\cE^{(1)}\,(x_1\!\approx\!0)$};
+  \node[npt ch,minimum width=1.18cm] (C2) at (2.74,-0.52) {$\cE^{(2)}\,(x_2\!\approx\!1)$};
+  \node[below=0.5pt,font=\tiny,text=mpored!90!black] at (C2.south) {NPT branch};
+  \draw[npt flow] (B1.east) -- (C1.west);
+  \draw[npt flow] (B2.east) -- (C2.west);
+  % Certified output mixture rho_3 (tncert)
+  \node[anchor=west,align=center,text=tncert!90!black,inner sep=1pt] (R3) at (3.88,0)
+    {$\rho_3$\\[-2pt]{\tiny $p{=}54$}};
+  \draw[npt flow] (C1.east) -- (3.56,0.52) -- (R3.west |- 0,0.08);
+  \draw[npt red flow] (C2.east) -- (3.56,-0.52) -- (R3.west |- 0,-0.08);
+  % Right: 4x4 flag-block matrix of witness J_S (tncert = witness, white = 0)
+  \begin{scope}[shift={(5.48,-0.68)}]
+    \def\s{0.38}
+    \fill[tncert!16] (0,3*\s) rectangle (\s,4*\s);
+    \fill[tncert!16] (\s,2*\s) rectangle (2*\s,3*\s);
+    \fill[tncert!52] (\s,3*\s) rectangle (2*\s,4*\s);
+    \fill[tncert!52] (0,2*\s) rectangle (\s,3*\s);
+    \draw[black!22,line width=.25pt,step=\s] (0,0) grid (4*\s,4*\s);
+    \draw[black!70,line width=.45pt] (0,0) rectangle (4*\s,4*\s);
+    \draw[black!60,line width=.4pt] (2*\s,0) -- (2*\s,4*\s) (0,2*\s) -- (4*\s,2*\s);
+    \node[font=\tiny] at (0.5*\s,3.5*\s) {$11$};
+    \node[font=\tiny] at (1.5*\s,2.5*\s) {$22$};
+    \node[font=\tiny,text=white] at (1.5*\s,3.5*\s) {$\neq\!0$};
+    \node[font=\tiny,text=white] at (0.5*\s,2.5*\s) {$\neq\!0$};
+    \node[font=\scriptsize,text=black!38] at (3*\s,1*\s) {$0$};
+    \node[font=\scriptsize,text=black!38] at (3*\s,3*\s) {$0$};
+    \node[font=\scriptsize,text=black!38] at (1*\s,1*\s) {$0$};
+    \foreach \lbl/\idx in {11/0,22/1,12/2,21/3}{
+      \node[anchor=east,font=\tiny,text=black!65,inner sep=1.5pt] at (0,{3.5*\s-\idx*\s}) {$\lbl$};
+      \node[anchor=south,font=\tiny,text=black!65,inner sep=1.5pt] at ({\idx*\s+0.5*\s},4*\s) {$\lbl$};}
+    \node[anchor=north,font=\tiny,align=center,text=black!70] at (2*\s,-0.08)
+      {$T_{A'B'}$ preserves $V_{\mathrm{match}}$\\[1pt]and swaps $(11,22)\!\leftrightarrow\!(22,11)$};
+  \end{scope}
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 7 (Appendix B): Bargmann-Fock 4-register pair graph (d=4, p=7)
+% -------------------------------------------------------------------------
+\newcommand{\bargmannfockdiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Four neutral mode vertices
+  \foreach \id/\x/\y/\pos/\lbl in {
+    Z0/0.92/0.55/above/{$z_0\;(A',7)$},
+    Z1/0.92/-0.55/below/{$z_1\;(B',7)$},
+    Z2/2.96/0.55/above/{$z_2\;(A,1)$},
+    Z3/2.96/-0.55/below/{$z_3\;(B,1)$}}{
+    \fill[black!72] (\x,\y) circle (0.052);
+    \node[\pos=2.5pt,inner sep=1pt] (\id) at (\x,\y) {\lbl};}
+  % Seed-kernel coupling (tncert = witness kernel condition); other harmonic pairs (gray)
+  \draw[{Latex[length=1.15mm]}-{Latex[length=1.15mm]},tncert,line width=.75pt]
+    (0.92,0.46) -- (0.92,-0.46)
+    node[midway,left=2pt,text=tncert!90!black] {$q_0,\Delta_{1,0}$};
+  \draw[{Latex[length=1.15mm]}-{Latex[length=1.15mm]},black!55,line width=.48pt]
+    (1.00,-0.50) -- (2.88,0.50)
+    node[midway,above=1pt,sloped,font=\tiny,text=black!65] {$q_2,\Delta_{1,2}$};
+  \draw[{Latex[length=1.15mm]}-{Latex[length=1.15mm]},black!55,line width=.48pt]
+    (1.01,-0.55) -- (2.87,-0.55)
+    node[midway,above=1pt,font=\tiny,text=black!65] {$q_3,\Delta_{1,3}$};
+  % Right: borderless witness kernel relation (tncert)
+  \node[anchor=west,align=left,inner sep=0pt] at (3.78,0) {%
+    $\cH_{\mathrm{harm}}=\bigcap_{t\ne 1}\ker\Delta_{1,t}\;\perp\;\cI_{\mathrm{tr}}$\\[3pt]
+    {\color{tncert!90!black}seed $\ket{\Phi_{120}}\!\sim\!q_0^7/7!$:}\\[1.5pt]
+    {\color{tncert!90!black}$(\mathrm{id}\otimes\Delta_{1,0}^7)P_{J_\cE-J_\cS}=0$}};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 8 (Main Text, d=3): SU(3) pair-contraction -> <= 8x8 witness blocks
+% -------------------------------------------------------------------------
+\newcommand{\suthreeblockdiagram}{%
+\begin{tikzpicture}[x=0.96cm,y=1cm,font=\scriptsize]
+  % Stage 1: p bosons x p antibosons -> contract p-k pairs
+  \node[align=center,inner sep=1pt] (S0) at (0.86,0.22) {%
+    $\Sym^p\otimes\overline{\Sym^p}$};
+  \foreach \x in {0.42,0.68,1.22}{
+    \fill[black!75] (\x,-0.24) circle (0.040);
+    \draw[black!75,fill=white,line width=.45pt] (\x,-0.54) circle (0.040);}
+  \draw[black!55,line width=.4pt] (0.42,-0.28) -- (0.42,-0.50) (0.68,-0.28) -- (0.68,-0.50);
+  \node[font=\tiny] at (0.95,-0.39) {$\cdots$};
+  \node[font=\tiny,text=black!55] at (0.86,-0.76) {contract $p{-}k$ pairs};
+  % Arrow 1 -> Stage 2: multiplicity-free U_k ladder
+  \draw[npt flow] (1.78,0.14) -- (2.52,0.14)
+    node[midway,above=1.5pt,font=\tiny,text=black!65] {$C^\dagger C$};
+  \node[align=center,inner sep=1pt] (S1) at (3.26,0.22) {%
+    $\bigoplus_{k=0}^p U_k$\\[-1pt]
+    {\tiny mult.\ $=1$}};
+  % Clean spectrum line of U_k multiplets
+  \draw[black!35,line width=.4pt] (2.64,-0.40) -- (3.88,-0.40);
+  \foreach \x/\lbl in {2.74/0,3.06/1,3.78/p}{
+    \fill[black!72] (\x,-0.40) circle (0.038);
+    \node[below=1.5pt,font=\tiny,text=black!65] at (\x,-0.40) {$\lbl$};}
+  \node[font=\tiny,text=black!55] at (3.42,-0.40) {$\cdots$};
+  % Arrow 2 -> Stage 3: tensor with physical qutrits C^3 x C^3
+  \draw[npt flow] (3.96,0.14) -- (4.88,0.14)
+    node[midway,above=1.5pt,font=\tiny,text=black!65] {$\otimes\,\C^3\!\otimes\!\C^3$};
+  \node[align=center,inner sep=1pt] (S2) at (5.52,0.14) {%
+    $3p{+}1$\\[-1pt]irreps\\[1pt]
+    {\tiny mult.\ $\le 4$}};
+  % Arrow 3 -> Stage 4: tensor with 2 matched flags -> block-diagonal J_S (tncert)
+  \draw[npt flow] (6.04,0.14) -- (6.94,0.14)
+    node[midway,above=1.5pt,font=\tiny,text=tncert!90!black] {$\otimes\,V_{\mathrm{match}}$}
+    node[midway,below=1.5pt,font=\tiny,text=black!55] {($\dim 2$)};
+  % Tiny crisp block-diagonal witness J_S (tncert = witness!)
+  \begin{scope}[shift={(7.06,-0.38)}]
+    \draw[black!45,line width=.4pt] (0,0) rectangle (1.02,1.02);
+    \fill[tncert!50] (0.06,0.78) rectangle (0.24,0.96);
+    \fill[tncert!50] (0.26,0.56) rectangle (0.46,0.76);
+    \fill[tncert!50] (0.48,0.34) rectangle (0.68,0.54);
+    \node[font=\tiny,text=tncert!90!black] at (0.82,0.20) {$\ddots$};
+    \node[anchor=north,font=\tiny,align=center,text=tncert!90!black] at (0.51,-0.05)
+      {blocks of $J_\cS$\\[-1pt]order $\le 8$};
+  \end{scope}
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 9 (Appendix A): 5-step logical backbone of the general bound
+% -------------------------------------------------------------------------
+\newcommand{\proofchaindiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Row 1: generous gaps between nodes
+  \node[align=center,text=tncert!90!black,inner sep=1.5pt] (P1) at (0.86,0.50)
+    {$J_\cS$ witness\\[-1pt]{\tiny Eq.~\eqref{eq:general-cert}}};
+  \node[align=center,text=mpoblue!90!black,inner sep=1.5pt] (P2) at (3.92,0.50)
+    {$\cK{=}\cE_{\mathrm{tot}}{-}\cS_{\mathrm{tot}}\ge 0$\\[-1pt]{\tiny CP, kills $\ket{\psi_{\mathrm{tot}}}$}};
+  \node[align=center,text=black!80,inner sep=1.5pt] (P3) at (7.12,0.50)
+    {$\Omega_{v,w}\ge 0$\\[-1pt]{\tiny Eq.~\eqref{eq:omega}}};
+  \draw[npt flow] (P1.east) -- (P2.west)
+    node[midway,above=1.5pt,font=\tiny,text=black!60] {odd $m(\eta)$};
+  \draw[npt flow] (P2.east) -- (P3.west)
+    node[midway,above=1.5pt,font=\tiny,text=black!60] {$\cS_{\mathrm{tot}}\!\circ\!T$};
+  % Row 2: generous clearance from Eq. (28)
+  \node[align=center,text=black!80,inner sep=1.5pt] (P4) at (4.52,-0.58)
+    {$\kappa^4 \le p_{00}p_{01}p_{10}p_{11}$\\[-1pt]{\tiny Eq.~\eqref{eq:four-corner}}};
+  \node[align=center,text=tncert!90!black,inner sep=1.5pt] (P5) at (1.35,-0.58)
+    {$F(\Phi)\le\frac{1+\sqrt{2}}{4}$\\[-1pt]{\tiny Eq.~\eqref{eq:hetero-cap}, $\forall\Lambda\in\overline{\mathrm{SEP}}$}};
+  \draw[npt flow] (P3.south) |- (P4.east)
+    node[pos=0.72,below=2pt,font=\tiny,text=black!60] {split $\psi{=}v{+}w$, $t$-copies};
+  \draw[npt flow] (P4.west) -- (P5.east)
+    node[midway,above=1.5pt,font=\tiny,text=black!60] {AM--GM};
+\end{tikzpicture}}
+
+% -------------------------------------------------------------------------
+% Diagram 10 (Appendix B): One-sided U(3) reduction holding E_A fixed
+% -------------------------------------------------------------------------
+\newcommand{\onesidedreductiondiagram}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % Alice wire (top): held strictly fixed!
+  \draw[npt auxwire] (0.72,0.52) .. controls (0.18,0.52) and (0.18,-0.52) .. (0.72,-0.52);
+  \node[anchor=east,inner sep=1.5pt] at (0.24,0) {$\ket{\Phi_r}$};
+  \draw[npt auxwire] (0.72,0.52) -- (2.10,0.52) node[midway,above=1pt] {$\cH_{A'}$};
+  \node[npt ch,inner xsep=3pt] (EA) at (2.64,0.52) {$\cE_A$ {\tiny(fixed)}};
+  \draw[npt wire] (EA.east) -- (6.16,0.52) node[midway,above=1pt,font=\tiny,text=black!60] {untouched};
+  % Bob wire (bottom): absorb S -> arbitrary E_B -> NPT filter K^* -> U(3) Haar twirl
+  \draw[npt auxwire] (0.72,-0.52) -- (1.28,-0.52);
+  \node[npt ch,inner xsep=2.2pt] (S) at (1.52,-0.52) {$S$};
+  \draw[npt wire] (S.east) -- (2.10,-0.52);
+  \node[npt ch,inner xsep=3pt] (EB) at (2.64,-0.52) {$\cE_B$ {\tiny(arb.)}};
+  \draw[npt wire] (EB.east) -- (3.62,-0.52);
+  \node[npt ch,inner xsep=2.2pt] (K) at (3.92,-0.52) {$K^\ast$};
+  \node[below=1.5pt,font=\tiny,text=mpored!90!black] at (K.south) {$\tr(\Pi_3\hat\rho)<0$};
+  \node[npt ch,inner xsep=2.6pt] (Tw) at (5.38,-0.52) {$\int_{U(3)}\!d\mu_U$};
+  \draw[npt flow] (K.east) -- (Tw.west);
+  \draw[npt wire] (Tw.east) -- (6.16,-0.52);
+  % Output brace -> U(3) Werner certificate
+  \draw[npt brace] (6.24,0.60) -- (6.24,-0.60);
+  \node[anchor=west,align=left,inner sep=0pt] at (6.40,0) {%
+    $U(3)$-inv.\\[-1pt]{\color{mpored!90!black}NPT Werner}\\[-1pt]on $\ket{\Phi_r}$};
+\end{tikzpicture}}
