@@ -1,8 +1,8 @@
 \chapter{Bound entanglement with negative partial transpose}
 
-A central open problem in quantum entanglement theory is whether every bipartite state with negative partial transpose (NPT) can be distilled into maximally entangled pairs by local operations and classical communication (LOCC), or whether NPT bound entangled states exist. Following~\cite{Faisal2026}, we develop a general single-copy operator certificate bounding all-copy two-qubit Bell overlap under separable operations, and apply it to the two-qudit Werner state $\rho = (23I - 3F)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$.
+A central open problem in quantum entanglement theory is whether every bipartite state with negative partial transpose (NPT) can be distilled into maximally entangled pairs by local operations and classical communication (LOCC), or whether NPT bound entangled states exist. Following~\cite{Faisal2026}, we develop a general single-copy operator certificate bounding all-copy two-qubit Bell overlap under separable operations, apply it first to the two-qudit Werner state $\rho = (23I - 3F)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$, and then construct an auxiliary seventh-symmetric-power preparation and eight-layer harmonic Choi certificate establishing finite-copy undistillability for the four-dimensional NPT Werner state $\rho_4 = (399I - 100F)/5984$ on $\mathbb{C}^4\otimes\mathbb{C}^4$ and, via coordinate embedding, for every local dimension $d\ge 4$.
 
-All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificate for $\rho$, the uniform canonical Bell-overlap cap, finite-copy undistillability, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}(\rho)=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, one-way Bell hashing establishing positive-rate equivalence~\cite{Bennett1996MixedState}, and the resulting unconditional nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$~\cite{Shor2001Nonadditivity} are proved below.
+All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificates for $\rho$ on $\mathbb{C}^8\otimes\mathbb{C}^8$ and $\rho_4$ on $\mathbb{C}^4\otimes\mathbb{C}^4$, the arbitrary-filter trace-norm coherence bound, the uniform canonical Bell-overlap cap, finite-copy undistillability for $\rho$, $\rho_4$, and all $d\ge 4$, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}(\rho)=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, one-way Bell hashing establishing positive-rate equivalence~\cite{Bennett1996MixedState}, and the resulting unconditional nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$~\cite{Shor2001Nonadditivity} are proved below.
 
 \section{Symmetric order intervals and reverse-block positivity}
 
@@ -467,6 +467,22 @@ For every $n\ge 0$ and all $\ket{a_0},\ket{a_1},\ket{b_0},\ket{b_1}\in(\mathbb{C
 Specialize Lemma~\ref{lem:coherence-general} to $\rho = (37\cdot 1448)^{-1}\mathcal{C}(\ketbra{u}{u})$ via Lemmas~\ref{lem:maps}, \ref{lem:certificate}, and~\ref{lem:choi-cert}.
 \end{proof}
 
+\begin{lemma}[Arbitrary-filter trace-norm coherence bound]
+\label{lem:psd-coherence}
+\lean{QuantumInfo.psdFilter_traceNorm_coherence_le, NPTEnt.traceNorm_coherence_le}
+\leanok
+\uses{lem:maps,lem:certificate,lem:reverse}
+For every $N\ge 0$ and arbitrary positive semidefinite local filters $X_0, X_1, Y_0, Y_1 \in \mathcal{L}((\mathbb{C}^8)^{\otimes N})$ (with no rank or invertibility restriction),
+\[
+  \Big\|\sqrt{X_0\otimes Y_0}\,\rho^{\otimes N}\sqrt{X_1\otimes Y_1}\Big\|_1
+  \le \Big(\prod_{a,b\in\{0,1\}} \operatorname{Re}\Tr\!\big((X_a\otimes Y_b)\rho^{\otimes N}\big)\Big)^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+\leanok
+Because $\sqrt{X_a\otimes Y_b} = \sqrt{X_a}\otimes\sqrt{Y_b}$ for positive semidefinite $X_a,Y_b$, expressing the trace norm as $\sup_{U\text{ unitary}} \operatorname{Re}\Tr(U^\dagger(\sqrt{X_0}\otimes\sqrt{Y_0})\rho^{\otimes N}(\sqrt{X_1}\otimes\sqrt{Y_1}))$ and applying the matrix-factor version of the reverse-block positivity criterion from Lemma~\ref{lem:reverse} to the Kraus lifts of $\sqrt{X_a}$ and $\sqrt{Y_b}$ yields the fourth-power inequality, whose fourth root gives the stated bound.
+\end{proof}
+
 \begin{theorem}[Uniform canonical Bell-overlap cap]
 \label{thm:cap}
 \lean{NPTEnt.Main.bellOverlap_separableOperation_le, NPTEnt.Main.bellOverlap_normalized_separableOperation_le, NPTEnt.Main.hasUniformBellOverlapCap_rho}
@@ -552,3 +568,148 @@ For every protocol class $\mathcal{P}$ satisfying $\mathrm{LOCC}_{\mathbb{N}} \s
 \leanok
 Instantiate Theorem~\ref{thm:sst-general} at the finite-copy undistillable NPT Werner state $\rho = (23I-3F)/1448$ from Theorem~\ref{thm:bound}.
 \end{proof}
+
+\section{A four-dimensional NPT undistillable Werner state}
+
+Replacing the defining input space by the seventh symmetric power $\operatorname{Sym}^7(\mathbb{C}^4)\cong\mathbb{C}^{120}$ yields an explicit four-dimensional NPT Werner state certified by the same single-copy Choi mechanism. On $\mathbb{C}^4\otimes\mathbb{C}^4$ with computational basis $\ket{i,j}$ ($0\le i,j\le 3$), swap operator $F\ket{i,j}=\ket{j,i}$, and $\ket{u_4}=\sum_{i=0}^{3}\ket{i,i}$, define
+\[
+  \rho_4 = \frac{399I - 100F}{5984}.
+\]
+
+\begin{lemma}[Four-dimensional Werner state and NPT witness]
+\label{lem:four-state}
+\lean{NPTEnt.LowerWerner.four, NPTEnt.LowerWerner.four_density, NPTEnt.LowerWerner.four_eigen, NPTEnt.LowerWerner.four_npt}
+\leanok
+The operator $\rho_4$ is a density matrix with $\rho_4^{\Gamma}\ket{u_4} = -\ket{u_4}/5984$, and is therefore NPT.
+\end{lemma}
+\begin{proof}
+\leanok
+Since $399I - 100F = 299I + 100(I - F)\succeq 0$ and $\Tr(399I - 100F) = 399\cdot 16 - 100\cdot 4 = 5984$, $\rho_4$ is positive semidefinite of trace one. From $F^{\Gamma} = \ketbra{u_4}{u_4}$ and $\braket{u_4}{u_4} = 4$ we obtain $\rho_4^{\Gamma}\ket{u_4} = (399 - 400)\ket{u_4}/5984 = -\ket{u_4}/5984$, so $\bra{u_4}\rho_4^{\Gamma}\ket{u_4} = -4/5984 < 0$, and left--right partial-transpose equivalence rules out $\rho_4$ being PPT.
+\end{proof}
+
+Index the $r = \binom{4+7-1}{7} = 120$ degree-$7$ occupations $\alpha = (\alpha_0,\alpha_1,\alpha_2,\alpha_3)\in\mathbb{N}^4$ ($\sum_{h=0}^3\alpha_h = 7$) with multinomial multiplicities $m_\alpha = 7!/\prod_{h=0}^3\alpha_h!$, and let $\{\ket{\alpha}\}$ be the unnormalized occupation basis of $\mathbb{C}^{120}$. Define integer $480\times 480$ Choi matrices $J_{L_4}, J_{M_4}$ on $\mathbb{C}^{120}\otimes\mathbb{C}^4$: in column $(\gamma,k)$ of $J_{L_4}$, the single nonzero entry lies at $\alpha = \gamma$ when $i=k$ and at $\alpha = \gamma - e_i + e_k$ when $\gamma_i > 0$, with value $m_\gamma\big(3212\delta_{ik} - 391(\delta_{ik}+\gamma_i)\big)$; in column $(\gamma,l)$ of $J_{M_4}$, the single nonzero entry lies at $\alpha = \gamma$ when $j=l$ and at $\alpha = \gamma - e_l + e_j$ when $\gamma_l > 0$, with value $m_\gamma\big(49109\delta_{jl} + 55500\gamma_l\big)$. Let $L_4, M_4 : \mathcal{L}(\mathbb{C}^{120})\to\mathcal{L}(\mathbb{C}^4)$ be the induced maps, $\mathcal{C}_4 = L_4\otimes M_4$ with $230400\times 230400$ Choi matrix $J_4$ on $(\mathbb{C}^{120}\otimes\mathbb{C}^{120})\otimes(\mathbb{C}^4\otimes\mathbb{C}^4)$, and $\ket{s} = \sum_\alpha c_\alpha\ket{\alpha,\alpha}$ with $c_\alpha = 1260/m_\alpha\in\mathbb{Z}$ (so $\ket{\bar{s}}=\ket{s}$).
+
+\begin{lemma}[Seventh-symmetric-power preparation and Choi reduction]
+\label{lem:four-local-prep}
+\lean{NPTEnt.SymmetricPowerOccupation.four, NPTEnt.SymmetricPowerOccupation.joint_kronecker, NPTEnt.SymmetricPowerOccupation.four_local_cp, NPTEnt.SymmetricPowerOccupation.four_preparation, NPTEnt.SymmetricPowerOccupation.ChoiConditions, NPTEnt.SymmetricPowerOccupation.four_undistillable_of_choi}
+\leanok
+\uses{lem:four-state,lem:choi-cert,thm:overlap-criterion,thm:cap-undistillable}
+The local maps $L_4$ and $M_4$ are completely positive, $\mathcal{C}_4 = L_4\otimes M_4$ satisfies
+\[
+  \rho_4 = \frac{\mathcal{C}_4(\ketbra{s}{s})}{952454835851904000},
+\]
+and if there exists a matrix $Q$ on $(\mathbb{C}^{120}\otimes\mathbb{C}^{120})\otimes(\mathbb{C}^4\otimes\mathbb{C}^4)$ such that
+\[
+  J_4 + Q \succeq 0, \qquad J_4 - Q \succeq 0, \qquad
+  Q^{\Gamma_{\mathrm{in}}} \succeq 0, \qquad
+  (J_4 - Q)(\ket{s}\otimes I_{16}) = 0,
+\]
+then $\rho_4$ is finite-copy undistillable.
+\end{lemma}
+\begin{proof}
+\leanok
+Symmetry and row diagonal dominance of $J_{L_4}$ establish $J_{L_4}\succeq 0$ via Gershgorin's circle theorem, while $J_{M_4}$ decomposes as the positive diagonal $49109\,\operatorname{diag}(m_\alpha)\otimes I_4$ plus a positive semidefinite contraction Gram matrix grouped by the residual degree-$6$ occupation $\gamma - e_l$. Direct summation over $\gamma$ gives $\mathcal{C}_4(\ketbra{s}{s}) = 159166917756000\,(399I - 100F) = 952454835851904000\,\rho_4$. Given $Q$ satisfying the four Choi conditions, Lemma~\ref{lem:choi-cert} yields an auxiliary map $\mathcal{S}_4$ meeting the hypotheses of Theorem~\ref{thm:overlap-criterion}, which bounds normalized two-qubit Bell overlap by $(1+\sqrt{2})/4 < 1$ across all copy numbers; Theorem~\ref{thm:cap-undistillable} together with $\rho_4\succeq 0$ from Lemma~\ref{lem:four-state} concludes finite-copy undistillability.
+\end{proof}
+
+To certify the $230400\times 230400$ Choi forms algebraically, write $\mathcal{P} = \mathbb{Q}[x_{s,h}]$ for polynomials in four $\mathbb{C}^4$-mode variable blocks $s\in\{0,1,2,3\}$ ($0\le h\le 3$), representing two degree-$7$ auxiliary slots $(a,b)$ and two degree-$1$ output slots $(i,j)$, together with formal contraction tags ($s=4$). A \emph{polynomial kernel} $K\in\mathcal{P}\otimes_{\mathbb{Q}}\mathcal{P}$ is \emph{positive} if for every finite family of $\mathbb{Q}$-linear functionals $(f_u)_{u\in I}$ on $\mathcal{P}$, the matrix $\big((f_u\otimes f_v)(K)\big)_{u,v}$ is positive semidefinite over $\mathbb{C}$. Extracting the coefficient of $x_0^\alpha x_1^\beta x_{2,i}x_{3,j}$ defines a functional $\ell_{(\alpha,\beta),(i,j)}$ and evaluates $K$ to a $230400\times 230400$ matrix $\Phi(K)$. Unitary-invariant kernels of degree $(7,7,1,1)$ are spanned by $228$ monomials in the $16$ bilinear pairings $p_{rs}$ ($0\le r,s\le 3$) between the ordered lists $(a,\bar{b}',i,j)$ and $(a',\bar{b},i',j')$.
+
+\begin{lemma}[Coherent kernels, Fischer pairing, and harmonic projection]
+\label{lem:fischer-harmonic}
+\lean{NPTEnt.FourChoi.Positive, NPTEnt.FourChoi.positive_gram, NPTEnt.FourChoi.fischer, NPTEnt.FourChoi.fischer_trace, NPTEnt.FourChoi.trace_orthogonal, NPTEnt.FourChoi.exists_harmonic_projection, NPTEnt.FourChoi.positive_harmonic, NPTEnt.FourChoi.physical, NPTEnt.FourChoi.physical_localForm, NPTEnt.FourChoi.transposeInputs, NPTEnt.FourChoi.pt_positive}
+\leanok
+\begin{enumerate}
+  \item Defining
+  \[
+    L_{\mathrm{poly}} = 2821\,p_{00}^7 p_{22} - 2737\,p_{00}^6 p_{20} p_{02}, \qquad
+    M_{\mathrm{poly}} = 49109\,p_{11}^7 p_{33} + 388500\,p_{11}^6 p_{31} p_{13},
+  \]
+  one has $\Phi(L_{\mathrm{poly}}M_{\mathrm{poly}}) = J_4$. Exchanging wire blocks $0$ and $1$ across the two factors of $\mathcal{P}\otimes_{\mathbb{Q}}\mathcal{P}$ defines an algebra involution $K\mapsto K^\tau$ interchanging $0$ and $1$ in both indices of each $p_{rs}$; if $K^\tau$ is positive, then $\Phi(K)^{\Gamma_{\mathrm{in}}}\succeq 0$.
+  \item Under the Fischer inner product $\langle x^\mu, x^\nu\rangle_{\mathrm{F}} = \delta_{\mu\nu}\prod_{s,h}\mu_{s,h}!$ on $\mathcal{P}$, multiplication by $q_t = \sum_{h=0}^3 x_{1,h}x_{t,h}$ ($t\in\{0,2,3\}$) is adjoint to $\Delta_{1,t} = \sum_{h=0}^3 \partial_{x_{t,h}}\partial_{x_{1,h}}$:
+  \[
+    \langle q_t f, g\rangle_{\mathrm{F}} = \langle f, \Delta_{1,t} g\rangle_{\mathrm{F}}.
+  \]
+  The harmonic subspace $\mathcal{H}_{\mathrm{harm}} = \bigcap_{t\neq 1}\ker\Delta_{1,t}$ is Fischer-orthogonal to and disjoint from the trace ideal $\mathcal{I}_{\mathrm{tr}} = \sum_{t\neq 1} q_t\mathcal{P}$. Consequently, if $K$ is a positive kernel, $H$ and its factor-swapped transpose are annihilated on the right by $\Delta_{1,t}$ for all $t\neq 1$, and every left slice of $K - H$ lies in $\mathcal{I}_{\mathrm{tr}}$, then $H$ is positive.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+Expanding $p_{00}^7$, $p_{00}^6$, $p_{11}^7$, and $p_{11}^6$ in the degree-$7$ and degree-$6$ occupation bases identifies $\Phi(L_{\mathrm{poly}}M_{\mathrm{poly}})$ entrywise with $J_{L_4}\boxtimes J_{M_4} = J_4$. Flattening $\mathcal{P}\otimes_{\mathbb{Q}}\mathcal{P}$ shows that $\Phi(K)^\tau$ differs from $\Phi(K)^{\Gamma_{\mathrm{in}}}$ by swapping the two auxiliary occupation indices, which preserves positive semidefiniteness. Under the factorial weight $\prod_{s,h}\mu_{s,h}!$, multiplication by $x_{s,h}$ is adjoint to $\partial_{x_{s,h}}$, giving $\langle q_t f, g\rangle_{\mathrm{F}} = \langle f, \Delta_{1,t} g\rangle_{\mathrm{F}}$ and orthogonality of $\mathcal{H}_{\mathrm{harm}}$ and $\mathcal{I}_{\mathrm{tr}}$. Strict positivity of $\langle f,f\rangle_{\mathrm{F}}$ over $\mathbb{Q}$ yields $\mathcal{H}_{\mathrm{harm}}\cap\mathcal{I}_{\mathrm{tr}} = \{0\}$ and hence a $\mathbb{Q}$-linear projection $P : \mathcal{P}\to\mathcal{P}$ fixing $\mathcal{H}_{\mathrm{harm}}$ and annihilating $\mathcal{I}_{\mathrm{tr}}$. For any test family $(f_u)$, harmonicity of $H$ on both sides and $K - H\in\mathcal{P}\otimes\mathcal{I}_{\mathrm{tr}}$ imply $(f_u\otimes f_v)(H) = ((f_u\circ P)\otimes(f_v\circ P))(K)$, transferring positivity from $K$ to $H$.
+\end{proof}
+
+Fix $k\in\{0,1,\dots,7\}$ contractions on each side of a degree-$(7,7,1,1)$ invariant kernel, each pairing $b$ with one of $a,i,j$. There remain $9-k$ vector slots and $7-k$ covector slots, whose surviving slot configurations have Gram orders $72, 72, 57, 43, 31, 21, 13, 7$ for $k = 0,\dots,7$.
+
+\begin{lemma}[Eight-layer harmonic positivity of the three Choi forms]
+\label{lem:four-trace-layers}
+\lean{NPTEnt.FourChoi.Features.positive, NPTEnt.FourChoi.positive_of_gram_residual, NPTEnt.FourChoi.FeatureRows.positive, NPTEnt.FourChoi.positive_lift, NPTEnt.FourChoi.specialized_positive, NPTEnt.FourChoi.layer_positive, NPTEnt.FourChoi.Certificate.plus_positive, NPTEnt.FourChoi.Certificate.minus_positive, NPTEnt.FourChoi.Certificate.transpose_positive}
+\leanok
+\uses{lem:fischer-harmonic}
+The integer-coefficient invariant polynomials $P_{J+Q}$, $P_{J-Q}$, and $P_{Q^\tau}$ in the $228$-monomial pairing basis each decompose as the sum of eight positive trace-layer kernels ($k=0,\dots,7$), and are therefore positive kernels.
+\end{lemma}
+\begin{proof}
+\leanok
+At each trace degree $k$, formal tag variables ($s=4$) hold the $k$ contracted factors inert under $\Delta_{1,t}$. Each integer positive semidefinite Gram matrix on the layer-$k$ slot configurations induces a positive tensor-feature kernel. Across the three forms, $23$ of the $24$ layer Gram matrices are positive definite and certified by integer decompositions $f A = m Z Z^{\dagger} + R$ ($f>0$, $m\ge 0$) with symmetric diagonally dominant residual $R$ checked on symmetry-orbit representatives, while the $k=7$ Gram matrix of order $7$ for $P_{J-Q}$ has five positive pivots and two zero pivots and is certified by an exact rational $LDL^{\dagger}$ factorization. Verifying that each tagged layer polynomial and its transpose are annihilated by $\Delta_{1,t}$ ($t\in\{0,2,3\}$) and match the tagged Gram kernel on all highest through-degree terms (those free of $p_{10}, p_{12}, p_{13}$) transfers positivity to the harmonic lift via Lemma~\ref{lem:fischer-harmonic}; substituting $q_t$ for the formal tags preserves positivity on both factors, and summing the eight layers in the $228$-monomial basis yields positivity of $P_{J+Q}$, $P_{J-Q}$, and $P_{Q^\tau}$.
+\end{proof}
+
+\begin{lemma}[Seventh contraction and seed-kernel identity]
+\label{lem:seventh-contraction}
+\lean{NPTEnt.FourChoi.seed_pairing, NPTEnt.FourChoi.repeated_fischer, NPTEnt.FourChoi.physical_seed_kernel, NPTEnt.FourChoi.Certificate.seventh_contraction}
+\leanok
+\uses{lem:four-local-prep,lem:fischer-harmonic}
+If $K\in\mathcal{P}\otimes_{\mathbb{Q}}\mathcal{P}$ satisfies $(\mathrm{id}\otimes\Delta_{1,0})^7 K = 0$, then $\Phi(K)(\ket{s}\otimes I_{16}) = 0$. Moreover, $(\mathrm{id}\otimes\Delta_{1,0})^7 P_{J-Q} = 0$, so $\Phi(P_{J-Q})(\ket{s}\otimes I_{16}) = 0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Expanding $q_0^7$ via the multinomial theorem gives $q_0^7 x_{2,i}x_{3,j} = \sum_\alpha m_\alpha\,x_0^\alpha x_1^\alpha x_{2,i}x_{3,j}$. Each monomial $x_0^\alpha x_1^\alpha x_{2,i}x_{3,j}$ has Fischer weight $(\prod_h\alpha_h!)^2$, and $m_\alpha(\prod_h\alpha_h!)^2 = 7!\,\prod_h\alpha_h! = 20160\,c_\alpha$ since $c_\alpha = 1260/m_\alpha$. Iterating Fischer adjointness from Lemma~\ref{lem:fischer-harmonic} seven times gives, for every $g\in\mathcal{P}$ and output pair $(i,j)$,
+\[
+  20160 \sum_{\alpha} c_\alpha\,\ell_{(\alpha,\alpha),(i,j)}(g)
+  = \langle q_0^7 x_{2,i}x_{3,j},\, g\rangle_{\mathrm{F}}
+  = \langle x_{2,i}x_{3,j},\, \Delta_{1,0}^7 g\rangle_{\mathrm{F}}.
+\]
+Applying this identity to every left slice $g = (\ell_x\otimes\mathrm{id})(K)$ shows that $(\mathrm{id}\otimes\Delta_{1,0})^7 K = 0$ implies $\Phi(K)(\ket{s}\otimes I_{16}) = 0$. Seven successive sparse contractions verify $(\mathrm{id}\otimes\Delta_{1,0})^7 P_{J-Q} = 0$.
+\end{proof}
+
+\begin{theorem}[Four-dimensional Choi certificate]
+\label{thm:four-choi}
+\lean{NPTEnt.FourChoi.witness, NPTEnt.FourChoi.Certificate.product_identity, NPTEnt.FourChoi.Certificate.plus_identity, NPTEnt.FourChoi.Certificate.minus_identity, NPTEnt.FourChoi.Certificate.transpose_identity, NPTEnt.FourChoi.choi_conditions}
+\leanok
+\uses{lem:four-local-prep,lem:fischer-harmonic,lem:four-trace-layers,lem:seventh-contraction}
+Let $S = 459459\cdot 10^{22}$ and define the auxiliary Choi matrix $Q_4 = S^{-1}\Phi(P_Q)$ on $(\mathbb{C}^{120}\otimes\mathbb{C}^{120})\otimes(\mathbb{C}^4\otimes\mathbb{C}^4)$. Then
+\[
+  J_4 + Q_4 \succeq 0, \qquad J_4 - Q_4 \succeq 0, \qquad
+  Q_4^{\Gamma_{\mathrm{in}}} \succeq 0, \qquad
+  (J_4 - Q_4)(\ket{s}\otimes I_{16}) = 0.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+The four-term product polynomial $P_J$ satisfies $P_J = S\,L_{\mathrm{poly}}M_{\mathrm{poly}}$, so $S^{-1}\Phi(P_J) = J_4$ by Lemma~\ref{lem:fischer-harmonic}. Direct coefficient comparison gives $P_{J\pm Q} = P_J \pm P_Q$ and $(P_Q)^\tau = P_{Q^\tau}$. Scaling the positive kernels $P_{J+Q}$, $P_{J-Q}$, and $P_{Q^\tau}$ from Lemma~\ref{lem:four-trace-layers} by $S^{-1} > 0$ and applying Lemma~\ref{lem:fischer-harmonic} yields $J_4 + Q_4 \succeq 0$, $J_4 - Q_4 \succeq 0$, and $Q_4^{\Gamma_{\mathrm{in}}} \succeq 0$, while scaling Lemma~\ref{lem:seventh-contraction} by $S^{-1}$ gives $(J_4 - Q_4)(\ket{s}\otimes I_{16}) = 0$.
+\end{proof}
+
+\begin{theorem}[Four-dimensional NPT undistillability]
+\label{thm:four-undistillable}
+\lean{NPTEnt.FourChoi.four_undistillable, NPTEnt.FourChoi.four_npt_undistillable}
+\leanok
+\uses{lem:four-state,lem:four-local-prep,thm:four-choi}
+The four-dimensional Werner state $\rho_4 = (399I - 100F)/5984$ on $\mathbb{C}^4\otimes\mathbb{C}^4$ is a unit-trace positive semidefinite NPT state that is finite-copy undistillable: for every $N\ge 1$ and every vector $\ket{\psi}\in(\mathbb{C}^4)^{\otimes N}\otimes(\mathbb{C}^4)^{\otimes N}$ of Schmidt rank at most $2$,
+\[
+  \operatorname{Re}\bra{\psi}(\rho_4^{\otimes N})^{\Gamma_A}\ket{\psi} \ge 0.
+\]
+\end{theorem}
+\begin{proof}
+\leanok
+Combine Lemma~\ref{lem:four-state}, Lemma~\ref{lem:four-local-prep}, and Theorem~\ref{thm:four-choi}.
+\end{proof}
+
+\begin{theorem}[NPT undistillable states in every local dimension $d\ge 4$]
+\label{thm:all-d-ge-4}
+\lean{NPTEnt.FourChoi.embeddedFour, NPTEnt.FourChoi.embeddedFour_npt_undistillable}
+\leanok
+\uses{lem:four-state,thm:four-choi,thm:four-undistillable}
+For every integer $d\ge 4$, embedding $\rho_4$ into the first four coordinates of each local factor via the isometry $V : \mathbb{C}^4\to\mathbb{C}^d$ produces a unit-trace positive semidefinite NPT state $(V\otimes V)\rho_4(V\otimes V)^\dagger$ on $\mathbb{C}^d\otimes\mathbb{C}^d$ that is finite-copy undistillable.
+\end{theorem}
+\begin{proof}
+\leanok
+Since $V^\dagger V = I_4$, conjugation by $V\otimes V$ preserves positive semidefiniteness and trace one, while local compression by $V^\dagger\otimes V^\dagger$ recovers $\rho_4$ and preserves PPT, ruling out PPT for the embedded state. For any $N\ge 1$ and any separable operation $\Lambda$ from $(\mathbb{C}^d)^{\otimes N}\otimes(\mathbb{C}^d)^{\otimes N}$ to $\mathbb{C}^2\otimes\mathbb{C}^2$, composing $\Lambda$ with the product isometry $(V\otimes V)^{\otimes N}$ yields a separable operation on $\rho_4^{\otimes N}$ with the same output, inheriting the uniform Bell-overlap cap $(1+\sqrt{2})/4 < 1$ and hence finite-copy undistillability via Theorem~\ref{thm:cap-undistillable}.
+\end{proof}
+
+By Theorems~\ref{thm:operational-equivalence}, \ref{thm:klc-superactivation}, and~\ref{thm:sst-general}, finite-copy undistillability of the NPT density matrices $\rho_4$ and $(V\otimes V)\rho_4(V\otimes V)^\dagger$ ($d\ge 4$) likewise entails operational undistillability and $E_D^{\mathcal{P}} = 0$ across $\mathrm{LOCC}_{\mathbb{N}}$, $\overline{\mathrm{LOCC}}$, $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$, non-decomposable Kraus--Lewenstein--Cirac witnesses, PPT-entangled superactivation at every copy number $N\ge 1$, and nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$.
