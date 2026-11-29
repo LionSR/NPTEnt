@@ -14,3 +14,5 @@ import QICLean.Circuit.Model.OperationalDistillability
 import NPTEnt.LowDimensionalCertificates
 import NPTEnt.QutritChoi.Certificate
 import NPTEnt.QutritChoi.Interval
+import NPTEnt.QutritChoi.WeightExpansion
+import NPTEnt.QutritChoi.Templates.P22
