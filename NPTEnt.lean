@@ -26,3 +26,5 @@ import NPTEnt.QutritChoi.GlobalExpansion
 import NPTEnt.QutritChoi.WeightBounds
 import NPTEnt.QutritChoi.CompareReadings
 import NPTEnt.QutritChoi.LocalPositive
+import NPTEnt.QutritChoi.PhysicalForms
+import NPTEnt.QutritChoi.MatrixSeed

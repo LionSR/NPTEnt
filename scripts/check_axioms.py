@@ -79,6 +79,8 @@ DECLARATIONS = [
     "NPTEnt.QutritChoi.Jet.global_angular",
     "NPTEnt.QutritChoi.Jet.full_expansion",
     "NPTEnt.QutritChoi.Jet.target_correct",
+    "NPTEnt.QutritChoi.Jet.physical_positive",
+    "NPTEnt.QutritChoi.FlagChoi.seed_kernel",
     "NPTEnt.QutritChoi.Jet.physical_mass",
     "NPTEnt.QutritChoi.qutrit_interval_of_endpoint",
     "NPTEnt.LowerWerner.four_npt",

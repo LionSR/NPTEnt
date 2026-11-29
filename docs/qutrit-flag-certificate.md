@@ -143,8 +143,14 @@ with the same seed. Its unnormalized value is $1540(54!)^2$ times the
 Werner kernel at $f=-1/2000$.
 [Double contraction](../NPTEnt/QutritChoi/Preparation.lean)
 
-The equality between this physical form and the positive sum of
-Pieri kernels still has to be established in Lean.
+For each of 33 possible output diagrams, the four auxiliary degrees
+determine all the remaining exponents from the exponent of the first
+diagonal input pairing. At the integer base $2^{2048}$, the sum of the
+absolute coefficients is strictly smaller than the base. Equality of the
+two integer evaluations therefore implies equality of the radial
+polynomials. Lean checks all four flag entries of all three forms in
+each of the 33 diagrams and identifies the positive sums on the full
+physical space. [Physical Choi forms](../NPTEnt/QutritChoi/PhysicalForms.lean)
 [Full seed equation](../NPTEnt/QutritChoi/DiagonalSeed.lean) ·
 [Full polynomial verification](../scripts/check_qutrit_pieri.py)
 
