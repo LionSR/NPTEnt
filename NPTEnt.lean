@@ -12,3 +12,5 @@ import QICLean.Channel.Entanglement.Superactivation
 import QICLean.Circuit.Model.Distillation
 import QICLean.Circuit.Model.OperationalDistillability
 import NPTEnt.LowDimensionalCertificates
+import NPTEnt.QutritChoi.Certificate
+import NPTEnt.QutritChoi.Interval

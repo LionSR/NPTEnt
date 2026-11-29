@@ -16,13 +16,14 @@ into Lean remains open.
 
 The auxiliary representation is
 $R=\operatorname{Sym}^p(V)\otimes\mathbb C^2$, with trivial action on
-the second factor. The following two choices give direct certificates. Here
+the second factor. The following three choices give direct certificates. Here
 $x_1,x_2$ specify Alice's two local effects and $f=\operatorname{Tr}(F\rho)$.
 
 | $p$ | $\dim R$ | $(x_1,x_2)$ | $f$ | Highest weights | Certificate |
 |---:|---:|---|---:|---:|---|
 | 44 | 2070 | $(1/1000,2193/2200)$ | $-1/40000$ | 133 | [Degree 44](../data/certificates/qutrit_flags_44.json) |
 | 54 | 3080 | $(1/1000,673/675)$ | $-1/5000$ | 163 | [Degree 54](../data/certificates/qutrit_flags.json) |
+| 54 | 3080 | $(1/10000,2693/2700)$ | $-1/2000$ | 163 | [Degree 54, stronger endpoint](../data/certificates/qutrit_flags_2000.json) |
 
 For $f=-1/K$ the normalized output is
 $((3K+1)I-(K+3)F)/(24K)$. Its negative partial-transpose eigenvalue is
@@ -106,11 +107,51 @@ $Q^{\Gamma_{\rm in}}\succeq0$ on the full physical spaces, and
 $(J-Q)(\bar u\otimes I)=0$. Every positivity calculation has order at
 most eight and uses fraction-free elimination.
 
-With python-flint installed the following commands check both certificates.
+## The polynomial calculation at $f=-1/2000$
+
+Write $x,Y,z,w$ for four vectors and $X,y,Z,W$ for four covectors. The first
+two labels describe the symmetric inputs and the last two the outputs.
+Put $A=x\cdot X$, $B=Y\cdot y$, $C=x\cdot y$ and $D=Y\cdot X$. The kernel
+of the trace-free tensors of bidegree $(a,b)$ is
+$$
+ H_{a,b}=\sum_{j=0}^{\min(a,b)}(-1)^j
+ \frac{\binom aj\binom bj}{\binom{a+b+1}j}
+ A^{a-j}B^{b-j}(CD)^j.
+$$
+Its mixed Laplacian vanishes. The leading term is the kernel of the
+full symmetric tensors, and the other terms contain an input trace.
+Orthogonal projection in the Fischer pairing therefore proves positivity
+of $H_{a,b}$. Applying the two successive Pieri maps on each side and
+summing with the multiplicity matrices gives three positive kernels.
+Lean checks this assertion for arbitrary finite families of coefficient
+functionals, with all 489 multiplicity forms of order at most eight.
+[Harmonic projection](../NPTEnt/QutritChoi/TraceKernel.lean) ·
+[Lifted forms](../NPTEnt/QutritChoi/Certificate.lean)
+
+The rational verifier also expands the three sums in the physical pairings.
+The sum of the two order forms is twice the product preparation. Exchanging
+the two input species on each side gives the input partial transpose.
+Contracting each row of the difference form 54 times gives zero. Applying
+the normalized contraction on both sides of the preparation gives
+$1540(6001I-2003F)/48000$. These identities are checked as polynomials
+on the full physical space. The complete Lean identification with the
+Choi certificate is still in progress.
+[Full polynomial verification](../scripts/check_qutrit_pieri.py)
+
+Local replacement by the maximally mixed product state gives the entire
+interval from $-1/2000$ to $1/3$. A separable operation on any number of
+copies of a mixture composes with this replacement on each copy. Lean
+proves that undistillability of the endpoint implies undistillability for
+every $-1/2000\le f<0$.
+[Interval theorem](../NPTEnt/QutritChoi/Interval.lean)
+
+With python-flint and NumPy installed, the following commands check the certificates.
 
 ```sh
 python3 -B scripts/check_qutrit_flags.py
 python3 -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_44.json
+python3 -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_2000.json
+python3 -B scripts/check_qutrit_pieri.py
 ```
 
 With NumPy, SciPy and CVXPY installed as well, the degree-44 witness can be

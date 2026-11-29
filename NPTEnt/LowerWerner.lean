@@ -144,4 +144,39 @@ theorem five_npt : ¬ Matrix.IsPPT five := by
   rw [five_eigen, dotProduct_smul, dot_diagonal] at e
   norm_num [smul_eq_mul, Complex.le_def] at e
 
+/-- The qutrit Werner line, parameterized by swap expectation. -/
+noncomputable def qutrit (f : ℝ) : Matrix (Space 3) (Space 3) ℂ :=
+  ((3 - (f : ℂ)) / 24) • 1 + ((3 * (f : ℂ) - 1) / 24) • swapMatrix 3
+
+theorem qutrit_endpoint : qutrit (-(1/2000)) = threeEndpoint := by
+  simp only [qutrit, threeEndpoint, form, smul_sub, smul_smul, Complex.ofReal_neg,
+    Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+  module
+
+theorem qutrit_trace (f : ℝ) : (qutrit f).trace = 1 := by
+  simp [qutrit, trace_swap, Matrix.trace_add, Matrix.trace_smul, Fintype.card_prod, smul_eq_mul]
+  ring
+
+theorem qutrit_eigen (f : ℝ) : partialTransposeRight (qutrit f) *ᵥ diagonal 3 =
+    ((f : ℂ)/3) • diagonal 3 := by
+  have hone : partialTransposeRight (1 : Matrix (Space 3) (Space 3) ℂ) = 1 := by
+    rw [partialTransposeRight_eq_transpose_partialTransposeLeft, partialTransposeLeft_one,
+      Matrix.transpose_one]
+  change (((3-(f:ℂ))/24) • partialTransposeRight (1 : Matrix (Space 3) (Space 3) ℂ) +
+    ((3*(f:ℂ)-1)/24) • partialTransposeRight (swapMatrix 3)) *ᵥ _ = _
+  rw [hone, pt_swap, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec,
+    Matrix.one_mulVec, Matrix.vecMulVec_mulVec, dot_diagonal]
+  ext i
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, MulOpposite.smul_eq_mul_unop,
+    MulOpposite.unop_op, Nat.cast_ofNat]
+  ring
+
+theorem qutrit_npt {f : ℝ} (hf : f < 0) : ¬ Matrix.IsPPT (qutrit f) := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [qutrit_eigen, dotProduct_smul, dot_diagonal] at he
+  norm_num [smul_eq_mul, Complex.le_def] at he
+  linarith
+
 end NPTEnt.LowerWerner
