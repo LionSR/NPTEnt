@@ -3,17 +3,24 @@
 General entanglement theory belongs in QICLean; NPTEnt contains the explicit
 state, local maps, certificate data, and their mathematical application. The
 initial foundations landed in QICLean `main` via
-[PR #1245](https://github.com/LionSR/QICLean/pull/1245), and the unified Cirac
-LOCC, distillability, witness, and superactivation theory landed in QICLean
-`main` via [PR #1252](https://github.com/LionSR/QICLean/pull/1252).
+[PR #1245](https://github.com/LionSR/QICLean/pull/1245), the unified Cirac
+LOCC, distillability, witness, and superactivation theory landed via
+[PR #1252](https://github.com/LionSR/QICLean/pull/1252), arbitrary-PSD
+trace-norm coherence, finite Choi certificate algebra, BDSW one-way Bell
+hashing / SST nonadditivity and nonconvexity, and rate/flag criteria landed via
+[PR #1253](https://github.com/LionSR/QICLean/pull/1253)–[#1256](https://github.com/LionSR/QICLean/pull/1256),
+and `operatorSchmidtMap_bipartiteTensor`, `SeparableOperation.depolarizing`, and
+`SeparableOperation.isFiniteCopyUndistillable_map` landed via
+[PR #1264](https://github.com/LionSR/QICLean/pull/1264).
 
 NPTEnt pins published immutable QICLean `main` commit
-`6e86cef47f29af4d40cfb94c6b5e7d6e29c769d3` in `lakefile.toml` and
+`a90eea7c34b8b7c184b2b7a08e111e91424088d8` in `lakefile.toml` and
 `lake-manifest.json`. There is no absolute path dependency. Former downstream
 copies `NPTEnt.RecurrenceAmplification`, `NPTEnt.QubitRecurrence`, and
-`NPTEnt.TwoQubitDistillability` have been upstreamed into QICLean and deleted
-from NPTEnt so generic definitions and theorems exist in a single canonical
-place.
+`NPTEnt.TwoQubitDistillability`—as well as duplicated `joint_kronecker`,
+local depolarizing, and separable-operation undistillability-transfer proofs—have
+been upstreamed into QICLean and deleted from NPTEnt so generic definitions and
+theorems exist in a single canonical place.
 
 ## Mathematical boundary
 
@@ -43,13 +50,15 @@ QICLean owns:
   distillability across finite-round LOCC, its closure, separable TP channels,
   and their closure.
 
-NPTEnt owns only the paper-specific objects:
+NPTEnt owns only the concrete paper- and dimension-specific objects:
 
-- The dimension-8 Werner state `NPTEnt.Werner`,
-- The explicit local CP maps `NPTEnt.LocalMaps`,
-- The exact rational Appendix A certificate and symmetry-reduced LDL checks
-  `NPTEnt.Certificate.*`,
-- The concrete assembly and endpoints `NPTEnt.Main`.
+- The dimension-8 Werner state `NPTEnt.Werner`, local CP maps `NPTEnt.LocalMaps`,
+  Appendix A certificate `NPTEnt.Certificate.*`, arbitrary-filter Lemma 5
+  specialization `NPTEnt.TraceNormCoherence`, and concrete assembly `NPTEnt.Main`.
+- The lower-dimensional Werner states and certificates (`NPTEnt.LowerWerner`,
+  `NPTEnt.FourChoi.*`, `NPTEnt.QutritChoi.*`, `NPTEnt.SymmetricPower*`,
+  `NPTEnt.ExteriorSix*`, `NPTEnt.QutritWerner`, `NPTEnt.Certificate.QutritAKLT`),
+  together with the exact minimum-dimension characterization `NPTEnt.NPTDimensions`.
 
 External programs may discover rational witnesses. The accepted mathematical
 argument is self-contained over QICLean and Mathlib; numerical output is not a

@@ -1,8 +1,8 @@
 \chapter{Bound entanglement with negative partial transpose}
 
-A central open problem in quantum entanglement theory is whether every bipartite state with negative partial transpose (NPT) can be distilled into maximally entangled pairs by local operations and classical communication (LOCC), or whether NPT bound entangled states exist. Following~\cite{Faisal2026}, we develop a general single-copy operator certificate bounding all-copy two-qubit Bell overlap under separable operations, apply it first to the two-qudit Werner state $\rho = (23I - 3F)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$, and then construct an auxiliary seventh-symmetric-power preparation and eight-layer harmonic Choi certificate establishing finite-copy undistillability for the four-dimensional NPT Werner state $\rho_4 = (399I - 100F)/5984$ on $\mathbb{C}^4\otimes\mathbb{C}^4$ and, via coordinate embedding, for every local dimension $d\ge 4$.
+A central open problem in quantum entanglement theory is whether every bipartite state with negative partial transpose (NPT) can be distilled into maximally entangled pairs by local operations and classical communication (LOCC), or whether NPT bound entangled states exist. Following~\cite{Faisal2026}, we develop a general single-copy operator certificate bounding all-copy two-qubit Bell overlap under separable operations, apply it first to the two-qudit Werner state $\rho = (23I - 3F)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$, construct an auxiliary seventh-symmetric-power preparation and eight-layer harmonic Choi certificate for the four-dimensional NPT Werner state $\rho_4 = (399I - 100F)/5984$ on $\mathbb{C}^4\otimes\mathbb{C}^4$ (embedding into every local dimension $d\ge 4$), and finally certify a degree-$54$ two-copy symmetric-power Choi witness for the qutrit Werner interval $-1/1850 \le \Tr(F\rho) < 0$ on $\mathbb{C}^3\otimes\mathbb{C}^3$, establishing that NPT bound entangled states exist on $\mathbb{C}^d\otimes\mathbb{C}^d$ if and only if $d\ge 3$.
 
-All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificates for $\rho$ on $\mathbb{C}^8\otimes\mathbb{C}^8$ and $\rho_4$ on $\mathbb{C}^4\otimes\mathbb{C}^4$, the arbitrary-filter trace-norm coherence bound, the uniform canonical Bell-overlap cap, finite-copy undistillability for $\rho$, $\rho_4$, and all $d\ge 4$, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}(\rho)=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, one-way Bell hashing establishing positive-rate equivalence~\cite{Bennett1996MixedState}, and the resulting unconditional nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$~\cite{Shor2001Nonadditivity} are proved below.
+All Hilbert spaces below are finite-dimensional over $\mathbb{C}$; we write $\mathcal{L}(\mathcal{H})$ for linear operators on $\mathcal{H}$, $X^{\dagger}$ for the adjoint, and $X^T$ for the transpose in a fixed computational basis. The general operator-certificate framework, the explicit single-copy certificates for $\rho$ on $\mathbb{C}^8\otimes\mathbb{C}^8$, $\rho_4$ on $\mathbb{C}^4\otimes\mathbb{C}^4$, and the qutrit Werner endpoint $\rho_{3,-1/1850}$ on $\mathbb{C}^3\otimes\mathbb{C}^3$, the arbitrary-filter trace-norm coherence bound, the uniform canonical Bell-overlap cap, finite-copy undistillability across all $d\ge 3$ and the sharp threshold $d\ge 3$, operational single-pair undistillability and zero asymptotic distillation rate $E_D^{\mathcal{P}}=0$ across finite-round LOCC, its topological closure $\overline{\mathrm{LOCC}}$ (covering infinite-round LOCC), separable trace-preserving operations $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}, the all-$N$ non-decomposable Kraus--Lewenstein--Cirac entanglement witnesses and PPT-entangled superactivation~\cite{Cirac2001Entangling,Kraus2002Characterization}, one-way Bell hashing establishing positive-rate equivalence~\cite{Bennett1996MixedState}, and the resulting unconditional nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$~\cite{Shor2001Nonadditivity} are proved below.
 
 \section{Symmetric order intervals and reverse-block positivity}
 
@@ -713,3 +713,72 @@ Since $V^\dagger V = I_4$, conjugation by $V\otimes V$ preserves positive semide
 \end{proof}
 
 By Theorems~\ref{thm:operational-equivalence}, \ref{thm:klc-superactivation}, and~\ref{thm:sst-general}, finite-copy undistillability of the NPT density matrices $\rho_4$ and $(V\otimes V)\rho_4(V\otimes V)^\dagger$ ($d\ge 4$) likewise entails operational undistillability and $E_D^{\mathcal{P}} = 0$ across $\mathrm{LOCC}_{\mathbb{N}}$, $\overline{\mathrm{LOCC}}$, $\mathrm{SEP}$, and $\overline{\mathrm{SEP}}$, non-decomposable Kraus--Lewenstein--Cirac witnesses, PPT-entangled superactivation at every copy number $N\ge 1$, and nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$.
+
+\section{Qutrit NPT bound entanglement and the minimum local dimension}
+
+Parameterize the two-qutrit Werner line on $\mathbb{C}^3\otimes\mathbb{C}^3$ by its swap expectation $f = \Tr(F\rho_3(f))\in [-1,1]$,
+\[
+  \rho_3(f) = \frac{3 - f}{24}\,I + \frac{3f - 1}{24}\,F,
+\]
+with left endpoint $\rho_{3,-1/1850} = \rho_3(-1/1850) = (5551I - 1853F)/44400$.
+
+\begin{lemma}[Two-qutrit Werner line and partial-transpose spectrum]
+\label{lem:qutrit-line}
+\lean{NPTEnt.LowerWerner.qutrit, NPTEnt.LowerWerner.qutrit1850, NPTEnt.LowerWerner.qutrit1850_density, NPTEnt.LowerWerner.qutrit1850_eigen, NPTEnt.LowerWerner.qutrit1850_npt, NPTEnt.LowerWerner.qutrit_trace, NPTEnt.LowerWerner.qutrit_swap_expectation, NPTEnt.LowerWerner.qutrit_npt, NPTEnt.QutritChoi.qutrit_density_of_swap, NPTEnt.QutritChoi.qutrit_ppt_of_swap}
+\leanok
+For every $f\in[-1,1]$, $\rho_3(f)$ is a unit-trace positive semidefinite state on $\mathbb{C}^3\otimes\mathbb{C}^3$ with $\Tr(F\rho_3(f)) = f$, and $\rho_3(f)$ is PPT if and only if $f\ge 0$. For $f < 0$, the maximally entangled vector $\ket{u_3} = \sum_{i=0}^2\ket{i,i}$ satisfies $\rho_3(f)^{\Gamma}\ket{u_3} = (f/3)\ket{u_3}$; in particular, $\rho_{3,-1/1850}$ has negative partial-transpose eigenvalue $-1/5550$.
+\end{lemma}
+\begin{proof}
+\leanok
+Writing $\rho_3(f) = \frac{1+f}{24}(I+F) + \frac{1-f}{12}(I-F)$ exhibits positivity on $[-1,1]$, and direct trace evaluation gives $\Tr(\rho_3(f)) = 1$ and $\Tr(F\rho_3(f)) = f$. Since $F^{\Gamma_A} = 3\Omega_3$, the partial transpose decomposes as $\rho_3(f)^{\Gamma_A} = \frac{3-f}{24}(I - \Omega_3) + \frac{f}{3}\Omega_3$, which is positive semidefinite for $0\le f\le 1$ and has eigenvalue $f/3 < 0$ along $\ket{u_3}$ for $f < 0$.
+\end{proof}
+
+To reach dimension $d = 3$, take the auxiliary representation $\mathcal{H}_{\mathrm{aux}} = \operatorname{Sym}^{54}(\mathbb{C}^3)\otimes\mathbb{C}^2$ (two equivalent degree-$54$ symmetric-power summands, of local dimension $3080$).
+
+\begin{theorem}[Degree-$54$ qutrit Choi certificate and endpoint undistillability]
+\label{thm:qutrit-choi}
+\lean{NPTEnt.QutritChoi.Data.lifted_positive, NPTEnt.QutritChoi.Jet.physical_positive, NPTEnt.QutritChoi.FlagChoi.seed_kernel, NPTEnt.QutritChoi.FlagChoi.prepared_operator, NPTEnt.QutritChoi.choi_conditions, NPTEnt.QutritChoi.qutrit1850_undistillable}
+\leanok
+\uses{lem:qutrit-line,lem:choi-cert,thm:overlap-criterion,thm:cap-undistillable}
+There exist completely positive local maps $L_3, M_3$ on a finite auxiliary index set realizing $\operatorname{Sym}^{54}(\mathbb{C}^3)\otimes\mathbb{C}^2$, a finite diagonal seed $\ket{u}$, and an auxiliary Choi matrix $Q_3$ satisfying
+\[
+  \rho_{3,-1/1850} = \frac{(L_3\otimes M_3)(\ketbra{u}{u})}{1540\,(54!)^2},
+  \qquad
+  J_3 \pm Q_3 \succeq 0, \qquad Q_3^{\Gamma_{\mathrm{in}}} \succeq 0, \qquad
+  (J_3 - Q_3)(\ket{\bar{u}}\otimes I_9) = 0.
+\]
+Consequently, the NPT qutrit Werner state $\rho_{3,-1/1850} = (5551I - 1853F)/44400$ is finite-copy undistillable.
+\end{theorem}
+\begin{proof}
+\leanok
+Across the $163$ highest weights of the $U(3)$-covariant multiplicity decomposition, exact rational $LDL^{\dagger}$ factorizations certify three positive semidefinite forms of order at most $8$. Harmonic projection and two successive Pieri maps lift positivity to the full auxiliary polynomial space, and bounded univariate evaluations at $2^{2048}$ across all $33$ output diagrams identify the summed lifted forms with $J_3 - Q_3$, $J_3 + Q_3$, and $Q_3^{\Gamma_{\mathrm{in}}}$ on the physical space. Realizing the coefficient functionals by rational point evaluations on the finite support of a common weight function yields finite local CP maps $L_3, M_3$ whose joint map prepares $1540\,(54!)^2\,\rho_{3,-1/1850}$ from $\ket{u}$ while $(J_3 - Q_3)(\ket{\bar{u}}\otimes I_9) = 0$. The Choi witness criterion (Theorems~\ref{thm:overlap-criterion} and~\ref{thm:cap-undistillable}) concludes finite-copy undistillability of $\rho_{3,-1/1850}$.
+\end{proof}
+
+\begin{theorem}[Qutrit Werner bound-entangled interval]
+\label{thm:qutrit-interval}
+\lean{NPTEnt.QutritChoi.exists_operation_of_swap_interval, NPTEnt.QutritChoi.qutrit_interval_of_lower_endpoint, NPTEnt.QutritChoi.qutrit_npt_undistillable, NPTEnt.QutritChoi.qutrit_undistillable_range, NPTEnt.qutrit_npt_bound_entangled}
+\leanok
+\uses{lem:qutrit-line,thm:qutrit-choi,thm:operational-equivalence}
+Every two-qutrit Werner state $\rho_3(f)$ with $-1/1850 \le f \le 1$ is finite-copy undistillable, and is PPT if and only if $0\le f\le 1$. On the negative-swap interval $-1/1850 \le f < 0$, every $\rho_3(f)$ is an NPT entangled density matrix that is finite-copy undistillable, operationally undistillable, and satisfies $E_D^{\mathcal{P}}(\rho_3(f)) = 0$ for every protocol class $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$.
+\end{theorem}
+\begin{proof}
+\leanok
+For $-1/1850 \le f \le 1/3$, mixing $\rho_{3,-1/1850}$ with $I/9$ via the local depolarizing separable operation $\mathcal{D}_t(X) = tX + \frac{1-t}{9}\Tr(X)\,I$ at $t = (1/3 - f)/(1/3 + 1/1850)\in[0,1]$ maps $\rho_{3,-1/1850}$ to $\rho_3(f)$. Since single-copy separable operations preserve finite-copy undistillability, every $\rho_3(f)$ with $-1/1850 \le f < 0$ is NPT and finite-copy undistillable; on $0\le f\le 1$, PPT implies finite-copy undistillability. Theorem~\ref{thm:operational-equivalence} yields operational undistillability and $E_D^{\mathcal{P}}(\rho_3(f)) = 0$ across $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$.
+\end{proof}
+
+\begin{theorem}[Minimum local dimension for NPT bound entanglement]
+\label{thm:min-dimension}
+\lean{NPTEnt.exists_npt_undistillable_iff_three_le, NPTEnt.exists_npt_bound_entangled_iff_three_le}
+\leanok
+\uses{thm:all-d-ge-4,thm:qutrit-choi,thm:operational-equivalence}
+For every integer $d\ge 0$, the following are equivalent:
+\begin{enumerate}
+  \item $d\ge 3$;
+  \item there exists an NPT density matrix $\sigma$ on $\mathbb{C}^d\otimes\mathbb{C}^d$ that is finite-copy undistillable;
+  \item there exists an NPT entangled density matrix $\sigma$ on $\mathbb{C}^d\otimes\mathbb{C}^d$ that is finite-copy undistillable, operationally undistillable, and satisfies $E_D^{\mathcal{P}}(\sigma) = 0$ for every protocol class $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leanok
+If $d\le 2$, every NPT state on $\mathbb{C}^d\otimes\mathbb{C}^d$ already has a Schmidt-rank-at-most-$2$ negative witness for its partial transpose and is therefore $1$-distillable, ruling out finite-copy undistillability. Conversely, for $d = 3$ take $\rho_{3,-1/1850}$ from Theorem~\ref{thm:qutrit-choi}, and for $d\ge 4$ take the coordinate-embedded state $(V\otimes V)\rho_4(V\otimes V)^\dagger$ from Theorem~\ref{thm:all-d-ge-4}; in every case $d\ge 3$, Theorem~\ref{thm:operational-equivalence} upgrades finite-copy undistillability to operational undistillability and $E_D^{\mathcal{P}}(\sigma) = 0$ across $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$.
+\end{proof}
