@@ -26,6 +26,9 @@ private noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ 
 /-- The qutrit Werner state with swap expectation `-1/5000`. -/
 noncomputable def three := form 3 15001 5003 120000
 
+/-- The qutrit endpoint with swap expectation `-1/2000`. -/
+noncomputable def threeEndpoint := form 3 6001 2003 48000
+
 /-- The four-dimensional Werner state prepared with the seventh symmetric power. -/
 noncomputable def four := form 4 399 100 5984
 
@@ -109,6 +112,21 @@ theorem three_npt : ¬ Matrix.IsPPT three := by
   have e := h.dotProduct_mulVec_nonneg (diagonal 3)
   rw [three_eigen, dotProduct_smul, dot_diagonal] at e
   norm_num [smul_eq_mul, Complex.le_def] at e
+
+/-- The stronger qutrit endpoint is a normalized state. -/
+theorem threeEndpoint_density : threeEndpoint.PosSemidef ∧ threeEndpoint.trace = 1 :=
+  ⟨form_pos _ _ _ _ (by decide), by norm_num [threeEndpoint, trace_form]⟩
+
+/-- The negative partial-transpose eigenvalue at the qutrit endpoint. -/
+theorem threeEndpoint_eigen : partialTransposeRight threeEndpoint *ᵥ diagonal 3 =
+    (-(6000 : ℂ)⁻¹) • diagonal 3 := by norm_num [threeEndpoint, eigen_form]
+
+theorem threeEndpoint_npt : ¬ Matrix.IsPPT threeEndpoint := by
+  rw [Matrix.isPPT_iff_partialTransposeRight_posSemidef]
+  intro h
+  have he := h.dotProduct_mulVec_nonneg (diagonal 3)
+  rw [threeEndpoint_eigen, dotProduct_smul, dot_diagonal] at he
+  norm_num [smul_eq_mul, Complex.le_def] at he
 
 /-- The four-dimensional state is NPT. -/
 theorem four_npt : ¬ Matrix.IsPPT four := by
