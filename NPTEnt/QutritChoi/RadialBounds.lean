@@ -103,20 +103,5 @@ theorem mass_le_budget (L : List Sector) (h : Fin 12) (g : Fin 33) :
     rw [mass_path]
     exact one_le_sum (pathNorm (norms w) w.paths[i] w.paths[j]) g
 
-def fastBudget (w : Sector) : ℕ :=
-  let values := indices.map (norms w)
-  budgetWith w fun m ↦
-    let j := position m
-    if indices[j]? = some m then values[j]?.getD 0 else norms w m
-
-theorem fastBudget_eq (w : Sector) : fastBudget w = budgetWith w (norms w) := by
-  apply congrArg (budgetWith w)
-  funext m
-  dsimp only
-  split
-  · rename_i h
-    simp [Array.getElem?_map,h]
-  · rfl
-
 end
 end NPTEnt.QutritChoi.Jet

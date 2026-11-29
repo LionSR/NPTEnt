@@ -26,13 +26,4 @@ theorem split_weights {X : Type*} [AddCommMonoid X] (f : Sampled → X) :
   rw [← partition_full,sum_parts,partition,List.map_map,← sum_finRange]
   rfl
 
-def budgetBlock (b : Fin 28) : ℕ := ((weightBatch b.val).map fun C ↦ fastBudget C.weight).sum
-
-theorem budget_total :
-    (Data.sectors.toList.map fun w ↦ budgetWith w (norms w)).sum = ∑ b, budgetBlock b := by
-  rw [← sampled_weights,List.map_map]
-  unfold budgetBlock
-  rw [← split_weights]
-  simp only [Function.comp_def,fastBudget_eq]
-
 end NPTEnt.QutritChoi.Jet

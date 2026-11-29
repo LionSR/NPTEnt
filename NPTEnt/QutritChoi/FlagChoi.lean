@@ -61,7 +61,7 @@ theorem joint_split (x y : ι → Vector) : joint x y = marked x y diagonalProdu
   by_cases hab : a=b <;> by_cases hcd : c=d <;> by_cases hac : a=c <;> by_cases hbd : b=d <;>
     simp_all only [joint,bipartiteTensor_apply,leftChoi,rightChoi,flagMatrix,leftFixed,rightFixed,
       marked,matched,testAt,offDiagonal,diagonalProduct,ite_true,ite_false,product_sample,
-      map_zero,Rat.cast_zero,Rat.cast_mul,and_self,and_true,and_false,false_and,
+      map_zero,Rat.cast_zero,Rat.cast_mul,and_self,and_true,and_false,
       not_true_eq_false,not_false_eq_true,zero_mul,mul_zero,zero_add,add_zero]
 
 def witness (x y : ι → Vector) : Matrix (Whole ι) (Whole ι) ℂ :=
@@ -79,6 +79,7 @@ private theorem marked_sub (x y : ι → Vector) (F G : Flag → Flag → Kernel
   ext i j
   by_cases h : matched i.1 ∧ matched j.1 <;> simp [Matrix.sub_apply,marked,h]
 
+omit [Fintype ι] in
 theorem add_eq (x y : ι → Vector) :
     joint x y + witness x y = marked x y (physicalTarget .total) + offDiagonal x y := by
   rw [joint_split,witness,marked_sub]
@@ -86,6 +87,7 @@ theorem add_eq (x y : ι → Vector) :
   rw [marked_sub,marked_add]
   abel
 
+omit [Fintype ι] in
 theorem sub_eq (x y : ι → Vector) :
     joint x y - witness x y = marked x y Seed.difference + offDiagonal x y := by
   rw [joint_split,witness,marked_sub]

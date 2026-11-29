@@ -59,7 +59,7 @@ theorem sub_column (w : Node →₀ ℚ) (i : Whole ↥w.support) (a : Aux ↥w.
   rw [sub_eq,Matrix.add_apply]
   have hm : matched (a,a) := rfl
   by_cases h : matched i.1 <;>
-    simp only [marked,offDiagonal,h,hm,and_self,and_true,false_and,ite_true,ite_false,not_true_eq_false,and_false,
+    simp only [marked,offDiagonal,h,hm,and_self,and_true,ite_true,ite_false,not_true_eq_false,and_false,
       add_zero,test_joined]
   rfl
 

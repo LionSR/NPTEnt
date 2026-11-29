@@ -39,6 +39,14 @@ jobs:
         run: lake build NPTEnt.Main
       - name: Check the independent four-dimensional certificate tables in sequence
         run: sh scripts/build_four_choi.sh
+      - name: Check the qutrit Choi tables in sequence
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          lake build NPTEnt.QutritChoi.DiagonalSeed
+          lake build NPTEnt.QutritChoi.Scores.Part27
+          lake build NPTEnt.QutritChoi.Readings.Part11
+          lake build NPTEnt.QutritChoi
       - name: Build
         run: lake build
       - name: Test verification guards
@@ -64,11 +72,13 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/qutrit-verifier"
           "$RUNNER_TEMP/qutrit-verifier/bin/pip" install numpy python-flint
           "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_multiplicity.py
-      - name: Check both rational NPT qutrit certificates
+      - name: Check the rational qutrit certificates and the full polynomial identities
         run: |
           "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/test_qutrit_flag_blocks.py
           "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_flags.py
           "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_44.json
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_flags.py data/certificates/qutrit_flags_2000.json
+          "$RUNNER_TEMP/qutrit-verifier/bin/python" -B scripts/check_qutrit_pieri.py
       - uses: ./.github/actions/blueprint-env
       - name: Generate bibliography and declaration index
         run: |

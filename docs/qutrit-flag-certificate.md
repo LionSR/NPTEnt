@@ -1,18 +1,18 @@
 # A qutrit Werner state from two equivalent auxiliary summands
 
-Let $F$ exchange the two copies of $V=\mathbb C^3$. The state
+Let $F$ exchange the two copies of $V=\mathbb C^3$, and write
+$f=\operatorname{Tr}(F\rho)$ for the swap expectation of a Werner state.
+For every $-1/2000\le f<0$, the normalized qutrit Werner state has negative
+partial transpose and is undistillable at every finite copy number. At the
+left endpoint the state is
 $$
-                  \rho=\frac{15001 I-5003 F}{120000}
+                  \rho=\frac{6001 I-2003 F}{48000}.
 $$
-has swap expectation $-1/5000$. Its partial transpose has eigenvalue
-$-1/15000$ on the maximally entangled line. A single auxiliary Choi form
-satisfies the three order inequalities and the seed equation for this
-preparation. The tensor-power criterion therefore gives undistillability at
-every finite copy number. The density and the negative eigenvalue are proved
-in Lean. For qutrits, the all-copy conclusion uses the rational Choi
-verification and the highest-weight argument below. Its complete translation
-into Lean remains open.
-[Lean state](../NPTEnt/LowerWerner.lean) · [Exact verifier](../scripts/check_qutrit_flags.py)
+Its partial transpose has eigenvalue $-1/6000$ on the maximally entangled
+line. Lean proves the endpoint by exhibiting a single Choi witness on the
+full physical space. A separable operation then gives every other state in
+the interval.
+[All-copy theorem](../NPTEnt/QutritChoi.lean) · [Werner states](../NPTEnt/LowerWerner.lean)
 
 The auxiliary representation is
 $R=\operatorname{Sym}^p(V)\otimes\mathbb C^2$, with trivial action on
@@ -150,16 +150,28 @@ absolute coefficients is strictly smaller than the base. Equality of the
 two integer evaluations therefore implies equality of the radial
 polynomials. Lean checks all four flag entries of all three forms in
 each of the 33 diagrams and identifies the positive sums on the full
-physical space. [Physical Choi forms](../NPTEnt/QutritChoi/PhysicalForms.lean)
+physical space. [Physical Choi forms](../NPTEnt/QutritChoi/PhysicalForms.lean) ·
 [Full seed equation](../NPTEnt/QutritChoi/DiagonalSeed.lean) ·
 [Full polynomial verification](../scripts/check_qutrit_pieri.py)
 
-Local replacement by the maximally mixed product state gives the entire
-interval from $-1/2000$ to $1/3$. A separable operation on any number of
-copies of a mixture composes with this replacement on each copy. Lean
-proves that undistillability of the endpoint implies undistillability for
-every $-1/2000\le f<0$.
-[Interval theorem](../NPTEnt/QutritChoi/Interval.lean)
+One finite family of rational point evaluations realizes the seed on both
+local inputs. In these coordinates the local Choi matrices are positive,
+the joint map factors on tensor products, and the same seed annihilates
+$J-Q$ and prepares $1540(54!)^2\rho$. These are the hypotheses of the
+tensor-power Choi criterion, so no finite number of copies of $\rho$ is
+distillable.
+[Finite seed](../NPTEnt/QutritChoi/FinitePreparation.lean) ·
+[Matrix kernel equation](../NPTEnt/QutritChoi/MatrixSeed.lean) ·
+[Prepared operator](../NPTEnt/QutritChoi/MatrixPreparation.lean)
+
+Replacing the two systems by independent maximally mixed qutrits with
+probability $1-t$ gives swap expectation $-t/2000+(1-t)/3$. Any
+distillation from copies of this mixture would compose with the local
+replacement on each copy to distill the endpoint. Taking the negative part
+of the resulting interval gives $-1/2000\le f<0$, including the two
+earlier rational examples in the table.
+[Local mixing](../NPTEnt/QutritChoi/Interval.lean) ·
+[Interval theorem](../NPTEnt/QutritChoi.lean)
 
 With python-flint and NumPy installed, the following commands check the certificates.
 
