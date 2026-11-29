@@ -18,3 +18,6 @@ import NPTEnt.QutritChoi.WeightExpansion
 import NPTEnt.QutritChoi.Templates.P22
 import NPTEnt.QutritChoi.DiagonalSeed
 import NPTEnt.QutritChoi.Quadrature
+import NPTEnt.QutritChoi.Preparation
+import NPTEnt.QutritChoi.AngularPath
+import NPTEnt.QutritChoi.BatchScores

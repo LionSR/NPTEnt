@@ -138,7 +138,11 @@ on the full physical space. Lean also proves the two seed equations for
 the explicit physical difference form. In each of its 1,772 diagrams the
 contraction pairs at most two exceptional output vectors. The other vector
 slots contribute a factorial. The 56 batches each contain at most 32
-diagrams. The equality between this physical form and the positive sum of
+diagrams. For the product preparation Lean proves the double contraction
+with the same seed. Its unnormalized value is $1540(54!)^2$ times the
+Werner kernel at $f=-1/2000$.
+[Double contraction](../NPTEnt/QutritChoi/Preparation.lean)
+ The equality between this physical form and the positive sum of
 Pieri kernels still has to be established in Lean.
 [Full seed equation](../NPTEnt/QutritChoi/DiagonalSeed.lean) ·
 [Full polynomial verification](../scripts/check_qutrit_pieri.py)
