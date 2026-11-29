@@ -70,6 +70,8 @@ DECLARATIONS = [
     "NPTEnt.LowerWerner.threeEndpoint_npt",
     "NPTEnt.QutritChoi.Data.lifted_positive",
     "NPTEnt.QutritChoi.Sector.expanded",
+    "NPTEnt.QutritChoi.Seed.kernel",
+    "NPTEnt.QutritChoi.finite_seed",
     "NPTEnt.QutritChoi.qutrit_interval_of_endpoint",
     "NPTEnt.LowerWerner.four_npt",
     "NPTEnt.LowerWerner.five_npt",

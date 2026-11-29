@@ -134,8 +134,13 @@ the two input species on each side gives the input partial transpose.
 Contracting each row of the difference form 54 times gives zero. Applying
 the normalized contraction on both sides of the preparation gives
 $1540(6001I-2003F)/48000$. These identities are checked as polynomials
-on the full physical space. The complete Lean identification with the
-Choi certificate is still in progress.
+on the full physical space. Lean also proves the two seed equations for
+the explicit physical difference form. In each of its 1,772 diagrams the
+contraction pairs at most two exceptional output vectors. The other vector
+slots contribute a factorial. The 56 batches each contain at most 32
+diagrams. The equality between this physical form and the positive sum of
+Pieri kernels still has to be established in Lean.
+[Full seed equation](../NPTEnt/QutritChoi/DiagonalSeed.lean) ·
 [Full polynomial verification](../scripts/check_qutrit_pieri.py)
 
 Local replacement by the maximally mixed product state gives the entire

@@ -16,3 +16,5 @@ import NPTEnt.QutritChoi.Certificate
 import NPTEnt.QutritChoi.Interval
 import NPTEnt.QutritChoi.WeightExpansion
 import NPTEnt.QutritChoi.Templates.P22
+import NPTEnt.QutritChoi.DiagonalSeed
+import NPTEnt.QutritChoi.Quadrature
