@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "NPTEnt: Lean 4 Formalization of NPT Bound Entanglement"
+message: "If you use NPTEnt in your research or formalization, please cite this repository."
+type: software
+authors:
+  - family-names: Lu
+    given-names: Sirui
+    affiliation: "Max-Planck-Institut für Quantenoptik and Munich Center for Quantum Science and Technology"
+repository-code: "https://github.com/LionSR/NPTEnt"
+url: "https://sirui-lu.com/NPTEnt/"
+license: Apache-2.0
+date-released: "2026-12-17"
+keywords:
+  - Lean 4
+  - quantum entanglement
+  - bound entanglement
+  - negative partial transpose
+  - Werner states
+  - formal verification
