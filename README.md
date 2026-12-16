@@ -102,6 +102,14 @@ The verification scripts confirm that the Lean proofs contain no unfinished step
 - P. Horodecki, Ł. Rudnicki, and K. Życzkowski, *Five open problems in quantum information theory*, PRX Quantum 3, 010101 (2022). [doi:10.1103/PRXQuantum.3.010101](https://doi.org/10.1103/PRXQuantum.3.010101)
 - Islam Faisal, *Bound Entanglement with Negative Partial Transpose Exists*, [arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1) (2026).
 
+## Citations & Downstream Use
+
+If you use NPTEnt in your research or formalization, use GitHub's **Cite this repository** button (backed by [`CITATION.cff`](CITATION.cff)).
+
+- **Parallel literature & reception:** acknowledged alongside parallel extensions following Islam Faisal's `d = 8` NPT bound-entanglement breakthrough ([arXiv:2611.34921](https://arxiv.org/abs/2611.34921)), highlighted in [Jens Eisert's overview thread](https://x.com/jenseisert/status/2128124612210725167), and inspected as prior art for two-qutrit coordinate-code equivalences in [`cole-dexter/research`](https://github.com/cole-dexter/research/blob/main/notes/werner-followup/priority-review.md).
+
+See the full impact and source catalog at [sirui-lu.com/projects/nptent/impact/](https://sirui-lu.com/projects/nptent/impact/).
+
 ## License
 
 Repository code is released under the [Apache License 2.0](LICENSE). Started from [oh-my-formalization](https://github.com/LionSR/oh-my-formalization).
