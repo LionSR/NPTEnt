@@ -49,6 +49,9 @@ The main operational and structural results established here for `Werner.rho` ar
    distillable entanglement rate `distillableEntanglement P` across every protocol class `P`
    between finite-round LOCC and the closure of separable channels
    (`npt_distillableEntanglement_superadditive`, `npt_distillableEntanglement_nonconvex`).
+6. Existence of bound entanglement with non-positive partial transpose, in the form of the
+   proposition `QuantumInfo.NPTBoundEntanglementConjecture` of QICLean
+   (`nptBoundEntanglementConjecture`).
 -/
 
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Kronecker
@@ -606,5 +609,20 @@ theorem npt_bound_entangled :
     not_isOperationallyDistillable_isSeparableTPChannelClosure_rho,
     distillableEntanglement_isBipartiteLOCCClosure_rho_eq_zero,
     distillableEntanglement_isSeparableTPChannelClosure_rho_eq_zero⟩
+
+/-- **Bound entanglement with non-positive partial transpose exists:** some bipartite
+positive semidefinite matrix has a partial transpose that is not positive semidefinite and
+is undistillable at every finite copy number. The witness is the dimension-8 Werner state
+`Werner.rho`.
+
+This is the proposition that QICLean states as `QuantumInfo.NPTBoundEntanglementConjecture`
+(DiVincenzo, Shor, Smolin, Terhal, Thapliyal, arXiv:quant-ph/9910026, Section II; Dür,
+Cirac, Lewenstein, Bruß, arXiv:quant-ph/9910022). It is written out here because that
+definition is more recent than the revision of QICLean this library is built against. -/
+theorem nptBoundEntanglementConjecture :
+    ∃ (d d' : ℕ) (ρ : Matrix (Fin d × Fin d') (Fin d × Fin d') ℂ),
+      ρ.PosSemidef ∧ ¬ Matrix.IsPPT ρ ∧ QuantumInfo.IsFiniteCopyUndistillable ρ :=
+  ⟨8, 8, Werner.rho, Werner.rho_posSemidef, Werner.rho_not_isPPT,
+    isFiniteCopyUndistillable_rho⟩
 
 end NPTEnt.Main

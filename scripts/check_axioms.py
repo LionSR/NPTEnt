@@ -26,6 +26,7 @@ DECLARATIONS = [
     "NPTEnt.Main.npt_distillableEntanglement_superadditive",
     "NPTEnt.Main.npt_distillableEntanglement_nonconvex",
     "NPTEnt.Main.npt_bound_entangled",
+    "NPTEnt.Main.nptBoundEntanglementConjecture",
     "QuantumInfo.isNDistillable_iff_exists_filter_twoQubit_nppt",
     "QuantumInfo.isFiniteCopyUndistillable_iff_not_isFiniteCopyDistillable",
     "QuantumInfo.SeparableOperation.map_tensorCopies_bipartiteCopies",
