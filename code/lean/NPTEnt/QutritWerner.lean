@@ -22,10 +22,10 @@ variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq
 private def liftColumn (x : α → ℂ) := Matrix.conjVecTensorId β (star x)
 
 private theorem entry_compression (C : Matrix α α ℂ →ₗ[ℂ] Matrix β β ℂ) (x y : α → ℂ) :
-    (liftColumn (β := β) x)ᴴ * Matrix.partialTransposeFst (Matrix.rectangularChoi C) *
+    (liftColumn (β := β) x)ᴴ * Matrix.partialTransposeLeft (Matrix.rectangularChoi C) *
       liftColumn y = C (Matrix.vecMulVec y (star x)) := by
   rw [← Matrix.rectangularChoi_comp_transpose, liftColumn, liftColumn,
-    Matrix.conjTranspose_conjVecTensorId_mul_rectangularChoi_mul]
+    Matrix.conjTranspose_conjVecTensorId_mul_mul, Matrix.operatorSchmidtMap_rectangularChoi]
   simp only [LinearMap.comp_apply, star_star]
   congr 1
   ext i j
@@ -36,7 +36,7 @@ private theorem plane_compression (C : Matrix α α ℂ →ₗ[ℂ] Matrix β β
     (h : (Matrix.fromBlocks (C (Matrix.vecMulVec x (star x))) (C (Matrix.vecMulVec y (star x)))
       (C (Matrix.vecMulVec x (star y))) (C (Matrix.vecMulVec y (star y)))).PosSemidef) :
     let V := Matrix.fromCols (liftColumn (β := β) x) (liftColumn (β := β) y)
-    (Vᴴ * Matrix.partialTransposeFst (Matrix.rectangularChoi C) * V).PosSemidef := by
+    (Vᴴ * Matrix.partialTransposeLeft (Matrix.rectangularChoi C) * V).PosSemidef := by
   dsimp only
   rwa [Matrix.conjTranspose_fromCols_eq_fromRows_conjTranspose, Matrix.fromRows_mul,
     Matrix.fromRows_mul_fromCols, entry_compression, entry_compression, entry_compression,
@@ -63,14 +63,14 @@ private theorem paired_choi (a b c d : Word) :
   ring
 
 private theorem partialTranspose_copies (s : ℕ) :
-    Matrix.partialTransposeFst
+    Matrix.partialTransposeLeft
       (Matrix.rectangularChoi (Matrix.piTensorMap (fun _ : Fin s ↦ twoCopyMap))) =
       ((88 : ℂ) ^ s) • wernerPower s := by
   ext ⟨x, a⟩ ⟨y, b⟩
-  rw [Matrix.partialTransposeFst_apply, Matrix.rectangularChoi_piTensorMap]
+  rw [Matrix.partialTransposeLeft_apply, Matrix.rectangularChoi_piTensorMap]
   simp only [Matrix.submatrix_apply, Matrix.piKronecker_apply,
     Equiv.arrowProdEquivProdArrow_symm_apply, Matrix.smul_apply, smul_eq_mul]
-  simp only [twoCopyMap, Matrix.rectangularChoi_leftInverse_operatorSchmidtMap, paired_choi,
+  simp only [twoCopyMap, Matrix.rectangularChoi_operatorSchmidtMap, paired_choi,
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, wernerPower]
 
 private theorem witness_of_reverse (s : ℕ) (w v : (Fin s → Word) → ℂ)

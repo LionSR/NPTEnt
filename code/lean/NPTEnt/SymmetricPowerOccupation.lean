@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import NPTEnt.LowerWerner
+import NPTEnt.MatrixLemmas
 import QICLean.Channel.Entanglement.BipartiteChoi
 
 /-!

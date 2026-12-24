@@ -132,7 +132,7 @@ def generate_modules() -> dict:
 
     modules = {}
     modules[OUT_DIR / f"{SMALL_MODULE}.lean"] = proof_module(
-        "QICLean.Analysis.Order.RationalCertificate",
+        "NPTEnt.RationalCertificate",
         "Kernel-Checked Canonical S_8-Orbit Blocks: Sizes 1, 3, 6, 22",
         [
             "The canonical S_8-orbit representative blocks of sizes 1, 3, 6 and 22 for each of",

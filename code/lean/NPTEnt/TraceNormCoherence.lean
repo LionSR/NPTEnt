@@ -20,7 +20,7 @@ theorem traceNorm_coherence_le
     (hX₀ : X₀.PosSemidef) (hX₁ : X₁.PosSemidef)
     (hY₀ : Y₀.PosSemidef) (hY₁ : Y₁.PosSemidef) :
     let R := QuantumInfo.bipartiteCopies N Werner.rho
-    rectangularTraceNorm (CFC.sqrt (X₀ ⊗ₖ Y₀) * R * CFC.sqrt (X₁ ⊗ₖ Y₁)) ≤
+    traceNorm (CFC.sqrt (X₀ ⊗ₖ Y₀) * R * CFC.sqrt (X₁ ⊗ₖ Y₁)) ≤
       Real.sqrt (Real.sqrt
         (((X₀ ⊗ₖ Y₀) * R).trace.re * ((X₀ ⊗ₖ Y₁) * R).trace.re *
           ((X₁ ⊗ₖ Y₀) * R).trace.re * ((X₁ ⊗ₖ Y₁) * R).trace.re)) := by

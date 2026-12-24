@@ -31,10 +31,8 @@ theorem exists_npt_undistillable_iff_three_le (d : ℕ) :
   · rintro ⟨ρ,hρ,_,hnpt,hu⟩
     by_contra! hd
     have hc : Fintype.card (Fin d) ≤ 2 := by simpa using (show d ≤ 2 by omega)
-    have hp : ¬ (partialTransposeFst ρ).PosSemidef := by
-      rw [partialTransposeFst_eq_partialTransposeLeft]
-      exact hnpt
-    have h₁ := (isNDistillable_one_iff_not_partialTransposeFst_posSemidef_of_card_le_two
+    have hp : ¬ (partialTransposeLeft ρ).PosSemidef := hnpt
+    have h₁ := (isNDistillable_one_iff_not_partialTransposeLeft_posSemidef_of_card_le_two
       hρ.isHermitian (Or.inl hc)).mpr hp
     exact (isNUndistillable_iff_not_isNDistillable 1 ρ).mp (hu 1) h₁
   · intro hd

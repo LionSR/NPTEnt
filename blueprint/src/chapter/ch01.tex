@@ -30,7 +30,7 @@ Applied to Choi matrices, Lemma~\ref{lem:tensor-interval} gives the same tensor 
 
 \begin{lemma}[Off-diagonal agreement]
 \label{lem:cp-agreement}
-\lean{IsKrausCP.map_vecMulVec_right_eq_zero, IsKrausCP.map_vecMulVec_left_eq_zero}
+\lean{IsCPMap.map_vecMulVec_right_eq_zero, IsCPMap.map_vecMulVec_left_eq_zero}
 \leanok
 Let $\mathcal{D} : \mathcal{L}(\mathcal{H}_{\mathrm{in}}) \to \mathcal{L}(\mathcal{H}_{\mathrm{out}})$ be a completely positive map and let $\ket{u}\in\mathcal{H}_{\mathrm{in}}$ be a vector. If $\mathcal{D}(\ketbra{u}{u}) = 0$, then
 \[
@@ -161,7 +161,7 @@ The operation $S$ is \emph{trace-nonincreasing} if $\sum_{\alpha\in I} (A_\alpha
 
 \begin{lemma}[Separable-operation calculus]
 \label{lem:sep-op-comp}
-\lean{QuantumInfo.SeparableOperation.isKrausCP_map, QuantumInfo.SeparableOperation.map_id, QuantumInfo.SeparableOperation.comp, QuantumInfo.SeparableOperation.map_comp, QuantumInfo.SeparableOperation.map_comp_eq, KrausFamily.trace_map, KrausFamily.trace_map_le}
+\lean{QuantumInfo.SeparableOperation.isCPMap_map, QuantumInfo.SeparableOperation.map_id, QuantumInfo.SeparableOperation.comp, QuantumInfo.SeparableOperation.map_comp, KrausFamily.trace_map, KrausFamily.trace_map_le}
 \leanok
 \uses{def:sep-op}
 For every product-Kraus separable operation $S$, the map $\Lambda_S$ is completely positive. The singleton pair $(I_A, I_B)$ induces the identity map, and composable operations $S, T$ compose to $T\circ S$ indexed by $I_T\times I_S$ with local operators $(A'_\beta A_\alpha, B'_\beta B_\alpha)$ and $\Lambda_{T\circ S} = \Lambda_T\circ\Lambda_S$. Trace-preserving operations satisfy $\Tr(\Lambda_S(X))=\Tr(X)$ for every operator $X$, and trace-nonincreasing operations satisfy $\Tr(\Lambda_S(\sigma))\le\Tr(\sigma)$ for every positive semidefinite operator $\sigma$.
@@ -215,7 +215,7 @@ We now connect finite-copy distillability~\cite{Dur2000Distillability} to operat
 
 \begin{definition}[Finite-copy undistillability]
 \label{def:finite-copy-undistillable}
-\lean{QuantumInfo.IsNDistillable, QuantumInfo.IsNUndistillable, QuantumInfo.IsFiniteCopyDistillable, QuantumInfo.IsFiniteCopyUndistillable, QuantumInfo.isFiniteCopyUndistillable_of_partialTransposeFst_posSemidef}
+\lean{QuantumInfo.IsNDistillable, QuantumInfo.IsNUndistillable, QuantumInfo.IsFiniteCopyDistillable, QuantumInfo.IsFiniteCopyUndistillable, QuantumInfo.isFiniteCopyUndistillable_of_partialTransposeLeft_posSemidef}
 \leanok
 For a bipartite operator $\sigma$ on $\mathcal{H}_A\otimes\mathcal{H}_B$ and an integer $K\ge 1$, write $(\sigma^{\otimes K})^{\Gamma_A}$ for the partial transpose on Alice's $K$-copy subsystem in party-major coordinates. The operator $\sigma$ is \emph{$K$-distillable} if $K>0$ and there exists a vector $\ket{\psi}\in\mathcal{H}_A^{\otimes K}\otimes\mathcal{H}_B^{\otimes K}$ of Schmidt rank at most $2$ such that $\operatorname{Re}\bra{\psi}(\sigma^{\otimes K})^{\Gamma_A}\ket{\psi} < 0$, and \emph{$K$-undistillable} otherwise. It is \emph{finite-copy distillable} if it is $K$-distillable for some $K\ge 1$, and \emph{finite-copy undistillable} if it is $K$-undistillable for every $K\ge 1$. Every PPT operator ($\sigma^{\Gamma_A}\succeq 0$) is finite-copy undistillable.
 \end{definition}
@@ -279,7 +279,7 @@ Suppose $\sigma$ were $N$-distillable for some integer $N\ge 1$. Lemma~\ref{lem:
 
 \begin{theorem}[Operational LOCC distillability equivalence and closure]
 \label{thm:operational-equivalence}
-\lean{Matrix.rectangularTraceNorm_sub_omegaProj_le_two_sqrt, QuantumCircuit.IsOperationallyDistillable, QuantumCircuit.IsBipartiteLOCCClosure, QuantumCircuit.IsSeparableTPChannelClosure, QuantumCircuit.exists_finiteRoundLOCC_isotropic_gt_of_isNDistillable, QuantumCircuit.isOperationallyDistillable_isBipartiteFiniteRoundLOCC_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isBipartiteLOCCClosure_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isSeparableTPChannel_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isSeparableTPChannelClosure_iff_isFiniteCopyDistillable, QuantumCircuit.distillableEntanglement_isBipartiteLOCCClosure_eq_zero_of_uniformBellOverlapCap, QuantumCircuit.distillableEntanglement_eq_zero_of_isFiniteCopyUndistillable}
+\lean{Matrix.traceNorm_sub_omegaProj_le_two_sqrt, QuantumCircuit.IsOperationallyDistillable, QuantumCircuit.IsBipartiteLOCCClosure, QuantumCircuit.IsSeparableTPChannelClosure, QuantumCircuit.exists_finiteRoundLOCC_isotropic_gt_of_isNDistillable, QuantumCircuit.isOperationallyDistillable_isBipartiteFiniteRoundLOCC_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isBipartiteLOCCClosure_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isSeparableTPChannel_iff_isFiniteCopyDistillable, QuantumCircuit.isOperationallyDistillable_isSeparableTPChannelClosure_iff_isFiniteCopyDistillable, QuantumCircuit.distillableEntanglement_isBipartiteLOCCClosure_eq_zero_of_uniformBellOverlapCap, QuantumCircuit.distillableEntanglement_eq_zero_of_isFiniteCopyUndistillable}
 \leanok
 \uses{lem:zero,lem:locc,def:finite-copy-undistillable,lem:two-qubit-filter,lem:recurrence-amplification}
 Let $\sigma$ be a bipartite density operator and let $\mathcal{P}$ be any protocol class with $\mathrm{LOCC}_{\mathbb{N}} \subseteq \mathcal{P} \subseteq \overline{\mathrm{SEP}}$, where $\overline{\mathrm{LOCC}}$ and $\overline{\mathrm{SEP}}$ denote the sequential pointwise closures of finite-round adaptive LOCC and trace-preserving separable operations~\cite{Dur2000Distillability,Lewenstein2000Primer,Piroli2021LOCC}. Then $\sigma$ is finite-copy distillable if and only if $\sigma$ is operationally distillable under $\mathcal{P}$, meaning that for every $\varepsilon > 0$ there exists an integer $N\ge 1$ such that

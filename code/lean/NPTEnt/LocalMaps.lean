@@ -5,6 +5,7 @@ Authors: The NPTEnt contributors
 -/
 import NPTEnt.Werner
 import QICLean.Algebra.Kronecker.TensorMap
+import QICLean.Channel.KrausMap.KrausCPTP
 import QICLean.Channel.KrausMap.LocalizedKrausCPTP
 import QICLean.Channel.Entanglement.ReverseBlockCriterion
 
@@ -119,8 +120,8 @@ theorem rectangularChoi_L_posSemidef :
     ((one_sub_swapMatrix_posSemidef 8).smul (show (0 : ℂ) ≤ 3 by norm_num))
 
 /-- The local map `L` is completely positive. -/
-theorem L_isKrausCP : IsKrausCP L :=
-  (Matrix.isKrausCP_iff_rectangularChoi_posSemidef L).mpr rectangularChoi_L_posSemidef
+theorem L_isKrausCP : IsCPMap L :=
+  (Matrix.isCPMap_iff_rectangularChoi_posSemidef L).mpr rectangularChoi_L_posSemidef
 
 /-- The unnormalized input-first Choi matrix of `M` is `18 I + 37 |u⟩⟨u|`. -/
 theorem rectangularChoi_M :
@@ -146,8 +147,8 @@ theorem rectangularChoi_M_posSemidef :
     ((Matrix.posSemidef_vecMulVec_self_star Werner.u).smul (show (0 : ℂ) ≤ 37 by norm_num))
 
 /-- The local map `M` is completely positive. -/
-theorem M_isKrausCP : IsKrausCP M :=
-  (Matrix.isKrausCP_iff_rectangularChoi_posSemidef M).mpr rectangularChoi_M_posSemidef
+theorem M_isKrausCP : IsCPMap M :=
+  (Matrix.isCPMap_iff_rectangularChoi_posSemidef M).mpr rectangularChoi_M_posSemidef
 
 /-- Proper tensor-product action: `C (X ⊗ₖ Y) = L X ⊗ₖ M Y`. -/
 theorem C_kronecker (X Y : Matrix (Fin 8) (Fin 8) ℂ) :
@@ -159,20 +160,17 @@ theorem C_kronecker (X Y : Matrix (Fin 8) (Fin 8) ℂ) :
 private theorem idTensorMapLM_isKrausCP
     {α β δ : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     [Fintype δ] [DecidableEq δ]
-    {S : Matrix α α ℂ →ₗ[ℂ] Matrix β β ℂ} (hS : IsKrausCP S) :
-    IsKrausCP (Matrix.idTensorMapLM (δ := δ) S) := by
-  change IsKrausCP
+    {S : Matrix α α ℂ →ₗ[ℂ] Matrix β β ℂ} (hS : IsCPMap S) :
+    IsCPMap (Matrix.idTensorMapLM (δ := δ) S) := by
+  change IsCPMap
     (equivReindexMap (Equiv.prodComm β δ) ∘ₗ Matrix.tensorMapIdLM S ∘ₗ
       equivReindexMap (Equiv.prodComm δ α))
-  exact isKrausCP_comp
-    (isKrausCP_comp
-      (equivReindexMap_isKrausCPTP (Equiv.prodComm δ α)).isKrausCP
-      (Matrix.tensorMapIdLM_isKrausCP hS))
-    (equivReindexMap_isKrausCPTP (Equiv.prodComm β δ)).isKrausCP
+  exact (equivReindexMap_isChannel (Equiv.prodComm β δ)).cp.comp
+    ((Matrix.tensorMapIdLM_isCPMap hS).comp (equivReindexMap_isChannel (Equiv.prodComm δ α)).cp)
 
 /-- The tensor-product map `C = L ⊗ M` is completely positive. -/
-theorem C_isKrausCP : IsKrausCP C :=
-  isKrausCP_comp (idTensorMapLM_isKrausCP M_isKrausCP) (Matrix.tensorMapIdLM_isKrausCP L_isKrausCP)
+theorem C_isKrausCP : IsCPMap C :=
+  (Matrix.tensorMapIdLM_isCPMap L_isKrausCP).comp (idTensorMapLM_isKrausCP M_isKrausCP)
 
 private theorem single_prod_eq_kronecker (a b c d : Fin 8) :
     Matrix.single (a, b) (c, d) (1 : ℂ) =

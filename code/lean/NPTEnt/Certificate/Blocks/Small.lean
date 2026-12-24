@@ -3,7 +3,7 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Analysis.Order.RationalCertificate
+import NPTEnt.RationalCertificate
 
 /-!
 # Kernel-Checked Canonical S_8-Orbit Blocks: Sizes 1, 3, 6, 22

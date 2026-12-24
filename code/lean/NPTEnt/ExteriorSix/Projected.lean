@@ -217,7 +217,7 @@ def inputTransposeSector (r : Ix) : ℤ :=
 
 theorem Q_partialTranspose_support (r c : Ix)
     (h : inputTransposeSector r ≠ inputTransposeSector c) :
-    partialTransposeFst Q r c = 0 := by
+    partialTransposeLeft Q r c = 0 := by
   change Q (c.1,r.2) (r.1,c.2) = 0
   apply Q_support
   intro he

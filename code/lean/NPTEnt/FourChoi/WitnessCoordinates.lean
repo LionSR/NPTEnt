@@ -76,6 +76,6 @@ theorem physical_scale (c : ℤ) (K : Kernel) :
   simp only [zsmul_eq_mul,Rat.cast_mul,Rat.cast_intCast]
 
 theorem pt_scale (c : ℂ) (A : Matrix Index Index ℂ) :
-    Matrix.partialTransposeFst (c • A) = c • Matrix.partialTransposeFst A := rfl
+    Matrix.partialTransposeLeft (c • A) = c • Matrix.partialTransposeLeft A := rfl
 
 end NPTEnt.FourChoi

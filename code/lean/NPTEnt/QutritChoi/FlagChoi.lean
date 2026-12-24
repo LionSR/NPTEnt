@@ -94,14 +94,14 @@ theorem sub_eq (x y : ι → Vector) :
   abel
 
 theorem transpose_positive [DecidableEq ι] (x y : ι → Vector)
-    (h : FlagPositive (physicalTarget .transpose)) : (partialTransposeFst (witness x y)).PosSemidef := by
+    (h : FlagPositive (physicalTarget .transpose)) : (partialTransposeLeft (witness x y)).PosSemidef := by
   let f (i : Whole ι) := test (y i.1.2.2) (x i.1.1.2) i.2
   let B := matrixOf (fun i : Whole ι ↦ i.1.1.1) f (physicalTarget .transpose)
-  have hw : partialTransposeFst (witness x y) = (fun i j : Whole ι ↦
+  have hw : partialTransposeLeft (witness x y) = (fun i j : Whole ι ↦
       if matched i.1 ∧ matched j.1 then B i j else 0) := by
     ext i j
     by_cases h₁ : matched i.1 <;> by_cases h₂ : matched j.1 <;>
-      simp only [partialTransposeFst_apply,witness,marked,B,matrixOf,physicalTarget,testAt,f,
+      simp only [partialTransposeLeft_apply,witness,marked,B,matrixOf,physicalTarget,testAt,f,
         transpose_test,h₁,h₂,and_self,and_false,false_and,ite_true,ite_false]
   rw [hw]
   exact masked_positive B (h _ _) (fun i ↦ matched i.1)

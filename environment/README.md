@@ -5,14 +5,14 @@ This document is the canonical environment specification for `LionSR/NPTEnt` und
 ## Tested platforms
 
 - **Local verification (release `v1.1.0`):** macOS (Apple Silicon, 20 cores, 64 GiB RAM), Lean `v4.36.0-rc1`, Python `3.15.3`, `numpy 2.5.5`, `python-flint 0.9.0`, TeX Live 2026 (`pdflatex` + REVTeX 4.2 + `latexmk 4.87`), `texra-blueprint` / `leanblueprint`.
-- **CI verification:** GitHub Actions `ubuntu-latest` (`.github/workflows/ci.yml` and `.github/workflows/pages.yml`), Lean `v4.36.0-rc1`, Python 3.12+ with `environment/requirements.txt`, `texra-blueprint@v0.3.8`.
+- **CI verification:** GitHub Actions `ubuntu-latest` (`.github/workflows/ci.yml` and `.github/workflows/pages.yml`), Lean `v4.37.0-rc2`, Python 3.12+ with `environment/requirements.txt`, `texra-blueprint@v0.3.8`.
 
 ## Canonical dependency specifications
 
 | Layer | Canonical file(s) | Purpose |
 |---|---|---|
 | Python exact verifiers | [`environment/requirements.txt`](requirements.txt) | `numpy>=1.26`, `python-flint>=0.6` for qutrit flag/Pieri/multiplicity and symmetric-weight verifiers. Baseline verifiers (`check_certificate.py`, `export_certificate_witnesses.py`, `generate_lean_certificate.py`, `check_additional_certificates.py`, `check_four_choi_source.py`, `check_symmetric_power.py`, `check_exterior_six.py`, `check_qutrit_symmetric_*.py`, `check_no_admissions.py`, `check_axioms.py`) need only Python 3.10+ stdlib. |
-| Lean 4 formalization | [`lean-toolchain`](../lean-toolchain), [`lakefile.toml`](../lakefile.toml), [`lake-manifest.json`](../lake-manifest.json) | Pinned Lean `v4.36.0-rc1`, Mathlib `v4.36.0-rc1`, and [QICLean](https://github.com/LionSR/QICLean) commit `a90eea7c34b8b7c184b2b7a08e111e91424088d8`. |
+| Lean 4 formalization | [`lean-toolchain`](../lean-toolchain), [`lakefile.toml`](../lakefile.toml), [`lake-manifest.json`](../lake-manifest.json) | Pinned Lean `v4.37.0-rc2`, Mathlib `v4.37.0-rc2`, and [QICLean](https://github.com/LionSR/QICLean) commit `061ecaa4827f9bb1a5056ba9e5614ff8f6926d5d`. |
 | Paper PDF build | TeX Live (REVTeX 4.2, TikZ, `booktabs`, `mathtools`, `hyperref`, `latexmk`) | Compiles [`paper/npt_minimal_dimension_note.tex`](../paper/npt_minimal_dimension_note.tex) to PDF. |
 | Lean blueprint (optional) | [`texra-blueprint.toml`](../texra-blueprint.toml), [`.github/actions/blueprint-env/action.yml`](../.github/actions/blueprint-env/action.yml) | Builds HTML/PDF blueprint and runs `leanblueprint checkdecls` + `texra-blueprint paper-gaps check`. |
 

@@ -9,6 +9,7 @@ import NPTEnt.Certificate.Operators
 import NPTEnt.Certificate.Verification
 import QICLean.Channel.Entanglement.ChoiCertificate
 import QICLean.Channel.Entanglement.BellOverlapBound
+import QICLean.Channel.Entanglement.RankOneCoherence
 import QICLean.Channel.Entanglement.TwoQubitDistillability
 import QICLean.Channel.Entanglement.Superactivation
 import QICLean.Circuit.Model.Distillation
@@ -145,7 +146,7 @@ theorem rectangularChoi_C_sub_Q_paired :
   rfl
 
 /-- Reindexing `Certificate.partialTransposeIn` along `fourEquiv` swaps the first (input)
-paired factor between row and column indices, matching `Matrix.partialTransposeFst`. -/
+paired factor between row and column indices, matching `Matrix.partialTransposeLeft`. -/
 theorem reindex_fourEquiv_partialTransposeIn_apply
     (A : Matrix Certificate.Four Certificate.Four ℂ)
     (p q : Werner.Space × Werner.Space) :
@@ -222,9 +223,9 @@ theorem rectangularChoi_C_sub_Q_paired_mul_uTensorI_paired :
   rw [rectangularChoi_C_sub_Q_paired]
   exact reindex_fourEquiv_mul_uTensorI_eq_zero Certificate.appendixA_certificate.2.2.2
 
-/-- Exact identification of `Matrix.partialTransposeFst Q_paired` with `QGamma_paired`. -/
+/-- Exact identification of `Matrix.partialTransposeLeft Q_paired` with `QGamma_paired`. -/
 theorem partialTransposeFst_Q_paired :
-    Matrix.partialTransposeFst Q_paired = QGamma_paired := by
+    Matrix.partialTransposeLeft Q_paired = QGamma_paired := by
   ext p q
   exact (QGamma_paired_apply p q).symm
 
@@ -243,12 +244,12 @@ noncomputable def auxiliaryMapS :
 /-- Unconditional reverse-block hypotheses for `LocalMaps.C` and `auxiliaryMapS`. -/
 theorem auxiliaryMapS_spec :
     Matrix.rectangularChoi auxiliaryMapS = Q_paired ∧
-    IsKrausCP (LocalMaps.C + auxiliaryMapS) ∧
-    IsKrausCP (LocalMaps.C - auxiliaryMapS) ∧
+    IsCPMap (LocalMaps.C + auxiliaryMapS) ∧
+    IsCPMap (LocalMaps.C - auxiliaryMapS) ∧
     IsCompletelyCopositiveMap auxiliaryMapS ∧
     LocalMaps.C (Matrix.vecMulVec Werner.u (star Werner.u)) =
       auxiliaryMapS (Matrix.vecMulVec Werner.u (star Werner.u)) := by
-  have hpt : (Matrix.partialTransposeFst Q_paired).PosSemidef := by
+  have hpt : (Matrix.partialTransposeLeft Q_paired).PosSemidef := by
     rw [partialTransposeFst_Q_paired]
     exact QGamma_paired_posSemidef
   have hker :
@@ -362,7 +363,7 @@ theorem partialTransposeFst_bipartiteCopies_rho_schmidtRankLE_two_nonneg
     (ψ : (Fin N → Fin 8) × (Fin N → Fin 8) → ℂ)
     (hψ : Matrix.HasSchmidtRankLE 2 ψ) :
     0 ≤ (star ψ ⬝ᵥ
-      Matrix.partialTransposeFst (QuantumInfo.bipartiteCopies N Werner.rho) *ᵥ ψ).re :=
+      Matrix.partialTransposeLeft (QuantumInfo.bipartiteCopies N Werner.rho) *ᵥ ψ).re :=
   isFiniteCopyUndistillable_rho N ψ hψ
 
 /-- For this real symmetric Werner state, Alice and Bob partial transposes agree on
@@ -371,9 +372,9 @@ function bases used for party-major copies. -/
 theorem partialTransposeBob_bipartiteCopies_rho_eq_fst (N : ℕ) :
     (fun p q : (Fin N → Fin 8) × (Fin N → Fin 8) =>
       QuantumInfo.bipartiteCopies N Werner.rho (p.1, q.2) (q.1, p.2)) =
-    Matrix.partialTransposeFst (QuantumInfo.bipartiteCopies N Werner.rho) := by
+    Matrix.partialTransposeLeft (QuantumInfo.bipartiteCopies N Werner.rho) := by
   ext ⟨a, b⟩ ⟨c, d⟩
-  simp only [Matrix.partialTransposeFst_apply, QuantumInfo.bipartiteCopies_apply]
+  simp only [Matrix.partialTransposeLeft_apply, QuantumInfo.bipartiteCopies_apply]
   apply Finset.prod_congr rfl
   intro i _
   simp [Werner.rho, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
@@ -412,7 +413,13 @@ theorem distillableEntanglement_isBipartiteFiniteRoundLOCC_rho_eq_zero :
     nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
       Real.sqrt_nonneg (2 : ℝ)]
   open QuantumCircuit in
-  exact distillableEntanglement_isBipartiteFiniteRoundLOCC_eq_zero_of_uniformBellOverlapCap
+  exact distillableEntanglement_eq_zero_of_uniformBellOverlapCap
+    (IsTracePreservingClass.of_classLe
+      classLe_isBipartiteFiniteRoundLOCC_isSeparableTPChannel
+      isTracePreservingClass_isSeparableTPChannel)
+    (IsContainedInSeparable.of_classLe
+      classLe_isBipartiteFiniteRoundLOCC_isSeparableTPChannel
+      isContainedInSeparable_isSeparableTPChannel)
     Werner.trace_rho hcap_lt_one hasUniformBellOverlapCap_rho
 
 /-- Combined unconditional theorem for the concrete dimension-8 Werner state `Werner.rho`:

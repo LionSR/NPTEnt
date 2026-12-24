@@ -14,13 +14,18 @@ and `operatorSchmidtMap_bipartiteTensor`, `SeparableOperation.depolarizing`, and
 [PR #1264](https://github.com/LionSR/QICLean/pull/1264).
 
 NPTEnt pins published immutable QICLean `main` commit
-`a90eea7c34b8b7c184b2b7a08e111e91424088d8` in `lakefile.toml` and
+`061ecaa4827f9bb1a5056ba9e5614ff8f6926d5d` in `lakefile.toml` and
 `lake-manifest.json`. There is no absolute path dependency. Former downstream
 copies `NPTEnt.RecurrenceAmplification`, `NPTEnt.QubitRecurrence`, and
 `NPTEnt.TwoQubitDistillability`—as well as duplicated `joint_kronecker`,
 local depolarizing, and separable-operation undistillability-transfer proofs—have
 been upstreamed into QICLean and deleted from NPTEnt so generic definitions and
 theorems exist in a single canonical place.
+
+QICLean has since removed two kinds of declaration that only NPTEnt used: the rational
+LDL certificate checker (QICLean `5d9ce70c`), now `NPTEnt.RationalCertificate`, and the
+orbit-transport criterion and the operator-Schmidt map of a grouped tensor product
+(QICLean `0dddec6a`), now `NPTEnt.MatrixLemmas`. They keep their names and statements.
 
 ## Mathematical boundary
 

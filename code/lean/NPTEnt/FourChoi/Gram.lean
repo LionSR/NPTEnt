@@ -5,7 +5,7 @@ Authors: The NPTEnt contributors
 -/
 import NPTEnt.Certificate.DiagonalDominance
 import NPTEnt.SymmetricPowerOccupation
-import QICLean.Analysis.Order.RationalCertificate
+import NPTEnt.RationalCertificate
 
 /-!
 # Integer certificates for the multiplicity Gram matrices

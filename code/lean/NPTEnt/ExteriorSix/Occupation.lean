@@ -65,12 +65,12 @@ noncomputable def jointMap := Matrix.operatorSchmidtMap (choiInt.map (Int.cast :
 
 theorem choi_jointMap :
     Matrix.rectangularChoi jointMap = choiInt.map (Int.cast : ℤ → ℂ) :=
-  Matrix.rectangularChoi_leftInverse_operatorSchmidtMap _
+  Matrix.rectangularChoi_operatorSchmidtMap _
 
 /-- The local Gram matrix groups equal four-mode occupation sets. -/
-theorem localMap_cp : IsKrausCP localMap := by
-  rw [Matrix.isKrausCP_iff_rectangularChoi_posSemidef, localMap,
-    Matrix.rectangularChoi_leftInverse_operatorSchmidtMap]
+theorem localMap_cp : IsCPMap localMap := by
+  rw [Matrix.isCPMap_iff_rectangularChoi_posSemidef, localMap,
+    Matrix.rectangularChoi_operatorSchmidtMap]
   let e : Lab × Mode → ℂ := fun i ↦ exteriorSign i.1 i.2
   have h := ((Matrix.PosSemidef.one (n := ℕ) (R := ℂ)).submatrix occWeight).hadamard
     (Matrix.posSemidef_vecMulVec_self_star e)

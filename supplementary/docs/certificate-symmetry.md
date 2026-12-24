@@ -191,7 +191,7 @@ in Lean:
 
 4. **Connecting to the rational certificate checker (owned by parallel worker)**:
    - Use the rational $L D L^T$ / Gram PSD soundness lemmas from
-     `Analysis/Order/RationalCertificate.lean` together with the exported exact
+     `NPTEnt/RationalCertificate.lean` together with the exported exact
      rational witnesses for the 9 reduced blocks (sizes $le 6$) of each of the 3
      matrices to discharge all 27 small PSD goals unconditionally in Lean.
    - Independently discharge the kernel equation $(J - Q)(|uangle otimes I) = 0$

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import NPTEnt.Certificate.Operators
+import NPTEnt.MatrixLemmas
 import QICLean.Algebra.Matrix.InvariantBlocks
 import Mathlib.Analysis.Complex.Basic
 

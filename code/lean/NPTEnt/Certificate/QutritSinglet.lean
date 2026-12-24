@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
 import QICLean.Channel.Entanglement.ChoiCertificate
-import QICLean.Analysis.Order.RationalCertificate
+import NPTEnt.RationalCertificate
 
 /-!
 # A singlet in the local Schmidt plane
@@ -200,10 +200,10 @@ private theorem sub_matrix : twoCopyChoi - auxiliary = (flat 1).submatrix number
   ext i j
   simp [Matrix.submatrix, flat, flatEntry, twoCopyChoi, auxiliary, div_number, mod_number]
 
-private theorem pt_matrix : Matrix.partialTransposeFst auxiliary =
+private theorem pt_matrix : Matrix.partialTransposeLeft auxiliary =
     (flat 2).submatrix number number := by
   ext i j
-  simp [Matrix.submatrix, flat, flatEntry, auxiliary, Matrix.partialTransposeFst,
+  simp [Matrix.submatrix, flat, flatEntry, auxiliary, Matrix.partialTransposeLeft,
     div_number, mod_number]
 
 private def difference (i : Pair) (k d : Word) :=
@@ -275,7 +275,7 @@ theorem singletPowers_reverseBlock_posSemidef (s : ℕ) {v w : (Fin s → Word) 
     (Matrix.fromBlocks (T (Matrix.vecMulVec w (star w))) (T (Matrix.vecMulVec v (star w)))
       (T (Matrix.vecMulVec w (star v))) (T (Matrix.vecMulVec v (star v)))).PosSemidef := by
   have hc : Matrix.rectangularChoi twoCopyMap = twoCopyChoi :=
-    Matrix.rectangularChoi_leftInverse_operatorSchmidtMap _
+    Matrix.rectangularChoi_operatorSchmidtMap _
   exact piTensorMap_const_reverseBlock_posSemidef_of_choiCertificate s
     (by rw [hc, add_matrix]; exact flat0.submatrix number)
     (by rw [hc, sub_matrix]; exact flat1.submatrix number)

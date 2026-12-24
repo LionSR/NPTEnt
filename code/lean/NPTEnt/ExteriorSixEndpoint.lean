@@ -22,7 +22,7 @@ namespace NPTEnt.ExteriorSix
 theorem rho_undistillable_of_choi (Q : Matrix Ix Ix ℂ)
     (hadd : (rectangularChoi jointMap + Q).PosSemidef)
     (hsub : (rectangularChoi jointMap - Q).PosSemidef)
-    (hpt : (partialTransposeFst Q).PosSemidef)
+    (hpt : (partialTransposeLeft Q).PosSemidef)
     (hker : (rectangularChoi jointMap - Q) * conjVecTensorId Space seed = 0) :
     QuantumInfo.IsFiniteCopyUndistillable rho :=
   QuantumInfo.finiteCopyUndistillable_of_choiWitness localMap_cp localMap_cp jointMap_kronecker
@@ -33,7 +33,7 @@ conditions remain. None is inferred from the external integer verifier. -/
 theorem rho_undistillable_of_projected_positive
     (hadd : (rectangularChoi jointMap + Q).PosSemidef)
     (hsub : (rectangularChoi jointMap - Q).PosSemidef)
-    (hpt : (partialTransposeFst Q).PosSemidef) :
+    (hpt : (partialTransposeLeft Q).PosSemidef) :
     QuantumInfo.IsFiniteCopyUndistillable rho :=
   rho_undistillable_of_choi Q hadd hsub hpt Q_seed_kernel
 

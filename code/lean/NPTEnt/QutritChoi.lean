@@ -48,13 +48,13 @@ theorem qutrit1850_undistillable : IsFiniteCopyUndistillable qutrit1850 := by
   let M := operatorSchmidtMap (rightChoi y)
   let C := operatorSchmidtMap (joint x y)
   have hJ := @diagonal_positive (@physical_positive .difference) (@physical_positive .total)
-  have hL : IsKrausCP L := by
-    change IsKrausCP (operatorSchmidtMap (leftChoi x))
-    rw [isKrausCP_iff_rectangularChoi_posSemidef,rectangularChoi_leftInverse_operatorSchmidtMap]
+  have hL : IsCPMap L := by
+    change IsCPMap (operatorSchmidtMap (leftChoi x))
+    rw [isCPMap_iff_rectangularChoi_posSemidef,rectangularChoi_operatorSchmidtMap]
     exact flag_matrix_positive _ (fun s ↦ left_fixed_positive (@hJ) s x)
-  have hM : IsKrausCP M := by
-    change IsKrausCP (operatorSchmidtMap (rightChoi y))
-    rw [isKrausCP_iff_rectangularChoi_posSemidef,rectangularChoi_leftInverse_operatorSchmidtMap]
+  have hM : IsCPMap M := by
+    change IsCPMap (operatorSchmidtMap (rightChoi y))
+    rw [isCPMap_iff_rectangularChoi_posSemidef,rectangularChoi_operatorSchmidtMap]
     exact flag_matrix_positive _ (fun s ↦ right_fixed_positive (@hJ) s y)
   let c := (1540 * (Nat.factorial 54 : ℝ)^2)⁻¹
   have hc : 0 ≤ c := by dsimp [c]; positivity
@@ -66,7 +66,7 @@ theorem qutrit1850_undistillable : IsFiniteCopyUndistillable qutrit1850 := by
     change _ = _ • operatorSchmidtMap (joint (xNode w) (yNode w)) _
     rw [prepared_operator w hw,smul_smul,hc',one_smul]
   have hQ : ChoiWitness (rectangularChoi C) (FlagChoi.witness x y) (seed (weight w)) := by
-    rw [show rectangularChoi C = joint x y from rectangularChoi_leftInverse_operatorSchmidtMap _]
+    rw [show rectangularChoi C = joint x y from rectangularChoi_operatorSchmidtMap _]
     exact choi_conditions w hw
   exact finiteCopyUndistillable_of_choiWitness hL hM
     (operatorSchmidtMap_bipartiteTensor (leftChoi x) (rightChoi y)) hc hρ hQ qutrit1850_density.1
@@ -97,8 +97,7 @@ theorem qutrit_undistillable_range {f : ℝ} (hf : -(1/1850) ≤ f) (h1 : f ≤ 
     exact ⟨hd,ht,iff_of_false hnpt (not_le.mpr hn),hu⟩
   · have h := qutrit_ppt_of_swap hp h1
     exact ⟨qutrit_density_of_swap (by linarith) h1, qutrit_trace _, iff_of_true h hp,
-      isFiniteCopyUndistillable_of_partialTransposeFst_posSemidef
-        (by rwa [partialTransposeFst_eq_partialTransposeLeft])⟩
+      isFiniteCopyUndistillable_of_partialTransposeLeft_posSemidef h⟩
 
 end
 end NPTEnt.QutritChoi

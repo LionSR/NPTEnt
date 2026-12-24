@@ -143,12 +143,12 @@ theorem physical_transpose (K : Kernel) (x y : Index) :
   exact congrArg (Rat.cast : ℚ → ℂ) e
 
 theorem pt_positive {K : Kernel} (h : Positive (transposeInputs K)) :
-    (Matrix.partialTransposeFst (physical K)).PosSemidef := by
-  have he : Matrix.partialTransposeFst (physical K) =
+    (Matrix.partialTransposeLeft (physical K)).PosSemidef := by
+  have he : Matrix.partialTransposeLeft (physical K) =
       (physical (transposeInputs K)).submatrix swappedAux swappedAux := by
     apply Matrix.ext
     intro x y
-    rw [Matrix.submatrix_apply,physical_transpose,Matrix.partialTransposeFst_apply]
+    rw [Matrix.submatrix_apply,physical_transpose,Matrix.partialTransposeLeft_apply]
     rfl
   rw [he]
   exact (h coefficient).submatrix swappedAux

@@ -4,7 +4,7 @@ All Lean 4 proofs, exact-arithmetic Python verifiers, witness generators, and fi
 
 ## Layout
 
-- [`code/lean/`](lean/) — Lean 4 library `NPTEnt` (`NPTEnt.lean` and `NPTEnt/`), built from the root [`lakefile.toml`](../lakefile.toml) (`srcDir = "code/lean"`) against pinned [QICLean](https://github.com/LionSR/QICLean) (`a90eea7c`) and Mathlib (`v4.36.0-rc1`). Key entry points:
+- [`code/lean/`](lean/) — Lean 4 library `NPTEnt` (`NPTEnt.lean` and `NPTEnt/`), built from the root [`lakefile.toml`](../lakefile.toml) (`srcDir = "code/lean"`) against pinned [QICLean](https://github.com/LionSR/QICLean) (`061ecaa4`) and Mathlib (`v4.37.0-rc2`). Key entry points:
   - `code/lean/NPTEnt/Main.lean` — end-to-end $d = 8$ bound entanglement (`npt_bound_entangled`), finite-copy & operational undistillability across $\mathrm{LOCC}_{\mathbb{N}} \le \mathcal{P} \le \overline{\mathrm{SEP}}$, all-$N$ non-decomposable KLC witnesses, PPT superactivation, and unconditional Shor–Smolin–Terhal nonadditivity and nonconvexity of $E_D^{\mathcal{P}}$.
   - `code/lean/NPTEnt/NPTDimensions.lean` — sharp minimal-dimension characterization `exists_npt_undistillable_iff_three_le` and `exists_npt_bound_entangled_iff_three_le` ($\mathbb{C}^d \otimes \mathbb{C}^d$ admits NPT bound entanglement iff $d \ge 3$), and `qutrit_npt_bound_entangled` on $-1/1850 \le f < 0$.
   - `code/lean/NPTEnt/QutritChoi.lean` & `QutritChoi/` — full Lean 4 proof of the $d = 3$, $p = 54$ flag-assisted certificate at $f = -1/1850$ and the certified qutrit Werner interval.

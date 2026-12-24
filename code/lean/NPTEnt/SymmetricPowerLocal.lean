@@ -148,15 +148,15 @@ private theorem five_rightOK : ∀ c, rightOK five c = true := by
   fin_cases c <;> decide +kernel
 
 /-- Complete positivity of both maps preparing the four-dimensional state. -/
-theorem four_local_cp : IsKrausCP (leftMap four) ∧ IsKrausCP (rightMap four) := by
-  simp only [Matrix.isKrausCP_iff_rectangularChoi_posSemidef, leftMap, rightMap,
-    Matrix.rectangularChoi_leftInverse_operatorSchmidtMap]
+theorem four_local_cp : IsCPMap (leftMap four) ∧ IsCPMap (rightMap four) := by
+  simp only [Matrix.isCPMap_iff_rectangularChoi_posSemidef, leftMap, rightMap,
+    Matrix.rectangularChoi_operatorSchmidtMap]
   exact ⟨left_positive four four_leftOK, right_positive four (by decide) (by decide) four_rightOK⟩
 
 /-- Complete positivity of both maps preparing the five-dimensional state. -/
-theorem five_local_cp : IsKrausCP (leftMap five) ∧ IsKrausCP (rightMap five) := by
-  simp only [Matrix.isKrausCP_iff_rectangularChoi_posSemidef, leftMap, rightMap,
-    Matrix.rectangularChoi_leftInverse_operatorSchmidtMap]
+theorem five_local_cp : IsCPMap (leftMap five) ∧ IsCPMap (rightMap five) := by
+  simp only [Matrix.isCPMap_iff_rectangularChoi_posSemidef, leftMap, rightMap,
+    Matrix.rectangularChoi_operatorSchmidtMap]
   exact ⟨left_positive five five_leftOK, right_positive five (by decide) (by decide) five_rightOK⟩
 
 end NPTEnt.SymmetricPowerOccupation

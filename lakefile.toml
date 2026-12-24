@@ -9,12 +9,12 @@ weak.linter.mathlibStandardSet = true
 [[require]]
 name = "QICLean"
 git = "https://github.com/LionSR/QICLean.git"
-rev = "a90eea7c34b8b7c184b2b7a08e111e91424088d8"
+rev = "061ecaa4827f9bb1a5056ba9e5614ff8f6926d5d"
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0-rc1"
+rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "NPTEnt"
