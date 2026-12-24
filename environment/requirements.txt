@@ -1,0 +1,8 @@
+# Exact-arithmetic Python verifiers (qutrit multiplicity, flag blocks, Pieri identities,
+# symmetric weight blocks, four-site / Schur checks).
+# Baseline verifiers (check_certificate.py, check_additional_certificates.py,
+# export_certificate_witnesses.py, generate_lean_certificate.py, check_four_choi_source.py,
+# check_exterior_six.py, check_symmetric_power.py, check_no_admissions.py, check_axioms.py)
+# require only the Python 3.10+ standard library.
+numpy>=1.26
+python-flint>=0.6

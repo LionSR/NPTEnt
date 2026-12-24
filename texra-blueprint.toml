@@ -9,13 +9,13 @@ by_chapter = true
 boundary = true
 
 [paper_gaps]
-dir         = "docs/paper-gaps"
+dir         = "supplementary/docs/paper-gaps"
 site_base   = "https://sirui-lu.com/NPTEnt"
-blob_base   = "https://github.com/LionSR/NPTEnt/blob/main/docs/paper-gaps"
+blob_base   = "https://github.com/LionSR/NPTEnt/blob/main/supplementary/docs/paper-gaps"
 bib_author  = "The {NPTEnt} contributors"
 institution = "NPTEnt"
 title       = "NPTEnt paper-gap notes"
-scan_roots  = ["NPTEnt", "blueprint/src", "docs"]
+scan_roots  = ["code/lean", "blueprint/src", "supplementary/docs"]
 skip        = ["command.tex", "template.tex"]
 require_verdict = true
 

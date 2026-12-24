@@ -38,8 +38,9 @@ jobs:
           mkdir -p _site
           cp -r blueprint/web _site/blueprint
           cp blueprint/print/print.pdf _site/blueprint.pdf
-          python3 scripts/write_badges.py _site/badges
+          python3 code/scripts/write_badges.py _site/badges
           cp home_page/index.html _site/index.html
+          cp paper/npt_minimal_dimension_note.pdf _site/paper.pdf
       - name: Upload website and PDF artifact
         uses: actions/upload-artifact@v4
         with:
