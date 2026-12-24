@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalExpansion
-import NPTEnt.QutritChoi.Sectors
+module
+
+public import NPTEnt.QutritChoi.PhysicalExpansion
+public import NPTEnt.QutritChoi.Sectors
 
 /-!
 # Clearing denominators on a highest-weight sector
@@ -13,6 +15,8 @@ Each summand of a physical form has a complete expansion in pairing
 diagrams. The same harmonic denominator is used for all entries of a
 sector, including zero entries in singular multiplicity forms.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct NPTEnt.FourChoi

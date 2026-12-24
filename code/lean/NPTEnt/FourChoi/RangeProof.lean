@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Differential
+module
+
+public import NPTEnt.FourChoi.Differential
 
 /-!
 # Bounded integer checks
@@ -12,6 +14,8 @@ import NPTEnt.FourChoi.Differential
 of at most `b` entries is a separate kernel-checked lemma. A binary tree of
 interval unions then covers all indices.
 -/
+
+@[expose] public section
 
 open Lean Elab Command
 open NPTEnt.FourChoi.Sparse

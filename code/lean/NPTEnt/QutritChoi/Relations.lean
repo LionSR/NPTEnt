@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Alternating
+module
+
+public import NPTEnt.QutritChoi.Alternating
 
 /-! # Reduction of bracket monomials by the alternating identities -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi Matrix
 namespace NPTEnt.QutritChoi.BracketRules

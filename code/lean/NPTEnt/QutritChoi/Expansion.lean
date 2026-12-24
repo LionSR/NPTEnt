@@ -3,14 +3,16 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Rules.Flow000
-import NPTEnt.QutritChoi.Rules.Flow001
-import NPTEnt.QutritChoi.Rules.Flow010
-import NPTEnt.QutritChoi.Rules.Flow011
-import NPTEnt.QutritChoi.Rules.Flow100
-import NPTEnt.QutritChoi.Rules.Flow101
-import NPTEnt.QutritChoi.Rules.Flow110
-import NPTEnt.QutritChoi.Rules.Flow111
+module
+
+public import NPTEnt.QutritChoi.Rules.Flow000
+public import NPTEnt.QutritChoi.Rules.Flow001
+public import NPTEnt.QutritChoi.Rules.Flow010
+public import NPTEnt.QutritChoi.Rules.Flow011
+public import NPTEnt.QutritChoi.Rules.Flow100
+public import NPTEnt.QutritChoi.Rules.Flow101
+public import NPTEnt.QutritChoi.Rules.Flow110
+public import NPTEnt.QutritChoi.Rules.Flow111
 
 /-!
 # Expansion of two Pieri paths in bracket coordinates
@@ -19,6 +21,8 @@ The same polynomial rule acts on a vector or a covector according to the
 input side. Its evaluation is the corresponding linear map on the full
 tensor product of polynomial spaces.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct NPTEnt.FourChoi

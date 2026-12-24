@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Contraction
-import NPTEnt.SymmetricPowerOccupation
+module
+
+public import NPTEnt.FourChoi.Contraction
+public import NPTEnt.SymmetricPowerOccupation
 
 /-!
 # Coefficients of the mixed Laplacians
@@ -13,6 +15,8 @@ Each row records the derivative of a single pairing monomial. Once those
 rows have been verified, harmonicity is the vanishing of an integer matrix
 product. The three Choi forms share the same differential.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.SymmetricPowerOccupation

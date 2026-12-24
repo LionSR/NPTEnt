@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.WickDiagram
-import NPTEnt.QutritChoi.Coherent
-import NPTEnt.QutritChoi.Rules.Letters
+module
+
+public import NPTEnt.QutritChoi.WickDiagram
+public import NPTEnt.QutritChoi.Coherent
+public import NPTEnt.QutritChoi.Rules.Letters
 
 /-!
 # Removing the right input in a physical kernel
@@ -14,6 +16,8 @@ All left variables and all output variables are coefficients in the
 contraction. The two right input vectors are the integration variables.
 The contraction is a rational linear map on the whole polynomial kernel.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct MvPolynomial NPTEnt.FourChoi

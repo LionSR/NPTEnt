@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi
-import NPTEnt.FourChoi.Dimensions
-import QICLean.Circuit.Model.OperationalDistillability
+module
+
+public import NPTEnt.QutritChoi
+public import NPTEnt.FourChoi.Dimensions
+public import QICLean.Circuit.Model.OperationalDistillability
 
 /-!
 # The smallest local dimension of an NPT bound entangled state
@@ -16,6 +18,8 @@ undistillable and has zero asymptotic distillable entanglement across every prot
 class between finite-round LOCC and the closure of separable trace-preserving channels—if
 and only if `d ≥ 3`.
 -/
+
+@[expose] public section
 
 open Matrix QuantumInfo
 open scoped ComplexOrder

@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Algebra.Matrix.InvariantBlocks
-import QICLean.Channel.Entanglement.BipartiteChoi
+module
+
+public import QICLean.Algebra.Matrix.InvariantBlocks
+public import QICLean.Channel.Entanglement.BipartiteChoi
 
 /-!
 # Two general lemmas on matrices
@@ -18,6 +20,8 @@ Both were in QICLean (`QICLean/Algebra/Matrix/InvariantBlocks.lean` and
 `QICLean/Channel/Entanglement/BipartiteChoi.lean`) until QICLean commit `0dddec6a`, which removed
 them there because nothing in QICLean used them. They keep their names and statements.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Kronecker
 

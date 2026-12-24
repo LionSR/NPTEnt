@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalMoment
+module
+
+public import NPTEnt.QutritChoi.PhysicalMoment
 
 /-! # A finite auxiliary realization of the diagonal seed -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open TensorProduct MvPolynomial NPTEnt.FourChoi

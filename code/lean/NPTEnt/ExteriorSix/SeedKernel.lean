@@ -1,10 +1,14 @@
-import NPTEnt.ExteriorSix.Projected
+module
+
+public import NPTEnt.ExteriorSix.Projected
 
 /-! # Full complex seed-kernel identity for the explicit auxiliary
 
 The correction enforces all 36 signed-singlet columns simultaneously. The
 identity does not require positivity, nor a reality restriction on output vectors.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix

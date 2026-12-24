@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.LocalEntries
-import NPTEnt.QutritChoi.PhysicalTarget
+module
+
+public import NPTEnt.QutritChoi.LocalEntries
+public import NPTEnt.QutritChoi.PhysicalTarget
 
 /-! # Local complete positivity from the two Choi order inequalities -/
+
+@[expose] public section
 
 open scoped BigOperators ComplexOrder Matrix
 open Matrix NPTEnt.FourChoi

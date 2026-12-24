@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.Operators
-import NPTEnt.MatrixLemmas
-import QICLean.Algebra.Matrix.InvariantBlocks
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import NPTEnt.Certificate.Operators
+public import NPTEnt.MatrixLemmas
+public import QICLean.Algebra.Matrix.InvariantBlocks
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Symbolic Symmetry, Phase Conservation, Orbit Transport, and Kernel Equation
@@ -22,6 +24,8 @@ This file proves symbolically (without $4096^2$ brute force):
 5. The exact kernel equation `(J40 - Q40) * uTensorI_int = 0` and `(J - Q) * uTensorI = 0`,
    reduced by $S_8$-symmetry and phase conservation to 22 + 42 small sums.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix

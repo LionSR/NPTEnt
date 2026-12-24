@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalForms
-import NPTEnt.QutritChoi.MatrixPreparation
-import NPTEnt.QutritChoi.Interval
-import QICLean.Channel.Entanglement.ChoiDistillability
+module
+
+public import NPTEnt.QutritChoi.PhysicalForms
+public import NPTEnt.QutritChoi.MatrixPreparation
+public import NPTEnt.QutritChoi.Interval
+public import QICLean.Channel.Entanglement.ChoiDistillability
 
 /-!
 # A qutrit Werner interval undistillable at every finite copy number
@@ -19,6 +21,8 @@ the stated Werner matrix. Separable local replacement gives the negative-swap
 interval from this endpoint to zero. At nonnegative swap expectation the
 partial transpose is positive.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators Kronecker ComplexOrder
 open Matrix QuantumInfo NPTEnt.FourChoi

@@ -1,4 +1,6 @@
-import NPTEnt.SymmetricCertificate.FiveChecks
+module
+
+public import NPTEnt.SymmetricCertificate.FiveChecks
 
 /-! # Complete kernel verification for the five-dimensional sparse auxiliary
 
@@ -6,6 +8,8 @@ Every auxiliary row is checked in the two canonical output sectors.
 Proved mode covariance covers all 25 ordered output labels; weight support
 discharges the zero sectors.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix NPTEnt.SymmetricPowerOccupation

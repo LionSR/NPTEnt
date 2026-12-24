@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Harmonic
-import NPTEnt.FourChoi.Pairing
+module
+
+public import NPTEnt.QutritChoi.Harmonic
+public import NPTEnt.FourChoi.Pairing
 
 /-!
 # Contractions of qutrit pairings
@@ -14,6 +16,8 @@ labels. A pairing sums over the three physical colours. Contracting two
 different edges joins their free ends. Closing a single edge contributes
 the local dimension three.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open MvPolynomial TensorProduct NPTEnt.FourChoi

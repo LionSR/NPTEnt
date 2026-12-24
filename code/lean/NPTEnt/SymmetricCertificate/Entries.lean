@@ -1,11 +1,15 @@
-import NPTEnt.SymmetricCertificate.Kernel
-import NPTEnt.SymmetricPowerOccupation
+module
+
+public import NPTEnt.SymmetricCertificate.Kernel
+public import NPTEnt.SymmetricPowerOccupation
 
 /-! # Seed columns and occupation-weight support
 
 All matrices in this file use the unnormalized occupation basis and the
 input-first ordering `((a,b),(i,j))`. Entries are rational.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix

@@ -3,11 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.SymmetricCertificate.Five
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Sort
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import NPTEnt.SymmetricCertificate.Five
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.Sort
+public import Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Adjacent mode interchanges of the degree-two occupation matrices
@@ -17,6 +19,8 @@ The auxiliary entry invariance then follows from sorting, without checking pairs
 of Choi coordinates.
 -/
 
+@[expose] public section
+
 open scoped Matrix
 open NPTEnt.SymmetricPowerOccupation
 
@@ -25,7 +29,7 @@ namespace NPTEnt.SymmetricCertificate.Five.ModeOrbit
 /-- Swap two consecutive modes. -/
 def adjacent (s : Fin 4) : Equiv.Perm (Fin 5) := Equiv.swap s.castSucc s.succ
 
-private def labelImage (s : Fin 4) (a : Fin 15) : Fin 15 :=
+def labelImage (s : Fin 4) (a : Fin 15) : Fin 15 :=
   let t : Array (Array Nat) := #[
     #[5, 1, 6, 7, 8, 0, 2, 3, 4, 9, 10, 11, 12, 13, 14],
     #[0, 2, 1, 3, 4, 9, 6, 10, 11, 5, 7, 8, 12, 13, 14],
@@ -33,7 +37,7 @@ private def labelImage (s : Fin 4) (a : Fin 15) : Fin 15 :=
     #[0, 1, 2, 4, 3, 5, 6, 8, 7, 9, 11, 10, 14, 13, 12]]
   Fin.ofNat 15 (((t[s.val]?).getD #[])[a.val]?.getD 0)
 
-private theorem labelImage_involutive : ∀ s a, labelImage s (labelImage s a) = a := by
+theorem labelImage_involutive : ∀ s a, labelImage s (labelImage s a) = a := by
   decide +kernel
 
 /-- Induced interchange of the degree-two occupation labels. -/

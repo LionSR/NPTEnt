@@ -1,12 +1,16 @@
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic
 
 /-! # Exact completion of Choi kernel equations
 
 The completion acts only on the complement of prescribed seed columns.
 It is algebraic, and does not assert positivity of any of the matrices.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 namespace NPTEnt.SymmetricCertificate

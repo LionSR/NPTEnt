@@ -3,8 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.DiagonalDominance
-import Mathlib.Analysis.Matrix.Order
+module
+
+public import NPTEnt.Certificate.DiagonalDominance
+public import NPTEnt.Certificate.QutritAKLTWitness
+public meta import NPTEnt.Certificate.QutritAKLTWitness
+public import Mathlib.Analysis.Matrix.Order
 
 /-!
 # Two finite spin-one boundary inequalities
@@ -12,6 +16,8 @@ import Mathlib.Analysis.Matrix.Order
 The three-site pullback and a four-site boundary coefficient are positive definite.
 The integer Gram factors are computed during elaboration, then checked in the kernel.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix
@@ -37,8 +43,6 @@ private theorem dotRows_eq (n : ℕ) (a b : List ℤ) :
   | zero => simp [dotRows]
   | succ n ih => cases a <;> cases b <;> simp [dotRows, Fin.sum_univ_succ, ih]
 
-
-private abbrev Rows := Array (ℕ × List ℤ)
 
 private def tag (rows : Rows) (i : ℕ) := (rows[i]?.getD (0, [])).1
 
@@ -93,41 +97,6 @@ private theorem checked_positive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (row
   norm_num [Complex.real_smul, entryResidual]
   ring
 
-/-- The nonzero row entries of the three spin-one matrices in a weight basis.
-The virtual similarity makes the matrices integral: they are Z, 2E₀₁ and E₁₀. -/
-private def step (y i : ℕ) : ℕ × ℤ :=
-  if i = 0 then (y, if y = 0 then 1 else -1)
-  else if i = 1 then (1, if y = 0 then 2 else 0)
-  else (0, if y = 1 then 1 else 0)
-
-/-- The integer boundary tensor, with output virtual indices y,v, input indices x,u,
-and Bob words b,d in base three, beginning at the output end. -/
-def spinEntry : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℤ
-  | 0, y, v, x, u, _, _ => if y = x ∧ v = u then 1 else 0
-  | n + 1, y, v, x, u, b, d =>
-    let term := fun i j ↦
-      let (t, a) := step y i
-      let (s, c) := step v j
-      if a = 0 ∨ c = 0 then 0 else
-        a * c * spinEntry n t s x u (b / 3) (d / 3)
-    let k := b % 3
-    let l := d % 3
-    if k = l then
-      (if k = 0 then 1 else 2) * term 0 0 +
-      (if k = 1 then 1 else 2) * term 1 1 +
-      (if k = 2 then 1 else 2) * term 2 2
-    else -term k l
-
-private def threeEntry (i j : ℕ) :=
-  spinEntry 3 (i / 54) (j / 54) (i / 27 % 2) (j / 27 % 2) (i % 27) (j % 27)
-
-private def fourEntry (i j : ℕ) :=
-  let x := i / 81
-  let u := j / 81
-  let b := i % 81
-  let d := j % 81
-  spinEntry 4 0 0 x u b d - spinEntry 4 1 1 x u b d
-
 /-- The Gram matrix of the three-site Werner tensor on the four spin-one boundary vectors. -/
 def threeSiteBoundary : Matrix (Fin 108) (Fin 108) ℤ := fun i j ↦ threeEntry i j
 
@@ -136,37 +105,6 @@ def fourSiteEnd : Matrix (Fin 162) (Fin 162) ℤ := fun i j ↦ fourEntry i j
 
 private def minusOne {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) :
     Matrix (Fin n) (Fin n) ℤ := fun i j ↦ A i j - if i = j then 1 else 0
-
-private def weight : ℕ → ℕ → ℤ
-  | 0, _ => 0
-  | n + 1, b => weight n (b / 3) + if b % 3 = 0 then 0 else if b % 3 = 1 then 1 else -1
-
-private def sector (n i : ℕ) : ℕ :=
-  let m := 3 ^ n
-  let z : ℤ := ((i / m % 2 : ℕ) : ℤ) - ((i / (2 * m) : ℕ) : ℤ) - weight n (i % m)
-  (z + n + 1).toNat
-
-/-- Rounded triangular Gram factors within the weight spaces. They serve as witnesses
-only. Every row and every entry outside the weight spaces is checked. -/
-private def triangularWitness (n size : ℕ) (a : ℕ → ℕ → ℤ) : Rows := Id.run do
-  let mut result : Rows := #[]
-  let mut groups : Array (Array (ℕ × Array ℤ)) := Array.replicate (2 * n + 4) #[]
-  for i in [:size] do
-    let g := sector n i
-    let previous := groups[g]!
-    let mut row : Array ℤ := #[]
-    for (j, earlier) in previous do
-      let mut value := (4294967296 : ℤ) * a i j
-      for k in [:row.size] do
-        value := value - row[k]! * earlier[k]!
-      row := row.push (value / earlier.back!)
-    let mut pivot := (4294967296 : ℤ) * (a i i - 2)
-    for z in row do
-      pivot := pivot - z * z
-    row := row.push (pivot.toNat.sqrt : ℤ)
-    groups := groups.set! g (previous.push (i, row))
-    result := result.push (g, row.toList)
-  return result
 
 open Lean Elab Term in
 elab "spinWitness% " n:num : term => do

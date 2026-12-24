@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Algebra.Matrix.InvariantBlocks
+module
+
+public import QICLean.Algebra.Matrix.InvariantBlocks
 
 /-!
 # Full labelled-block coverage
@@ -13,6 +15,8 @@ labels vanish. The finite partition theorem is already available in QICLean;
 this interface exposes principal submatrices and explicitly enumerated blocks.
 No highest-weight or orbit-representative coverage is asserted here.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.SymmetricWeight
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Scores.Part06A
+module
+
+public import NPTEnt.QutritChoi.Scores.Part06A
 
 /-! # Output diagrams 17 through 33 for weights 37 through 42 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet.Tables
 

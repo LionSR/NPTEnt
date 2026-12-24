@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.SeedCoordinates
-import NPTEnt.QutritChoi.NormalForm
+module
+
+public import NPTEnt.QutritChoi.SeedCoordinates
+public import NPTEnt.QutritChoi.NormalForm
 
 /-!
 # Pairing diagrams at the diagonal seed
@@ -13,6 +15,8 @@ A diagram separates input traces, repeated input vectors, the exceptional
 output vectors and the factors independent of the right input. Contracting
 it takes at most two choices of a covector for the degree-54 certificate.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open MvPolynomial NPTEnt.FourChoi

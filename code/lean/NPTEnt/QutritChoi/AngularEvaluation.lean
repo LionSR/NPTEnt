@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.RadialEvaluation
+module
+
+public import NPTEnt.QutritChoi.RadialEvaluation
 
 /-!
 # The contribution of one output diagram to a physical path
@@ -12,6 +14,8 @@ The column at a radial degree contributes to just one power of the first
 diagonal pairing. Restoring the other powers from the three prescribed
 degrees gives its value in the full polynomial kernel.
 -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.Jet

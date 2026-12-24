@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Brackets
+module
+
+public import NPTEnt.QutritChoi.Brackets
 
 /-! # Directional derivatives of the pairing and determinant generators -/
+
+@[expose] public section
 
 open scoped TensorProduct
 open NPTEnt.FourChoi

@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Algebra.Kronecker.PartialTranspose
-import QICLean.Channel.Entanglement.Separable
+module
+
+public import QICLean.Algebra.Kronecker.PartialTranspose
+public import QICLean.Channel.Entanglement.Separable
 
 /-!
 # Werner states from the symmetric-power certificates
@@ -14,13 +16,15 @@ the partial transpose. At qutrit swap expectation `-1/1850` the eigenvalue is
 `-1/5550`. The four- and five-dimensional examples give `-1/5984` and `-1/4640`.
 -/
 
+@[expose] public section
+
 open scoped Matrix ComplexOrder
 open Matrix
 namespace NPTEnt.LowerWerner
 
 abbrev Space (d : ℕ) := Fin d × Fin d
 
-private noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ :=
+noncomputable def form (d a b z : ℕ) : Matrix (Space d) (Space d) ℂ :=
   (z : ℂ)⁻¹ • ((a : ℂ) • 1 - (b : ℂ) • swapMatrix d)
 
 /-- The qutrit Werner state with swap expectation `-1/5000`. -/

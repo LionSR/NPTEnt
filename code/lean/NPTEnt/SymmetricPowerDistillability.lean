@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.SymmetricPowerLocal
-import QICLean.Channel.Entanglement.ChoiDistillability
+module
+
+public import NPTEnt.SymmetricPowerLocal
+public import QICLean.Channel.Entanglement.ChoiDistillability
 
 /-!
 # The remaining Choi conditions for the symmetric-power states
@@ -13,6 +15,8 @@ For the explicit preparing maps the finite Choi conditions imply
 undistillability at every copy number. The four conditions concern a
 single auxiliary matrix on the input and output spaces.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 open Matrix QuantumInfo

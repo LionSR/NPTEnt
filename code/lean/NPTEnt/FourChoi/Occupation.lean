@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Features
-import NPTEnt.SymmetricPowerOccupation
-import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-import Mathlib.Data.Nat.Choose.Multinomial
+module
+
+public import NPTEnt.FourChoi.Features
+public import NPTEnt.SymmetricPowerOccupation
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Occupation expansions in four modes
@@ -14,6 +16,8 @@ import Mathlib.Data.Nat.Choose.Multinomial
 Degree seven has 120 occupations and degree six has 84. The multinomial
 theorem gives the coefficient of each in a power of a scalar product.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.SymmetricPowerOccupation

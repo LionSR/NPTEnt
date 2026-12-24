@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.Blocks.JMinusQ42
+module
+
+public import NPTEnt.Certificate.Blocks.JMinusQ42
 
 /-!
 # Kernel-Checked Canonical S_8-Orbit Block (-1,-1) of `40 Q^{Gamma_in}`
@@ -19,6 +21,8 @@ semidefinite directly in the Lean kernel using
 This check needs roughly 11 GB of memory. The import above is not needed for the
 proof: it orders the build so that the large blocks are checked one at a time.
 -/
+
+@[expose] public section
 
 open Matrix QICLean
 open scoped ComplexOrder

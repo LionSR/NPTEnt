@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Collect
+module
+
+public import NPTEnt.QutritChoi.Collect
 
 /-!
 # An exact integer test for a univariate identity
@@ -13,6 +15,8 @@ positive integer base, evaluation at that base distinguishes the zero
 polynomial. This test allows many radial coefficients to be checked in
 one integer operation.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Packed
 

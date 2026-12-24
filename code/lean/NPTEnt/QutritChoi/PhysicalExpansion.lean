@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Collect
+module
+
+public import NPTEnt.QutritChoi.Collect
 
 /-!
 # The physical pairing expansion of one multiplicity entry
@@ -12,6 +14,8 @@ The integer expansion includes every trace degree of the harmonic projector
 and every derivative arising from the two paths. The integer prefactor is
 the common denominator of the harmonic coefficients.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct NPTEnt.FourChoi

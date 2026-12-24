@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Pairing
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import NPTEnt.FourChoi.Pairing
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # Sparse polynomials in the sixteen pairings
@@ -13,6 +15,8 @@ A prime represents each pairing or auxiliary tag. Products of primes then
 index commutative monomials. Collecting equal indices is an identity in the
 polynomial kernel, including when some of its generators are dependent.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 

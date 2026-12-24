@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PreparedMatrix
-import NPTEnt.QutritChoi.Quadrature
-import NPTEnt.QutritChoi.DiagonalSeed
+module
+
+public import NPTEnt.QutritChoi.PreparedMatrix
+public import NPTEnt.QutritChoi.Quadrature
+public import NPTEnt.QutritChoi.DiagonalSeed
 
 /-!
 # A common finite seed for the physical difference and the Werner preparation
@@ -13,6 +15,8 @@ import NPTEnt.QutritChoi.DiagonalSeed
 A single finite set of auxiliary nodes represents the diagonal contraction
 for the two flag rows and for both sides of the product preparation.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix
 open NPTEnt.FourChoi

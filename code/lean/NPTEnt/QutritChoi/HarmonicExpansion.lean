@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.TraceKernel
-import NPTEnt.QutritChoi.Rules.Letters
+module
+
+public import NPTEnt.QutritChoi.TraceKernel
+public import NPTEnt.QutritChoi.Rules.Letters
 
 /-!
 # Integer coefficients of the harmonic kernel
@@ -13,6 +15,8 @@ Starting with a common multiple of the denominators, form the successive
 coefficients by the harmonic recurrence. Multiplication back by the divisor
 certifies each division, including at a vanishing coefficient.
 -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi

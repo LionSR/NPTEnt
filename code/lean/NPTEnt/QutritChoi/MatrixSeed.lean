@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.FlagChoi
-import NPTEnt.QutritChoi.FinitePreparation
-import QICLean.Channel.Entanglement.ChoiCertificate
+module
+
+public import NPTEnt.QutritChoi.FlagChoi
+public import NPTEnt.QutritChoi.FinitePreparation
+public import QICLean.Channel.Entanglement.ChoiCertificate
 
 /-! # The seed equation in the full rectangular Choi matrix -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder
 open Matrix NPTEnt.FourChoi

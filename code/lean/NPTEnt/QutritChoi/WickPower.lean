@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.WickPair
+module
+
+public import NPTEnt.QutritChoi.WickPair
 
 /-! # Complete contraction with a repeated vector -/
+
+@[expose] public section
 
 open scoped BigOperators
 open MvPolynomial

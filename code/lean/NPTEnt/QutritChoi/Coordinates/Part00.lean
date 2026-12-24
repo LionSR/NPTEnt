@@ -3,9 +3,21 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalCoordinates
+module
+
+public import NPTEnt.QutritChoi.PhysicalCoordinates
+public meta import NPTEnt.QutritChoi.Seed.Part00
+public meta import NPTEnt.QutritChoi.Seed.Part01
+public meta import NPTEnt.QutritChoi.Seed.Part02
+public meta import NPTEnt.QutritChoi.Seed.Part03
+public meta import NPTEnt.QutritChoi.Seed.Part04
+public meta import NPTEnt.QutritChoi.Seed.Part05
+public meta import NPTEnt.QutritChoi.Seed.Part06
+public meta import NPTEnt.QutritChoi.Seed.Part07
 
 /-! # The physical coordinates of difference batches 1 through 8 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet.Tables
 

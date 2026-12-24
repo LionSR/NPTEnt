@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.ExteriorSix.State
-import QICLean.Channel.Entanglement.ChoiCertificate
+module
+
+public import NPTEnt.ExteriorSix.State
+public import QICLean.Channel.Entanglement.ChoiCertificate
 
 /-!
 # Exterior multiplication on three occupied modes
@@ -14,6 +16,8 @@ the multiset of modes, and the signed table records exterior multiplication.
 The local Choi matrix is four times the identity plus five times the Gram
 matrix of exterior multiplication.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder BigOperators Kronecker
 open Matrix

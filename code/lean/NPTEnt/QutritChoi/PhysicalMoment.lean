@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.SeedCoordinates
+module
+
+public import NPTEnt.QutritChoi.SeedCoordinates
 
 /-!
 # Entries of the diagonal input contraction
@@ -13,6 +15,8 @@ is a single linear functional on the right polynomial factor. On any finite
 collection of kernels the same finite combination of input point evaluations
 represents this functional at all nine output coordinates.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open TensorProduct MvPolynomial NPTEnt.FourChoi

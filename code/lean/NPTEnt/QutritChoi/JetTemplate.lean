@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.JetPaths
+module
+
+public import NPTEnt.QutritChoi.JetPaths
 
 /-!
 # A degree-independent formula for two Pieri paths
@@ -13,6 +15,8 @@ Only the intermediate weights in the trace-corrected branch depend on
 the input degrees. All output brackets can therefore be straightened once
 for each choice of branches.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct NPTEnt.FourChoi

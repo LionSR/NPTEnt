@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.LocalPositive
-import QICLean.Channel.Entanglement.BipartiteChoi
+module
+
+public import NPTEnt.QutritChoi.LocalPositive
+public import QICLean.Channel.Entanglement.BipartiteChoi
 
 /-!
 # The auxiliary Choi matrix on all flag configurations
@@ -13,6 +15,8 @@ The witness is supported where Alice's and Bob's labels coincide. On
 the complementary flag pairs the product preparation contributes the
 same positive summand to both order forms.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ComplexOrder Matrix
 open Matrix NPTEnt.FourChoi QuantumInfo

@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Expansion
-import NPTEnt.QutritChoi.HarmonicExpansion
-import NPTEnt.QutritChoi.NormalForm
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import NPTEnt.QutritChoi.Expansion
+public import NPTEnt.QutritChoi.HarmonicExpansion
+public import NPTEnt.QutritChoi.NormalForm
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # Four derivatives of a radial monomial
@@ -15,6 +17,8 @@ Only the four input pairings occur in the harmonic projector. The four
 Pieri operators differentiate these pairings a total of at most four times.
 The derivatives of their powers can be separated from the output brackets.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open TensorProduct NPTEnt.FourChoi

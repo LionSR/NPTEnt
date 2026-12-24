@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Occupation
-import NPTEnt.SymmetricPowerDistillability
-import NPTEnt.FourChoi.TermSum
+module
+
+public import NPTEnt.FourChoi.Occupation
+public import NPTEnt.SymmetricPowerDistillability
+public import NPTEnt.FourChoi.TermSum
 
 /-!
 # Physical coefficient functionals
@@ -13,6 +15,8 @@ import NPTEnt.FourChoi.TermSum
 Each occupation ket is the sum of its distinct words. Its matrix entries
 are consequently the ordinary coefficients of the coherent polynomial.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators Matrix ComplexOrder
 open TensorProduct MvPolynomial Matrix NPTEnt.SymmetricPowerOccupation

@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Compared
-import NPTEnt.QutritChoi.WeightBounds
+module
+
+public import NPTEnt.QutritChoi.Compared
+public import NPTEnt.QutritChoi.WeightBounds
 
 /-! # The three positive Choi kernels on the full qutrit space -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi

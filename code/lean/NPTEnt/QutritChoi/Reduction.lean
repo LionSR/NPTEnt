@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Words
+module
+
+public import NPTEnt.QutritChoi.Words
 
 /-!
 # Collecting bracket monomials
@@ -12,6 +14,8 @@ A replacement is justified by an identity among the brackets. If its
 left hand side divides a monomial, the identity may be multiplied by the
 remaining factors before like terms are collected.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Words
 open NPTEnt.FourChoi.Sparse (Terms normalize collect sort merge scale times)

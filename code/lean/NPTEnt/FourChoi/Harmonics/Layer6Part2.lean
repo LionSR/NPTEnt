@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.RangeProof
-import NPTEnt.FourChoi.Harmonics.Layer6Part1
+module
+
+public import NPTEnt.FourChoi.RangeProof
+public import NPTEnt.FourChoi.Harmonics.Layer6Part1
 
 /-! # Mixed Laplacians at trace degree 6 -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi.Sparse
 namespace NPTEnt.FourChoi.Harmonics

@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.AngularEvaluation
+module
+
+public import NPTEnt.QutritChoi.AngularEvaluation
 
 /-! # The angular and radial sums of a complete physical path -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open NPTEnt.FourChoi TensorProduct

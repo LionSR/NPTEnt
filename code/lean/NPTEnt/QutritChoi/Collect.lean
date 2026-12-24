@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.JetTemplate
+module
+
+public import NPTEnt.QutritChoi.JetTemplate
 
 /-! # Collecting the coefficients of a differential formula -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi
 namespace Coefficients

@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Coordinates.Part06
-import NPTEnt.QutritChoi.RadialTable
+module
+
+public import NPTEnt.QutritChoi.Coordinates.Part06
+public import NPTEnt.QutritChoi.RadialTable
 
 /-! # The three physical target kernels in radial coordinates -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi

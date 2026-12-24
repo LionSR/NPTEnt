@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Radial
+module
+
+public import NPTEnt.QutritChoi.Radial
 
 /-!
 # The positive kernel of a trace-free bidegree
@@ -13,13 +15,15 @@ cancellation under the mixed Laplacian. The leading term is the positive
 kernel of the two symmetric powers.
 -/
 
+@[expose] public section
+
 open scoped BigOperators TensorProduct Matrix ComplexOrder
 open NPTEnt.FourChoi TensorProduct
 
 namespace NPTEnt.QutritChoi
 noncomputable section
 
-private def base (i j : ℕ) := pair 0 0 ^ i * pair 1 1 ^ j
+def base (i j : ℕ) := pair 0 0 ^ i * pair 1 1 ^ j
 
 private theorem lap_base (i j : ℕ) :
     lapR (base i j) = (i : Kernel) * j * pair 0 1 *

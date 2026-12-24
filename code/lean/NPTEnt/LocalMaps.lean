@@ -3,11 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Werner
-import QICLean.Algebra.Kronecker.TensorMap
-import QICLean.Channel.KrausMap.KrausCPTP
-import QICLean.Channel.KrausMap.LocalizedKrausCPTP
-import QICLean.Channel.Entanglement.ReverseBlockCriterion
+module
+
+public import NPTEnt.Werner
+public import QICLean.Algebra.Kronecker.TensorMap
+public import QICLean.Channel.KrausMap.KrausCPTP
+public import QICLean.Channel.KrausMap.LocalizedKrausCPTP
+public import QICLean.Channel.Entanglement.ReverseBlockCriterion
 
 /-!
 # Concrete local maps for the Werner state
@@ -31,6 +33,8 @@ and their bipartite tensor product `C = L ⊗ M` constructed via QICLean's
   `M` on Bob.
 * `C_vecMulVec_u`, `C_vecMulVec_u_eq_smul_rho`: `C(|u⟩⟨u|) = 37 (23 I - 3 F) = (37 * 1448) ρ`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Kronecker
 open Matrix

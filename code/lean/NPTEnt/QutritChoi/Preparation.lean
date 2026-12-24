@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.LocalPreparation
+module
+
+public import NPTEnt.QutritChoi.LocalPreparation
 
 /-! # The normalized Werner operator obtained by the two seed contractions -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.Preparation

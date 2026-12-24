@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Main
-import QICLean.Channel.Entanglement.TraceNormCoherence
+module
+
+public import NPTEnt.Main
+public import QICLean.Channel.Entanglement.TraceNormCoherence
 
 /-! # Arbitrary-PSD-filter coherence of the Werner state -/
+
+@[expose] public section
 
 open Matrix
 open scoped Matrix Kronecker ComplexOrder MatrixOrder

@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Specialize
-import NPTEnt.FourChoi.Gram
+module
+
+public import NPTEnt.FourChoi.Specialize
+public import NPTEnt.FourChoi.Gram
 
 /-!
 # Assembly of the trace layers
@@ -13,6 +15,8 @@ The coefficients of a projected tensor feature are indexed by its two
 contracted tags and its surviving pairing monomial. Reversing the feature
 interchanges the tags and transposes the pairing monomial.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder
 open NPTEnt.SymmetricPowerOccupation

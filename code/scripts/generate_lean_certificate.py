@@ -88,7 +88,9 @@ def block_lines(target_name, label, orbit_key, orbit_ident, b):
 def proof_module(import_name, title, description, sections):
     """A module of block proofs; `sections` is a list of (section name, declaration lines)."""
     lines = LICENSE_HEADER + [
-        f"import {import_name}",
+        "module",
+        "",
+        f"public import {import_name}",
         "",
         "/-!",
         f"# {title}",
@@ -97,6 +99,8 @@ def proof_module(import_name, title, description, sections):
         "",
         *description,
         "-/",
+        "",
+        "@[expose] public section",
         "",
         "open Matrix QICLean",
         "open scoped ComplexOrder",
@@ -164,7 +168,9 @@ def generate_modules() -> dict:
         chain.append(previous)
 
     modules[OUT_PATH] = "\n".join(LICENSE_HEADER + [
-        *(f"import {name}" for name in chain),
+        "module",
+        "",
+        *(f"public import {name}" for name in chain),
         "",
         "/-!",
         "# Kernel-Checked Canonical S_8-Orbit Blocks",

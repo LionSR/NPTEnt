@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.LowerWerner
-import NPTEnt.MatrixLemmas
-import QICLean.Channel.Entanglement.BipartiteChoi
+module
+
+public import NPTEnt.LowerWerner
+public import NPTEnt.MatrixLemmas
+public import QICLean.Channel.Entanglement.BipartiteChoi
 
 /-!
 # Choi evaluation in a symmetric occupation basis
@@ -14,6 +16,8 @@ A pair of output modes fixes at most one nonzero auxiliary row in each
 column of a local Choi matrix. The normalized output can be checked with
 one sum over the auxiliary occupation numbers.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators Kronecker
 open Matrix

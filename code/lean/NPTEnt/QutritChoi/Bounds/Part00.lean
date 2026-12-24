@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.CoefficientBounds
-import NPTEnt.QutritChoi.SumBatches
+module
+
+public import NPTEnt.QutritChoi.CoefficientBounds
+public import NPTEnt.QutritChoi.SumBatches
 
 /-! # Absolute coefficient estimates for weight batches 1 through 4 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet.Tables
 

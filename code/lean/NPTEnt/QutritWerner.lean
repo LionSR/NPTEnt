@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.QutritSinglet
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import NPTEnt.Certificate.QutritSinglet
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
 # Werner positivity on a plane through a product of singlets
@@ -13,6 +15,8 @@ The witness is the actual product of the unscaled qutrit matrices
 2I-|00+11+22⟩⟨00+11+22|. The second spanning vector on Alice and both vectors
 on Bob are arbitrary.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder
 namespace NPTEnt.QutritSinglet
@@ -44,7 +48,7 @@ private theorem plane_compression (C : Matrix α α ℂ →ₗ[ℂ] Matrix β β
 
 
 /-- Matrix entries of the unscaled one-site endpoint witness. -/
-private def site (a b c d : ℕ) : ℤ :=
+def site (a b c d : ℕ) : ℤ :=
   (if a = c ∧ b = d then 2 else 0) - if a = b ∧ c = d then 1 else 0
 
 /-- The unscaled Werner witness on 2s sites, with two successive letters packed

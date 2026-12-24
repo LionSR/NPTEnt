@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Pieri
-import NPTEnt.QutritChoi.Words
+module
+
+public import NPTEnt.QutritChoi.Pieri
+public import NPTEnt.QutritChoi.Words
 
 /-!
 # Vector and covector brackets
@@ -13,6 +15,8 @@ The sixteen pairings and the eight alternating three-brackets suffice for
 the differentiation of both output slots. The two kinds of three-bracket
 are exchanged upon interchanging the two sides of a polynomial kernel.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open NPTEnt.FourChoi TensorProduct

@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Coordinates
+module
+
+public import NPTEnt.FourChoi.Coordinates
 
 /-! # The two preparing maps in coherent coordinates -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators ComplexOrder Matrix
 open MvPolynomial TensorProduct Matrix NPTEnt.SymmetricPowerOccupation

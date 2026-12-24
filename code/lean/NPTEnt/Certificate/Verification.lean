@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.Operators
-import NPTEnt.Certificate.Symmetry
-import NPTEnt.Certificate.Blocks
+module
+
+public import NPTEnt.Certificate.Operators
+public import NPTEnt.Certificate.Symmetry
+public import NPTEnt.Certificate.Blocks
 
 /-!
 # Unconditional Verification of the Appendix A Certificate
@@ -26,6 +28,8 @@ blocks (from `Blocks.lean`).
 - `appendixA_certificate`: combined unconditional Appendix A certificate theorem including
   the exact kernel equation `(J - Q) * uTensorI = 0`.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix

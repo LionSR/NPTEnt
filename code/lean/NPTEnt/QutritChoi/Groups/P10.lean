@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Templates.P10
-import NPTEnt.QutritChoi.Groups.P02
+module
+
+public import NPTEnt.QutritChoi.Templates.P10
+public import NPTEnt.QutritChoi.Groups.P02
 
 /-! # Separation of radial powers from output edges -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet.Tables
 

@@ -1,4 +1,6 @@
-import NPTEnt.SymmetricCertificate.Entries
+module
+
+public import NPTEnt.SymmetricCertificate.Entries
 
 /-! # Input transposes and their signed-weight support
 
@@ -6,6 +8,8 @@ import NPTEnt.SymmetricCertificate.Entries
 ordering. `dualTranspose` additionally exchanges the two auxiliary inputs;
 this is the ordering used by the full occupation-weight verifier.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.SymmetricCertificate
 open SymmetricPowerOccupation

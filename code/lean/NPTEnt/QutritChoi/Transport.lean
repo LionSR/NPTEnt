@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Harmonic
-import Mathlib.Analysis.Matrix.Order
+module
+
+public import NPTEnt.QutritChoi.Harmonic
+public import Mathlib.Analysis.Matrix.Order
 
 /-!
 # Lifting multiplicity forms to physical polynomial kernels
@@ -13,6 +15,8 @@ Each copy of a highest weight is specified by a linear map on its polynomial
 realization. A positive matrix on the multiplicities, with the two auxiliary
 labels included, gives a positive form on all physical coefficient vectors.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder TensorProduct
 open Matrix TensorProduct NPTEnt.FourChoi

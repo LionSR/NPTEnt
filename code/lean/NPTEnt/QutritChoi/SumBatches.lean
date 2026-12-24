@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.RadialBounds
+module
+
+public import NPTEnt.QutritChoi.RadialBounds
 
 /-! # Adding the consecutive batches of six highest weights -/
+
+@[expose] public section
 
 open scoped BigOperators
 namespace NPTEnt.QutritChoi.Jet

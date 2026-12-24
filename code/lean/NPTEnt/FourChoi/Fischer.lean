@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Kernel
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import NPTEnt.FourChoi.Kernel
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Trace-free polynomials
@@ -15,6 +17,8 @@ Multiplication by a coordinate is adjoint to differentiation. Consequently a
 polynomial killed by the mixed Laplacians is orthogonal to all multiples of
 the corresponding scalar products.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open MvPolynomial TensorProduct

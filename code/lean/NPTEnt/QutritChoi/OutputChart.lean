@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.RadialPolynomial
-import NPTEnt.QutritChoi.SeedCombination
-import Mathlib.Tactic.Eval
+module
+
+public import NPTEnt.QutritChoi.RadialPolynomial
+public import NPTEnt.QutritChoi.SeedCombination
+public import Mathlib.Tactic.Eval
 
 /-!
 # Physical pairing words in angular and radial coordinates
@@ -14,6 +16,8 @@ Each pairing word is reduced by the four-column determinant relation.
 For every retained term the two coordinates are checked by reconstructing
 its original monomial.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi

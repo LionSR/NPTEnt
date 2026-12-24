@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Lift
-import Mathlib.RingTheory.TensorProduct.Maps
+module
+
+public import NPTEnt.FourChoi.Lift
+public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-! # Replacing the formal tags by contractions -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open MvPolynomial TensorProduct

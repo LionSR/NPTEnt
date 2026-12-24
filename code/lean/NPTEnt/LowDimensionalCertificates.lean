@@ -1,7 +1,9 @@
-import NPTEnt.SymmetricCertificate.FiveBridge
-import NPTEnt.SymmetricWeight.Coverage
-import NPTEnt.SymmetricWeight.FiveSmall
-import NPTEnt.ExteriorSixEndpoint
+module
+
+public import NPTEnt.SymmetricCertificate.FiveBridge
+public import NPTEnt.SymmetricWeight.Coverage
+public import NPTEnt.SymmetricWeight.FiveSmall
+public import NPTEnt.ExteriorSixEndpoint
 
 /-!
 # Partial Choi certificates in dimensions five and six

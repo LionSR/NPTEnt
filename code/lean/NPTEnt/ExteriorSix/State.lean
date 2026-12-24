@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Algebra.Kronecker.PartialTranspose
-import QICLean.Channel.Entanglement.Separable
+module
+
+public import QICLean.Algebra.Kronecker.PartialTranspose
+public import QICLean.Channel.Entanglement.Separable
 
 /-!
 # A Werner state in local dimension six
@@ -12,6 +14,8 @@ import QICLean.Channel.Entanglement.Separable
 The partial transpose of `(29 I − 5 F) / 1014` has eigenvalue `-1/1014`
 on the maximally entangled line.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 open Matrix

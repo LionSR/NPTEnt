@@ -3,10 +3,16 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.ChartedBlock
-import NPTEnt.QutritChoi.DiagonalSeed
+module
+
+public import NPTEnt.QutritChoi.ChartedBlock
+public import NPTEnt.QutritChoi.DiagonalSeed
+public meta import NPTEnt.QutritChoi.ChartedBlock
+public meta import NPTEnt.QutritChoi.OutputChart
 
 /-! # Checked physical coordinates of the difference and the local product -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

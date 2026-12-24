@@ -18,8 +18,10 @@ def array(xs):
 
 
 def declarations(data, max_order, namespace):
-    parts = ["import NPTEnt.SymmetricWeight.Block",
+    parts = ["module",
+             "public import NPTEnt.SymmetricWeight.Block",
              "/-! Exact positivity checks for stored full-weight blocks.\nNo occupation-entry identification or coverage claim is made here. -/",
+             "@[expose] public section",
              "open scoped ComplexOrder",
              "namespace NPTEnt.SymmetricWeight." + namespace,
              "set_option maxRecDepth 100000",

@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Seed.Part12
+module
+
+public import NPTEnt.QutritChoi.Seed.Part12
 
 /-! # Physical difference form, diagrams 417 through 448 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Seed
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.LiftReadings
-import NPTEnt.QutritChoi.QutritReadings
-import NPTEnt.QutritChoi.SumBatches
+module
+
+public import NPTEnt.QutritChoi.LiftReadings
+public import NPTEnt.QutritChoi.QutritReadings
+public import NPTEnt.QutritChoi.SumBatches
 
 /-! # Comparing the two integer evaluations for each output coordinate -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

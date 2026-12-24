@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.CompareReadings
+module
+
+public import NPTEnt.QutritChoi.CompareReadings
 
 /-! # The two integer evaluations agree for every physical coordinate -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

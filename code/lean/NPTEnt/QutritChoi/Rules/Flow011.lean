@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Rules.Flow010
+module
+
+public import NPTEnt.QutritChoi.Rules.Flow010
 
 /-! # Bracket derivatives for side 0, branch 1 and output 2 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 open NPTEnt.FourChoi

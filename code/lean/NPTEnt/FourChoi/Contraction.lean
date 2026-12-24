@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Sparse
+module
+
+public import NPTEnt.FourChoi.Sparse
 
 /-!
 # Mixed Laplacians of invariant monomials
@@ -11,6 +13,8 @@ import NPTEnt.FourChoi.Sparse
 A derivative can join two different edges or close a single edge. In the
 second case the closed index contributes a factor of four.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.FourChoi.Sparse
 

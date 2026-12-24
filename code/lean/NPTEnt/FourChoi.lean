@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.GlobalPositive
-import NPTEnt.FourChoi.FullForms
+module
+
+public import NPTEnt.FourChoi.GlobalPositive
+public import NPTEnt.FourChoi.FullForms
 
 /-!
 # A four-dimensional NPT state undistillable at every finite copy number
@@ -14,6 +16,8 @@ four-dimensional representation. The three Choi forms split into eight
 trace layers. The seventh contraction of the difference form vanishes on
 the diagonal input seed.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 open Matrix NPTEnt.SymmetricPowerOccupation

@@ -1,7 +1,11 @@
-import NPTEnt.SymmetricWeight.Block
+module
+
+public import NPTEnt.SymmetricWeight.Block
 
 /-! Exact positivity checks for stored full-weight blocks.
 No occupation-entry identification or coverage claim is made here. -/
+
+@[expose] public section
 
 open scoped ComplexOrder
 

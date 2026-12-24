@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Jet
+module
+
+public import NPTEnt.QutritChoi.Jet
 
 /-!
 # Separating the radial and output factors of a Pieri path
@@ -13,6 +15,8 @@ radial monomial. The trace-corrected branch carries one scalar depending
 on the intermediate highest weight. Keeping its position records the same
 differentiation formula at every degree.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators
 open TensorProduct NPTEnt.FourChoi

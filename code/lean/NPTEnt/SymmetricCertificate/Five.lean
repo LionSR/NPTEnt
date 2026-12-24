@@ -1,4 +1,6 @@
-import NPTEnt.SymmetricCertificate.FiveData
+module
+
+public import NPTEnt.SymmetricCertificate.FiveData
 
 /-! # An explicit rational auxiliary matrix in dimension five
 
@@ -6,6 +8,8 @@ The sparse table is indexed by colored profiles, modulo permutations of modes
 and transpose. Its values are the integer-scaled entries; the common
 denominator is `974400000000`. No positivity is claimed in this file.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix NPTEnt.SymmetricPowerOccupation

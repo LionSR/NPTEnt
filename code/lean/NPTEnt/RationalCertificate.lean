@@ -3,8 +3,10 @@ Copyright (c) 2026 QICLean contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: QICLean contributors
 -/
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Data.Rat.Cast.Order
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Data.Rat.Cast.Order
 
 /-!
 # Kernel-checked rational Gram and LDL positivity certificates
@@ -30,6 +32,8 @@ This file provides:
 This file was `QICLean/Analysis/Order/RationalCertificate.lean` until QICLean commit `5d9ce70c`,
 which removed it there because nothing in QICLean used it. The declarations keep their names.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ComplexOrder Matrix
 

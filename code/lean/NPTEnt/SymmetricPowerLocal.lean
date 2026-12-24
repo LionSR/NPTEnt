@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.SymmetricPowerOccupation
-import NPTEnt.Certificate.DiagonalDominance
+module
+
+public import NPTEnt.SymmetricPowerOccupation
+public import NPTEnt.Certificate.DiagonalDominance
 
 /-!
 # Complete positivity of the symmetric-power preparing maps
@@ -13,6 +15,8 @@ The left Choi matrix is diagonally dominant in the unnormalized occupation
 basis. The right Choi matrix is a positive diagonal plus one constant
 positive block for each residual occupation after contraction.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix

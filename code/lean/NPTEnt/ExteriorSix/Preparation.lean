@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.ExteriorSix.Occupation
+module
+
+public import NPTEnt.ExteriorSix.Occupation
 
 /-!
 # Preparation of the six-dimensional Werner state
@@ -11,6 +13,8 @@ import NPTEnt.ExteriorSix.Occupation
 The determinant seed is supported on complementary triples. Each of the
 two input sums in the Choi evaluation therefore reduces to twenty terms.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder BigOperators
 open Matrix

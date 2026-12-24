@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.Blocks.Small
-import NPTEnt.Certificate.Blocks.JPlusQ42
-import NPTEnt.Certificate.Blocks.JMinusQ42
-import NPTEnt.Certificate.Blocks.QGammaIn42
+module
+
+public import NPTEnt.Certificate.Blocks.Small
+public import NPTEnt.Certificate.Blocks.JPlusQ42
+public import NPTEnt.Certificate.Blocks.JMinusQ42
+public import NPTEnt.Certificate.Blocks.QGammaIn42
 
 /-!
 # Kernel-Checked Canonical S_8-Orbit Blocks

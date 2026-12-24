@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.GlobalExpansion
-import NPTEnt.QutritChoi.BatchScores
+module
+
+public import NPTEnt.QutritChoi.GlobalExpansion
+public import NPTEnt.QutritChoi.BatchScores
 
 /-! # Absolute coefficient bounds for the radial comparison -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi

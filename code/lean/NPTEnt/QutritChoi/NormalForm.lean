@@ -3,16 +3,20 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Relations
+module
+
+public import NPTEnt.QutritChoi.Relations
 
 /-! # Reduction to pairings on the full physical space -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.BracketRules
 open Words Words.Collected
 open NPTEnt.FourChoi.Sparse (Terms normalize)
 
-private def minorIndex (n : ℕ) :=
+def minorIndex (n : ℕ) :=
   (List.finRange 16).find? fun i ↦ (minorRelation i.val).1 ∣ n
 
 def straightenTerm : ℕ → (ℕ × ℤ) → Terms

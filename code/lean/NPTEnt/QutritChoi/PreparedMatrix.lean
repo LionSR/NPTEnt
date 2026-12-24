@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Preparation
-import NPTEnt.QutritChoi.PhysicalMoment
-import NPTEnt.LowerWerner
+module
+
+public import NPTEnt.QutritChoi.Preparation
+public import NPTEnt.QutritChoi.PhysicalMoment
+public import NPTEnt.LowerWerner
 
 /-! # Matrix entries of the qutrit prepared output -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix
 open MvPolynomial NPTEnt.FourChoi Matrix

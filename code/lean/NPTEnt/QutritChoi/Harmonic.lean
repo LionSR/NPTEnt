@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Fischer
+module
+
+public import NPTEnt.FourChoi.Fischer
 
 /-!
 # Trace-free qutrit polynomial kernels
@@ -12,6 +14,8 @@ In the Fischer pairing multiplication by the contraction of an auxiliary vector 
 covector is adjoint to their mixed Laplacian. Removing trace terms on both sides of a
 positive kernel preserves positivity when the resulting kernel is harmonic.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators Matrix ComplexOrder
 open MvPolynomial TensorProduct NPTEnt.FourChoi
@@ -34,7 +38,7 @@ theorem fischer_contraction (f g : Poly) :
     fischer (tracePair * f) g = fischer f (contraction g) := by
   simp [tracePair, var, contraction, Finset.sum_mul, mul_assoc, fischer_X]
 
-private abbrev traces := LinearMap.range (LinearMap.mul ℚ Poly tracePair)
+abbrev traces := LinearMap.range (LinearMap.mul ℚ Poly tracePair)
 private abbrev harmonics := LinearMap.ker contraction
 
 private theorem trace_disjoint : Disjoint harmonics traces := by

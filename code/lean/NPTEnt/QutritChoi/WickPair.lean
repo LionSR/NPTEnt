@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Wick
+module
+
+public import NPTEnt.QutritChoi.Wick
 
 /-!
 # Contraction of paired vectors
@@ -13,6 +15,8 @@ scalar. Removing an incident vector edge differentiates the covector edges.
 After all exceptional output edges have been removed only one vector
 occurs, so the remaining permanent is a single product times a factorial.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open MvPolynomial

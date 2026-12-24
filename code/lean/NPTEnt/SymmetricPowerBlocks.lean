@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.RationalCertificate
+module
+
+public import NPTEnt.RationalCertificate
 
 /-!
 # Positive restrictions for the two symmetric-power certificates
@@ -14,6 +16,8 @@ Each record stores the primitive integral restriction and its rational LDL
 factorization. The diagonal weights are positive. The occupation-space
 identification of these restrictions is described in the mathematical note.
 -/
+
+@[expose] public section
 
 open scoped ComplexOrder
 
@@ -29,7 +33,7 @@ structure Block where
   diagonalNumerators : Array ℤ
   diagonalDenominators : Array ℕ
 
-private def index (i j : ℕ) := i * (i+1) / 2 + j
+def index (i j : ℕ) := i * (i+1) / 2 + j
 
 /-- The symmetric integer matrix of the restriction, divided by its positive content. -/
 def Block.matrix (b : Block) : Matrix (Fin b.order) (Fin b.order) ℤ := fun i j ↦

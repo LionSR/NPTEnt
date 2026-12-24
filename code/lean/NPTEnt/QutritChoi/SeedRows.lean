@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.SeedDiagram
+module
+
+public import NPTEnt.QutritChoi.SeedDiagram
 
 /-!
 # Row sums of a flagged physical kernel
@@ -12,6 +14,8 @@ The diagonal input has the same component on both matched labels. Thus its
 contraction in a fixed output row is the sum of two column contractions.
 Each summand may be contracted before adding the rows.
 -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi

@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.GroupTable
-import NPTEnt.QutritChoi.WeightExpansion
-import NPTEnt.QutritChoi.Packed
+module
+
+public import NPTEnt.QutritChoi.GroupTable
+public import NPTEnt.QutritChoi.WeightExpansion
+public import NPTEnt.QutritChoi.Packed
 
 /-! # Integer evaluation of the radial polynomial of an output diagram -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

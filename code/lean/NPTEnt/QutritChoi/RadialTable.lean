@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.RadialEvaluation
-import Mathlib.Tactic.Eval
+module
+
+public import NPTEnt.QutritChoi.RadialEvaluation
+public import Mathlib.Tactic.Eval
 
 /-! # Certified values of the radial polynomial at the integer base -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.WickPower
-import NPTEnt.QutritChoi.Words
+module
+
+public import NPTEnt.QutritChoi.WickPower
+public import NPTEnt.QutritChoi.Words
 
 /-!
 # A finite formula for the full input contraction
@@ -14,6 +16,8 @@ Each exceptional vector can be paired with one of these three labels.
 All the other vectors have label zero. Their contraction is a factorial
 times the product of the remaining pairings.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open MvPolynomial NPTEnt.FourChoi

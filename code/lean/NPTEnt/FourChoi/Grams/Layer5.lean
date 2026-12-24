@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Grams.Layer4
+module
+
+public import NPTEnt.FourChoi.Grams.Layer4
 
 /-! # Multiplicity Gram forms at trace degree 5 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 namespace NPTEnt.FourChoi.Layer5

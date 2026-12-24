@@ -3,8 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.LowerWerner
-import QICLean.Channel.Entanglement.DistillationWitness
+module
+
+public import NPTEnt.LowerWerner
+public import QICLean.Channel.Entanglement.DistillationWitness
+public import QICLean.Channel.Entanglement.MaxEntangledOverlap
+public import QICLean.Channel.Entanglement.SeparableOperationPreservation
 
 /-!
 # Local mixing on the qutrit Werner line
@@ -15,6 +19,8 @@ and `SeparableOperation.isFiniteCopyUndistillable_map` transfers all-copy
 undistillability across the negative-swap interval.
 -/
 
+@[expose] public section
+
 open Matrix QuantumInfo
 open scoped Matrix ComplexOrder Kronecker BigOperators
 
@@ -22,7 +28,7 @@ namespace NPTEnt.QutritChoi
 open LowerWerner
 noncomputable section
 
-private abbrev V := Fin 3
+abbrev V := Fin 3
 private abbrev Pair := V × V
 
 private theorem affine_mix (t f₀ : ℝ) :

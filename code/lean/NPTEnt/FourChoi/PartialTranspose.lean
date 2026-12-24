@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Coordinates
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
+module
+
+public import NPTEnt.FourChoi.Coordinates
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Input partial transpose in pairing coordinates
@@ -12,6 +14,8 @@ import Mathlib.RingTheory.TensorProduct.MvPolynomial
 After the two auxiliary factors are interchanged, input partial transpose
 interchanges species zero and one in both indices of every pairing.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators ComplexOrder Matrix
 open MvPolynomial TensorProduct Matrix
@@ -128,9 +132,10 @@ private theorem physical_at (x : Index) (s : Fin 5) (h : Mode) :
 theorem crossed_exponents (x y : Index) :
     (combined (crossed x y) (crossed y x)).mapDomain swapWires = combined x y := by
   ext u
+  have hs (v : Sites) : swapWires.symm v = switchWire v := rfl
   rw [Finsupp.mapDomain_equiv_apply]
   rcases u with ⟨s,h⟩ | ⟨s,h⟩ <;> fin_cases s <;>
-    simp only [swapWires,Equiv.coe_fn_symm_mk,switchWire,Fin.reduceEq,ite_true,ite_false,
+    simp only [hs,switchWire,Fin.reduceEq,ite_true,ite_false,
       combined,Finsupp.sumElim_inl,Finsupp.sumElim_inr,physical_at,degreeAt,crossed]
   all_goals norm_num [Finsupp.sumElim_inl,Finsupp.sumElim_inr,physical_at,degreeAt]
 

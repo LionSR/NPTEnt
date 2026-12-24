@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Blocks
-import NPTEnt.QutritChoi.Pieri
-import NPTEnt.QutritChoi.TraceKernel
-import NPTEnt.QutritChoi.Transport
+module
+
+public import NPTEnt.QutritChoi.Blocks
+public import NPTEnt.QutritChoi.Pieri
+public import NPTEnt.QutritChoi.TraceKernel
+public import NPTEnt.QutritChoi.Transport
 
 /-!
 # Positive forms on the complete qutrit polynomial space
@@ -16,6 +18,8 @@ multiplicity matrix. Applying the paths to its harmonic kernel realizes the
 form on arbitrary physical coefficient functionals. Different highest
 weights contribute by addition.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ComplexOrder
 open NPTEnt.FourChoi

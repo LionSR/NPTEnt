@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Pairings
+module
+
+public import NPTEnt.QutritChoi.Pairings
 
 /-!
 # The qutrit Pieri maps
@@ -14,6 +16,8 @@ differentiation, by the alternating product in three variables, and by a
 trace-corrected multiplication. Composing two of these maps supplies the two
 physical output slots.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open MvPolynomial TensorProduct NPTEnt.FourChoi

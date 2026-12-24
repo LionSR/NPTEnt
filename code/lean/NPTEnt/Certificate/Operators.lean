@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Analysis.Complex.Order
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Concrete Appendix A Certificate Operators
@@ -34,6 +36,8 @@ An index `x : Four` orders the four local-dimension-8 tensor factors as:
 - `J`, `Q`, `QGamma`: normalized complex matrices `(1 / 40) • (·.map Int.cast)`.
 - `uTensorI_int`, `uTensorI`: the unnormalized maximally entangled input map `|u⟩ ⊗ I`.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix

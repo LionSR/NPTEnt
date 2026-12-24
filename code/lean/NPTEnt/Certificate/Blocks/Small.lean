@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.RationalCertificate
+module
+
+public import NPTEnt.RationalCertificate
 
 /-!
 # Kernel-Checked Canonical S_8-Orbit Blocks: Sizes 1, 3, 6, 22
@@ -17,6 +19,8 @@ directly in the Lean kernel using
 `QICLean.posSemidef_complex_of_checkLDLPairIntBool` and `by decide`
 (no `native_decide`, no external oracles).
 -/
+
+@[expose] public section
 
 open Matrix QICLean
 open scoped ComplexOrder

@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Rules.Letters
-import NPTEnt.QutritChoi.Reduction
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import NPTEnt.QutritChoi.Rules.Letters
+public import NPTEnt.QutritChoi.Reduction
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Alternating relations in local dimension three
@@ -14,6 +16,8 @@ A vector three-bracket times a covector three-bracket is the corresponding
 minor of the pairing matrix. The determinant of the entire pairing matrix
 vanishes because it factors through the three colour coordinates.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi Matrix

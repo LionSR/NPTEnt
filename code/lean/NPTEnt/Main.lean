@@ -3,18 +3,20 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Werner
-import NPTEnt.LocalMaps
-import NPTEnt.Certificate.Operators
-import NPTEnt.Certificate.Verification
-import QICLean.Channel.Entanglement.ChoiCertificate
-import QICLean.Channel.Entanglement.BellOverlapBound
-import QICLean.Channel.Entanglement.RankOneCoherence
-import QICLean.Channel.Entanglement.TwoQubitDistillability
-import QICLean.Channel.Entanglement.Superactivation
-import QICLean.Circuit.Model.Distillation
-import QICLean.Circuit.Model.OperationalDistillability
-import QICLean.Circuit.Model.DistillationRateEquivalence
+module
+
+public import NPTEnt.Werner
+public import NPTEnt.LocalMaps
+public import NPTEnt.Certificate.Operators
+public import NPTEnt.Certificate.Verification
+public import QICLean.Channel.Entanglement.ChoiCertificate
+public import QICLean.Channel.Entanglement.BellOverlapBound
+public import QICLean.Channel.Entanglement.RankOneCoherence
+public import QICLean.Channel.Entanglement.TwoQubitDistillability
+public import QICLean.Channel.Entanglement.Superactivation
+public import QICLean.Circuit.Model.Distillation
+public import QICLean.Circuit.Model.OperationalDistillability
+public import QICLean.Circuit.Model.DistillationRateEquivalence
 
 /-!
 # Main Assembly: NPT Bound Entanglement, Operational LOCC Undistillability, and Nonadditivity
@@ -51,6 +53,8 @@ The main operational and structural results established here for `Werner.rho` ar
    between finite-round LOCC and the closure of separable channels
    (`npt_distillableEntanglement_superadditive`, `npt_distillableEntanglement_nonconvex`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder MatrixOrder Kronecker
 open Matrix

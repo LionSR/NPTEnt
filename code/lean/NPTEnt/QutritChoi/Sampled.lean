@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Radii.Part27
-import NPTEnt.QutritChoi.Certificate
+module
+
+public import NPTEnt.QutritChoi.Radii.Part27
+public import NPTEnt.QutritChoi.Certificate
 
 /-! # Summation of the radial evaluations over all highest weights -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

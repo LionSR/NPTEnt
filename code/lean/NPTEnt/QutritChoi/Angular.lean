@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalExpansion
+module
+
+public import NPTEnt.QutritChoi.PhysicalExpansion
 
 /-!
 # One radial coordinate per output diagram
@@ -12,6 +14,8 @@ Fix the edges incident with the two outputs. All four auxiliary degrees
 are prescribed. The multiplicity of the first diagonal input pairing then
 determines the multiplicities of the other three input pairings.
 -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.Jet

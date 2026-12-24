@@ -1,4 +1,6 @@
-import NPTEnt.SymmetricWeight.Gram
+module
+
+public import NPTEnt.SymmetricWeight.Gram
 
 /-!
 # Full-weight block witness format
@@ -8,6 +10,8 @@ restrictions. A dyadic Gram factor is merely a witness: its residual is
 checked exactly. Missing array entries default to zero, so they cannot
 compromise soundness (but indexing coverage must be proved separately).
 -/
+
+@[expose] public section
 
 open scoped ComplexOrder
 

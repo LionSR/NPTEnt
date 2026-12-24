@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.Specialize
+module
+
+public import NPTEnt.FourChoi.Specialize
 
 /-!
 # Collecting coefficients in a common pairing basis
@@ -13,6 +15,8 @@ address proves that the lists have no repetitions, and their total length
 proves that they exhaust the source. Only the entries of a single bucket
 are needed to check a coefficient.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.SymmetricPowerOccupation

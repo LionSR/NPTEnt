@@ -1,10 +1,14 @@
-import NPTEnt.ExteriorSix.RawTable
+module
+
+public import NPTEnt.ExteriorSix.RawTable
 
 /-! # The concrete signed-singlet completion
 
 All witness entries are executable rational numbers. The complex auxiliary is
 obtained by the canonical rational embedding. No positivity is asserted here.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix

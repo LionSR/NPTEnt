@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.Certificate.DiagonalDominance
-import NPTEnt.SymmetricPowerOccupation
-import NPTEnt.RationalCertificate
+module
+
+public import NPTEnt.Certificate.DiagonalDominance
+public import NPTEnt.SymmetricPowerOccupation
+public import NPTEnt.RationalCertificate
 
 /-!
 # Integer certificates for the multiplicity Gram matrices
@@ -14,6 +16,8 @@ Subtracting an integral Gram matrix from a positive multiple of the proposed
 matrix leaves an integer residual. Its diagonal dominance proves positivity.
 The square root used to propose the integral matrix has no role in the proof.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix NPTEnt.SymmetricPowerOccupation

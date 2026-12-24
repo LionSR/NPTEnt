@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.RationalCertificate
+module
+
+public import NPTEnt.RationalCertificate
 
 /-!
 # Rational forms on qutrit multiplicity spaces
@@ -12,6 +14,8 @@ A block stores the lower triangle of its numerator and a common denominator.
 Fraction-free elimination supplies candidate factors. Positivity follows by
 multiplying the factors in exact arithmetic, including at a zero pivot.
 -/
+
+@[expose] public section
 
 open scoped ComplexOrder
 open QICLean
@@ -32,16 +36,16 @@ def Form.integerMatrix (n : ℕ) (b : Form) : Matrix (Fin n) (Fin n) ℤ :=
 def Form.matrix (n : ℕ) (b : Form) : Matrix (Fin n) (Fin n) ℚ :=
   (b.denominator : ℚ)⁻¹ • (b.integerMatrix n).map (Int.cast : ℤ → ℚ)
 
-private structure Elimination where
+structure Elimination where
   previous : ℤ
   remaining : Array (Array ℤ)
   columns : Array (Array QPair)
   diagonal : Array QPair
 
-private def tabulate {α : Type} (n : ℕ) (f : ℕ → α) : Array α :=
+def tabulate {α : Type} (n : ℕ) (f : ℕ → α) : Array α :=
   (List.range n).toArray.map f
 
-private def factors (n : ℕ) (b : Form) : Elimination :=
+def factors (n : ℕ) (b : Form) : Elimination :=
   let initial := tabulate n (fun i ↦ tabulate n (b.numerator i))
   (List.range n).foldl (init := ⟨1, initial, #[], #[]⟩) fun s k ↦
     let a (i j : ℕ) := (s.remaining[i]?.getD #[])[j]?.getD 0
@@ -54,10 +58,10 @@ private def factors (n : ℕ) (b : Form) : Elimination :=
         if k < i && k < j then (pivot * a i j - a i k * a k j) / s.previous else 0
       ⟨pivot,rest,s.columns.push column,s.diagonal.push ⟨pivot,s.previous.toNat⟩⟩
 
-private def lowerFactor (f : Elimination) (i j : ℕ) : QPair :=
+def lowerFactor (f : Elimination) (i j : ℕ) : QPair :=
   (f.columns[j]?.getD #[])[i]?.getD ⟨0,1⟩
 
-private def diagonalFactor (f : Elimination) (i : ℕ) : QPair :=
+def diagonalFactor (f : Elimination) (i : ℕ) : QPair :=
   f.diagonal[i]?.getD ⟨0,1⟩
 
 def Form.checked (n : ℕ) (b : Form) : Bool :=

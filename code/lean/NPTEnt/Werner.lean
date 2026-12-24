@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import QICLean.Algebra.Kronecker.PartialTranspose
-import QICLean.Channel.Entanglement.Separable
+module
+
+public import QICLean.Algebra.Kronecker.PartialTranspose
+public import QICLean.Channel.Entanglement.Separable
 
 /-!
 # The concrete Werner state
@@ -13,6 +15,8 @@ The state and NPT assertion of Lemma `lem:npt` in
 `Papers/2611.34921/source/paper.tex`. Partial transpose is on the second
 factor, as in the paper. This file makes no undistillability claim.
 -/
+
+@[expose] public section
 
 open scoped Matrix ComplexOrder
 open Matrix

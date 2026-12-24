@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.PhysicalTarget
-import NPTEnt.QutritChoi.BatchScores
+module
+
+public import NPTEnt.QutritChoi.PhysicalTarget
+public import NPTEnt.QutritChoi.BatchScores
 
 /-! # Integer evaluation of the physical target kernels -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.Jet

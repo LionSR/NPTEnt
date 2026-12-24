@@ -3,8 +3,10 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import Mathlib.RingTheory.Derivation.Basic
-import NPTEnt.FourChoi.Sparse
+module
+
+public import Mathlib.RingTheory.Derivation.Basic
+public import NPTEnt.FourChoi.Sparse
 
 /-!
 # Differentiating products of brackets
@@ -13,6 +15,8 @@ A word records the powers of its factors. The product rule only visits
 the distinct powers present in the word. Integer combinations of words can
 also be collected by their prime indices.
 -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Words
 open NPTEnt.FourChoi (Sparse.Terms)

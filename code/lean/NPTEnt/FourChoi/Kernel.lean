@@ -3,9 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.TensorProduct.Basic
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Polynomial kernels for the four-dimensional certificate
@@ -15,6 +17,8 @@ ring. A positive kernel gives a positive matrix for every finite family of such
 functionals. Applying the same linear operation to both sets of variables
 preserves this property.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct BigOperators ComplexOrder Matrix
 open TensorProduct Matrix MvPolynomial

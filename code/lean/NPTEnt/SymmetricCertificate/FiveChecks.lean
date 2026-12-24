@@ -1,19 +1,23 @@
-import NPTEnt.SymmetricCertificate.KernelOrbit
-import NPTEnt.SymmetricCertificate.Checks.Five0
-import NPTEnt.SymmetricCertificate.Checks.Five1
-import NPTEnt.SymmetricCertificate.Checks.Five2
-import NPTEnt.SymmetricCertificate.Checks.Five3
-import NPTEnt.SymmetricCertificate.Checks.Five4
-import NPTEnt.SymmetricCertificate.Checks.Five5
-import NPTEnt.SymmetricCertificate.Checks.Five6
-import NPTEnt.SymmetricCertificate.Checks.Five7
-import NPTEnt.SymmetricCertificate.Checks.Five8
-import NPTEnt.SymmetricCertificate.Checks.Five9
-import NPTEnt.SymmetricCertificate.Checks.Five10
-import NPTEnt.SymmetricCertificate.Checks.Five11
-import NPTEnt.SymmetricCertificate.Checks.Five12
-import NPTEnt.SymmetricCertificate.Checks.Five13
-import NPTEnt.SymmetricCertificate.Checks.Five14
+module
+
+public import NPTEnt.SymmetricCertificate.KernelOrbit
+public import NPTEnt.SymmetricCertificate.Checks.Five0
+public import NPTEnt.SymmetricCertificate.Checks.Five1
+public import NPTEnt.SymmetricCertificate.Checks.Five2
+public import NPTEnt.SymmetricCertificate.Checks.Five3
+public import NPTEnt.SymmetricCertificate.Checks.Five4
+public import NPTEnt.SymmetricCertificate.Checks.Five5
+public import NPTEnt.SymmetricCertificate.Checks.Five6
+public import NPTEnt.SymmetricCertificate.Checks.Five7
+public import NPTEnt.SymmetricCertificate.Checks.Five8
+public import NPTEnt.SymmetricCertificate.Checks.Five9
+public import NPTEnt.SymmetricCertificate.Checks.Five10
+public import NPTEnt.SymmetricCertificate.Checks.Five11
+public import NPTEnt.SymmetricCertificate.Checks.Five12
+public import NPTEnt.SymmetricCertificate.Checks.Five13
+public import NPTEnt.SymmetricCertificate.Checks.Five14
+
+@[expose] public section
 
 namespace NPTEnt.SymmetricCertificate.Five
 

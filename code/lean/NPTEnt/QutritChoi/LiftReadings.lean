@@ -3,9 +3,13 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Scores.Part27
+module
+
+public import NPTEnt.QutritChoi.Scores.Part27
 
 /-! # The complete table of radial evaluations -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet.Tables
 

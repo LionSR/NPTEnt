@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Bounds.Part06
-import NPTEnt.QutritChoi.RegularWeights
+module
+
+public import NPTEnt.QutritChoi.Bounds.Part06
+public import NPTEnt.QutritChoi.RegularWeights
 
 /-! # A common bound on every coefficient of the 163-sector sum -/
+
+@[expose] public section
 
 namespace NPTEnt.QutritChoi.Jet
 

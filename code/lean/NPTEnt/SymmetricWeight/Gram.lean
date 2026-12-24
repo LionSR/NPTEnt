@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Gershgorin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Gershgorin
+public import Mathlib.Tactic
 
 /-! Integer Gram certificates with a symmetric diagonally dominant residual. -/
+
+@[expose] public section
+
 namespace NPTEnt.SymmetricWeight
 
 open Matrix

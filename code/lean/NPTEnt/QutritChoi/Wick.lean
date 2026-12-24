@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Moments
+module
+
+public import NPTEnt.QutritChoi.Moments
 
 /-!
 # The diagonal contraction of a symmetric qutrit input
@@ -13,6 +15,8 @@ multiplicities. Multiplication by one component of the first vector is
 adjoint to differentiation in the same component of the second vector.
 The coefficients may themselves be polynomials in the remaining slots.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 open MvPolynomial

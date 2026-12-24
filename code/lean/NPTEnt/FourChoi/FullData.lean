@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi.RangeProof
-import NPTEnt.FourChoi.WitnessCoordinates
-import NPTEnt.FourChoi.Contractions.Step6
+module
+
+public import NPTEnt.FourChoi.RangeProof
+public import NPTEnt.FourChoi.WitnessCoordinates
+public import NPTEnt.FourChoi.Contractions.Step6
 
 /-! # The three invariant Choi polynomials in dimension four -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix ComplexOrder
 open NPTEnt.SymmetricPowerOccupation NPTEnt.FourChoi.Sparse

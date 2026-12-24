@@ -3,7 +3,9 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Pairings
+module
+
+public import NPTEnt.QutritChoi.Pairings
 
 /-!
 # The mixed Laplacian on powers of a pairing
@@ -12,6 +14,8 @@ The diagonal contraction of the `n`th power of the trace pairing is
 `n(n+2)` times its preceding power. The two first-order terms account
 for joining one edge of this power to the other factor.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open NPTEnt.FourChoi

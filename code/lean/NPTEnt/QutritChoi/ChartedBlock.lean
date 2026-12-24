@@ -3,10 +3,14 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.OutputChart
-import NPTEnt.QutritChoi.LocalPreparation
+module
+
+public import NPTEnt.QutritChoi.OutputChart
+public import NPTEnt.QutritChoi.LocalPreparation
 
 /-! # Angular coordinates of the preparation and of each difference matrix entry -/
+
+@[expose] public section
 
 open scoped BigOperators
 open NPTEnt.FourChoi

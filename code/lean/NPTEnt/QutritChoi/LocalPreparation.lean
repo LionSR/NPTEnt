@@ -3,11 +3,15 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.SeedCombination
-import NPTEnt.QutritChoi.JetPaths
-import Mathlib.Tactic.IrreducibleDef
+module
+
+public import NPTEnt.QutritChoi.SeedCombination
+public import NPTEnt.QutritChoi.JetPaths
+public import Mathlib.Tactic.IrreducibleDef
 
 /-! # Double contraction of the degree-54 product preparation -/
+
+@[expose] public section
 
 open NPTEnt.FourChoi
 namespace NPTEnt.QutritChoi.Preparation

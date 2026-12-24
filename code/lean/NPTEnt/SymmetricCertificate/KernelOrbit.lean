@@ -1,11 +1,15 @@
-import NPTEnt.SymmetricCertificate.FiveKernelDefs
-import NPTEnt.SymmetricWeight.FiveOrbit
+module
+
+public import NPTEnt.SymmetricCertificate.FiveKernelDefs
+public import NPTEnt.SymmetricWeight.FiveOrbit
 
 /-! # Complete transport of the two seed-output orbits
 
 Every row is tested in each canonical output sector. Simultaneous mode
 relabeling and an exact reindexing of the seed sum cover all ordered outputs.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix
 open Matrix NPTEnt.SymmetricPowerOccupation

@@ -3,10 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.QutritChoi.Pairings
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+module
+
+public import NPTEnt.QutritChoi.Pairings
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
 /-!
 # Finite evaluation of an auxiliary moment
@@ -16,6 +18,8 @@ is a finite rational linear combination of point evaluations. Indeed, point
 evaluations on the span have zero common kernel. The same points work for
 both sides of any fixed finite family of polynomial kernels.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 open MvPolynomial TensorProduct NPTEnt.FourChoi

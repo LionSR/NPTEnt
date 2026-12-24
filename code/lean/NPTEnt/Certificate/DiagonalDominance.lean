@@ -3,8 +3,12 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import Mathlib.LinearAlgebra.Matrix.Gershgorin
-import Mathlib.Analysis.Matrix.PosDef
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Gershgorin
+public import Mathlib.Analysis.Matrix.PosDef
+
+@[expose] public section
 
 open scoped Matrix BigOperators ComplexOrder
 open Matrix

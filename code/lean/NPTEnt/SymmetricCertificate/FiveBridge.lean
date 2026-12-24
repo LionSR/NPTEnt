@@ -1,5 +1,7 @@
-import NPTEnt.SymmetricCertificate.FiveKernel
-import NPTEnt.SymmetricCertificate.Support
+module
+
+public import NPTEnt.SymmetricCertificate.FiveKernel
+public import NPTEnt.SymmetricCertificate.Support
 
 /-! # Complex Choi and physical-kernel bridge in dimension five
 
@@ -7,6 +9,8 @@ The positive common scaling used for the integer witness is removed here.
 The final equation uses exactly the preparing Choi matrix and seed from
 `SymmetricPowerOccupation`, with complex scalars and conjugated seed.
 -/
+
+@[expose] public section
 
 open scoped Matrix BigOperators
 open Matrix NPTEnt.SymmetricPowerOccupation

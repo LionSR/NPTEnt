@@ -3,8 +3,11 @@ Copyright (c) 2026 The NPTEnt contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The NPTEnt contributors
 -/
-import NPTEnt.FourChoi
-import QICLean.Channel.Entanglement.DistillationWitness
+module
+
+public import NPTEnt.FourChoi
+public import QICLean.Channel.Entanglement.DistillationWitness
+public import QICLean.Channel.Entanglement.SeparableOperationPreservation
 
 /-!
 # NPT states in every local dimension at least four
@@ -15,12 +18,14 @@ separable operation preserves finite-copy undistillability, the embedded state i
 finite-copy undistillable.
 -/
 
+@[expose] public section
+
 open Matrix QuantumInfo
 open scoped Matrix Kronecker ComplexOrder
 
 namespace NPTEnt.FourChoi
 
-private def inclusion {d : ℕ} (h : 4 ≤ d) : Matrix (Fin d) (Fin 4) ℂ :=
+def inclusion {d : ℕ} (h : 4 ≤ d) : Matrix (Fin d) (Fin 4) ℂ :=
   fun i j ↦ if i = j.castLE h then 1 else 0
 
 private theorem inclusion_isometry {d : ℕ} (h : 4 ≤ d) :
