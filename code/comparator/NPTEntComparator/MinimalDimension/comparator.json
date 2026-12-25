@@ -1,0 +1,13 @@
+{
+  "challenge_module": "NPTEntComparator.MinimalDimension.Challenge",
+  "solution_module": "NPTEntComparator.MinimalDimension.Solution",
+  "theorem_names": [
+    "NPTBoundEntanglement.exists_npt_not_isDistillable_iff",
+    "NPTBoundEntanglement.werner_npt_not_isDistillable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

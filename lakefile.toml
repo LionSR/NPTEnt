@@ -19,3 +19,10 @@ rev = "v4.37.0-rc2"
 [[lean_lib]]
 name = "NPTEnt"
 srcDir = "code/lean"
+
+# Statements and proofs prepared for the Palomar registry, one directory for each result.
+[[lean_lib]]
+name = "NPTEntComparator"
+srcDir = "code/comparator"
+roots = []
+globs = ["NPTEntComparator.+"]

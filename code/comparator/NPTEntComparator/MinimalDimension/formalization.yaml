@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Undistillable states with negative partial transpose exist exactly in local dimension three and
+    above
+  description: A bipartite quantum state is distillable when local filters turn some number of its copies
+    into an entangled state of two qubits. A state with positive partial transpose is never distillable.
+    Horodecki, Horodecki and Horodecki asked in 1998 whether every state with negative partial transpose
+    is distillable. The project proves that undistillable states with negative partial transpose exist
+    on C^d tensor C^d if and only if d >= 3, and that every two-qutrit Werner state whose swap expectation
+    lies in [-1/1850, 0) is one. The proof uses exact certificates for a single copy, built on auxiliary
+    spaces of symmetric tensors, which imply undistillability for every number of copies. The method is
+    due to Faisal. Lean checks the certificates in its kernel.
+  authors:
+  - Sirui Lu
+  responsible_maintainers:
+  - Sirui Lu
+  license: Apache-2.0
+sources:
+- title: NPT Bound Entanglement in Every Local Dimension d >= 3
+  authors:
+  - Sirui Lu
+  id: https://github.com/LionSR/NPTEnt/releases/tag/v1.1.0
+  type: paper
+  location: Table I and the discussion of the minimal dimension; the source is in the directory paper
+    of the repository
+  relationship: formalizes
+  note: Source of the certificates in dimensions 3 and 4 and of the interval of Werner states.
+- title: Bound Entanglement with Negative Partial Transpose Exists in Every Local Dimension at Least Three
+  authors:
+  - Islam Faisal
+  id: arXiv:2611.34921v2
+  type: paper
+  location: Theorem 1
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Proves existence in every dimension d >= 3 with other certificates, and undistillability of the
+    two-qutrit Werner states with swap expectation in [-25/2097, 0), an interval that contains the one
+    here. Version 1, for d = 8, introduced the method used in this project. Version 2 also reports earlier
+    two-qutrit examples by Tabia and Hsieh and by Brandao, communicated privately. No claim of priority
+    is made here.
+- title: 'Mixed-state entanglement and distillation: is there a "bound" entanglement in nature?'
+  authors:
+  - Michał Horodecki
+  - Paweł Horodecki
+  - Ryszard Horodecki
+  id: arXiv:quant-ph/9801069
+  type: paper
+  relationship: background
+  note: Defines bound entanglement, asks the question, and proves that the condition with local filters,
+    taken here as the definition, is equivalent to distillability by local operations and classical communication.
+    The compared statements do not include this equivalence.
+- title: Distillability and partial transposition in bipartite systems
+  authors:
+  - Wolfgang Dür
+  - J. Ignacio Cirac
+  - Maciej Lewenstein
+  - Dagmar Bruß
+  id: arXiv:quant-ph/9910022
+  type: paper
+  relationship: background
+  note: Proves that every state with negative partial transpose is distillable when one party is a qubit,
+    and conjectures that undistillable Werner states with negative partial transpose exist.
+related_formalizations: []
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P40
+  - 81P42
+  - 15A69
+status:
+  scope: Square systems C^d tensor C^d for every d, and an interval of two-qutrit Werner states. Distillability
+    is defined by local filters on finitely many copies. The statements for protocols of local operations
+    and classical communication and for the distillable entanglement are proved in NPTEnt.NPTDimensions
+    and are not part of the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: NPTBoundEntanglement.exists_npt_not_isDistillable_iff
+    file: code/comparator/NPTEntComparator/MinimalDimension/Solution.lean
+    sorry_count: 0
+    comparator_config: code/comparator/NPTEntComparator/MinimalDimension/comparator.json
+  - declaration: NPTBoundEntanglement.werner_npt_not_isDistillable
+    file: code/comparator/NPTEntComparator/MinimalDimension/Solution.lean
+    sorry_count: 0
+    comparator_config: code/comparator/NPTEntComparator/MinimalDimension/comparator.json
+automation:
+  methods:
+  - method: agent
+    tool_setup: Most of the Lean code, including the statement file, was written by AI coding agents,
+      among them Claude, under human direction, and checked by Lean.
+review:
+  status: unchecked
+  notes: No person other than the author has reviewed the correspondence with the sources.
+alignment:
+  statements:
+  - source: Lu, minimal dimension; Faisal v2, Theorem 1 (existence for d >= 3)
+    lean: NPTBoundEntanglement.exists_npt_not_isDistillable_iff
+    module: NPTEntComparator.MinimalDimension.Solution
+    status: proved
+  - source: Lu, Table I, d = 3
+    lean: NPTBoundEntanglement.werner_npt_not_isDistillable
+    module: NPTEntComparator.MinimalDimension.Solution
+    status: proved
