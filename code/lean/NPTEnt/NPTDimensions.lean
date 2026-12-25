@@ -6,7 +6,7 @@ Authors: The NPTEnt contributors
 module
 
 public import NPTEnt.QutritChoi
-public import NPTEnt.FourChoi.Dimensions
+public import NPTEnt.LocalEmbedding
 public import QICLean.Circuit.Model.OperationalDistillability
 
 /-!
@@ -39,13 +39,9 @@ theorem exists_npt_undistillable_iff_three_le (d : ℕ) :
     have h₁ := (isNDistillable_one_iff_not_partialTransposeLeft_posSemidef_of_card_le_two
       hρ.isHermitian (Or.inl hc)).mpr hp
     exact (isNUndistillable_iff_not_isNDistillable 1 ρ).mp (hu 1) h₁
-  · intro hd
-    rcases eq_or_lt_of_le hd with h | h
-    · subst d
-      exact ⟨LowerWerner.qutrit1850, LowerWerner.qutrit1850_density.1,
-        LowerWerner.qutrit1850_density.2, LowerWerner.qutrit1850_npt,
-        QutritChoi.qutrit1850_undistillable⟩
-    · exact ⟨_, FourChoi.embeddedFour_npt_undistillable h⟩
+  · exact fun hd ↦ ⟨_, localEmbedding_npt_undistillable hd LowerWerner.qutrit1850_density.1
+      LowerWerner.qutrit1850_density.2 LowerWerner.qutrit1850_npt
+      QutritChoi.qutrit1850_undistillable⟩
 
 /-- Every finite-copy undistillable NPT density matrix is entangled, operationally
 undistillable, and has zero asymptotic distillable entanglement across every protocol

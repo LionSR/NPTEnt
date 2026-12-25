@@ -2,6 +2,8 @@ module
 
 public import NPTEnt.Main
 public import NPTEnt.TraceNormCoherence
+public import NPTEnt.FourChoi.Dimensions
+public import NPTEnt.LocalEmbedding
 public import NPTEnt.NPTDimensions
 public import NPTEnt.Certificate.QutritAKLT
 public import NPTEnt.QutritWerner
